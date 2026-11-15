@@ -120,6 +120,13 @@
   - Updated default model in `scripts/generate_weather_art.py` from retired `gemini-3-pro-image-preview` to `gemini-3-pro-image` and added `--model` (`-m`) CLI flag.
   - Updated `SKILL.md` CLI usage to reference `$SKILL_DIR`.
 
+## [0.6.38] - 2026-11-14
+
+- 🧊🔄 **`antigravity-glb-viewer` (`v0.2.1`) & Plugin `sidecars/glb-viewer/`**:
+  - Added interactive 3D Turntable GLB/GLTF Viewer Sidecar (`file_extensions: [".glb", ".gltf"]`) for Google Antigravity's Aux Pane and standalone CLI/web mode (`node main.mjs <file.glb>`).
+  - Bundled under both `skills/antigravity-glb-viewer/` and `<plugin_root>/sidecars/glb-viewer/` so Antigravity 2.28+ auto-discovers and starts the UI sidecar automatically whenever the `palladius-public-goodies` plugin is enabled.
+  - Self-contained single-script Three.js + OrbitControls + GLTFLoader bundle compatible with Electron `plugin://` custom protocol schemes, with 360° GIF-like auto-rotation, Prev/Next sibling navigation, wireframe overlay, skeletal animation support, PNG snapshot, and Chat context injection.
+
 ## [0.6.37] - 2026-11-07
 
 - 🍌💛 **`nano-banana-ricc` (`v0.8.0`)**:
