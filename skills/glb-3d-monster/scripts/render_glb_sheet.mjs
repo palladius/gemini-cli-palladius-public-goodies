@@ -85,7 +85,7 @@ const html = `<!doctype html>
     scene.add(grid);
 
     const loader = new GLTFLoader();
-    loader.load('/model.glb', (gltf) => {
+    loader.load('/model.glb', async (gltf) => {
       const root = gltf.scene;
       const box = new THREE.Box3().setFromObject(root);
       const size = box.getSize(new THREE.Vector3());
@@ -110,6 +110,9 @@ const html = `<!doctype html>
       root.traverse((o) => {
         if (o.isMesh && o.geometry) {
           const g = o.geometry;
+          g.computeBoundingBox();
+          g.computeBoundingSphere();
+          o.frustumCulled = false;
           tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
         }
       });
@@ -121,9 +124,14 @@ const html = `<!doctype html>
         camera.position.set(...v.pos);
         camera.lookAt(0, targetY, 0);
         renderer.render(scene, camera);
+        await new Promise((r) => setTimeout(r, 40));
       }
 
-      window.__RENDER_DONE = { tris: Math.round(tris), size: { x: +size.x.toFixed(2), y: +size.y.toFixed(2), z: +size.z.toFixed(2) } };
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.__RENDER_DONE = { tris: Math.round(tris), size: { x: +size.x.toFixed(2), y: +size.y.toFixed(2), z: +size.z.toFixed(2) } };
+        });
+      });
     }, undefined, (err) => {
       window.__RENDER_ERR = String(err);
     });
