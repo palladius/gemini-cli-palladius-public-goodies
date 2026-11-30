@@ -700,7 +700,7 @@ function renderViewHtml(initialBundle = null) {
       <span class="file-title" id="filename">GLB 3D Viewer</span>
       <select id="sibling-select" style="display:none;" title="Cambia modello 3D nella stessa cartella"></select>
       <span class="badge" id="size-badge">–</span>
-      <span class="badge" style="color:#93c5fd;border:1px solid rgba(96,165,250,0.35);">v1.0.1</span>
+      <span class="badge" style="color:#93c5fd;border:1px solid rgba(96,165,250,0.35);">v1.0.2</span>
     </div>
     <div class="toolbar">
       <div class="page-nav-pill" title="Naviga tra i file .glb della cartella (Frecce ⬅️ / ➡️)">
@@ -716,7 +716,7 @@ function renderViewHtml(initialBundle = null) {
       <button id="btn-pedestal" class="active" onclick="togglePedestal(); this.blur();" title="Mostra/nascondi piedistallo turntable">💿 Base</button>
       <button id="btn-bg" onclick="cycleBackground(); this.blur();" title="Cambia sfondo studio">🎨 Sfondo</button>
       <button id="btn-cam" onclick="cycleCameraPreset(); this.blur();" title="Cambia angolo camera (3/4, Frontale, Profilo, Dall'alto)">🎥 Vista</button>
-      <button id="btn-anim" style="display:none;" onclick="cycleAnimation(); this.blur();" title="Cambia animazione scheletrica">🎬 Anim</button>
+      <select id="anim-select" style="display:none; width:172px; max-width:172px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; background:#1e293b; color:#e2e8f0; border:1px solid rgba(96,165,250,0.45); border-radius:6px; padding:4px 8px; font-size:12px; font-weight:600; cursor:pointer;" onchange="selectAnimation(this.value); this.blur();" title="Seleziona animazione scheletrica (larghezza fissa)"></select>
       <button id="btn-info" onclick="toggleInfoDrawer(); this.blur();" title="Dettagli glTF, poligoni e materiali">📊 Info</button>
       <button id="btn-snap" class="primary-action" onclick="copyPngSnapshot(); this.blur();" title="Copia istantanea PNG negli appunti">📸 PNG</button>
       <button id="btn-chat" onclick="sendToChat(); this.blur();" title="Invia dettagli del modello 3D in chat">💬 In Chat</button>
@@ -764,7 +764,7 @@ function renderViewHtml(initialBundle = null) {
   </div>
 
   <footer>
-    GLB 3D Viewer <b>v1.0.1</b> • Made by 💛 <a href="https://www.linkedin.com/in/riccardocarlesso/" target="_blank" rel="noopener noreferrer">Riccardo</a> with <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Antigravity</a> • <a href="https://github.com/palladius/gemini-cli-palladius-public-goodies/tree/main/skills/antigravity-glb-viewer" target="_blank" rel="noopener noreferrer">📦 Codice su GitHub</a>
+    GLB 3D Viewer <b>v1.0.2</b> • Made by 💛 <a href="https://www.linkedin.com/in/riccardocarlesso/" target="_blank" rel="noopener noreferrer">Riccardo</a> with <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Antigravity</a> • <a href="https://github.com/palladius/gemini-cli-palladius-public-goodies/tree/main/skills/antigravity-glb-viewer" target="_blank" rel="noopener noreferrer">📦 Codice su GitHub</a>
   </footer>
 
 <script>
@@ -786,7 +786,7 @@ ${THREE_BUNDLE_JS}
   let siblings = [];
   let currentIndex = 0;
   let showLod = false;
-  const LOD_RE = /(?:[._-]lod\d+|[._-]mobile)\.(glb|gltf)$/i;
+  const LOD_RE = /(?:[._-]lod\\d+|[._-]mobile)\\.(glb|gltf)$/i;
 
   function applyLodFilter() {
     siblings = showLod
@@ -1232,17 +1232,27 @@ ${THREE_BUNDLE_JS}
     controls.update();
 
     animations = gltf.animations || [];
-    const animBtn = document.getElementById('btn-anim');
+    const animSel = document.getElementById('anim-select');
     if (animations.length > 0) {
       mixer = new THREE.AnimationMixer(model);
       activeAnimIdx = 0;
       currentAction = mixer.clipAction(animations[0]);
       currentAction.play();
-      animBtn.style.display = 'inline-flex';
-      animBtn.classList.add('active');
-      animBtn.textContent = '🎬 ' + (animations[0].name || 'Anim 1') + ' (' + animations.length + ')';
+      animSel.innerHTML = '';
+      animations.forEach((clip, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = '🎬 ' + (idx + 1) + '/' + animations.length + ' ' + (clip.name || ('Anim ' + (idx + 1)));
+        animSel.appendChild(opt);
+      });
+      const staticOpt = document.createElement('option');
+      staticOpt.value = 'static';
+      staticOpt.textContent = '⏸️ Posa Statica';
+      animSel.appendChild(staticOpt);
+      animSel.value = '0';
+      animSel.style.display = 'inline-block';
     } else {
-      animBtn.style.display = 'none';
+      animSel.style.display = 'none';
     }
 
     document.getElementById('poly-pill').textContent =
@@ -1360,21 +1370,27 @@ ${THREE_BUNDLE_JS}
     document.getElementById('btn-cam').textContent = '🎥 ' + p.name;
   };
 
+  window.selectAnimation = (val) => {
+    if (!mixer || animations.length === 0) return;
+    mixer.stopAllAction();
+    if (val === 'static') {
+      activeAnimIdx = animations.length;
+      return;
+    }
+    const idx = Math.max(0, Math.min(animations.length - 1, parseInt(val, 10) || 0));
+    activeAnimIdx = idx;
+    const clip = animations[idx];
+    currentAction = mixer.clipAction(clip);
+    currentAction.reset().play();
+  };
+
   window.cycleAnimation = () => {
     if (!mixer || animations.length === 0) return;
-    activeAnimIdx = (activeAnimIdx + 1) % (animations.length + 1);
-    const animBtn = document.getElementById('btn-anim');
-    mixer.stopAllAction();
-    if (activeAnimIdx === animations.length) {
-      animBtn.classList.remove('active');
-      animBtn.textContent = '🎬 Posa Statica';
-    } else {
-      const clip = animations[activeAnimIdx];
-      currentAction = mixer.clipAction(clip);
-      currentAction.reset().play();
-      animBtn.classList.add('active');
-      animBtn.textContent = '🎬 ' + (clip.name || ('Anim ' + (activeAnimIdx + 1)));
-    }
+    const next = (activeAnimIdx + 1) % (animations.length + 1);
+    const val = next === animations.length ? 'static' : String(next);
+    const animSel = document.getElementById('anim-select');
+    if (animSel) animSel.value = val;
+    window.selectAnimation(val);
   };
 
   window.toggleInfoDrawer = () => {
