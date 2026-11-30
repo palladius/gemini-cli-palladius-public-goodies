@@ -5,10 +5,11 @@ description: >-
   presentations for Riccardo — enforces canonical 1..N+1 deck spine (incl. hidden noir Slides Cemetery),
   native multi-shape Google Slides composability over monolithic flat images, Tri-Engine diagram routing,
   bright cutie-cartoon metaphors with floating 1-punchline text (banning 50% dark glass-capsule cards),
-  garish neon-yellow (#FFFF00) A/B option pills, minimal-text editorial flow, QR 1/4-slide sizing, and PNG verification.
+  garish neon-yellow (#FFFF00) A/B option pills, math-calibrated HRTT.md speaker study guides whenever Riccardo
+  flags an unclear topic, minimal-text editorial flow, QR 1/4-slide sizing, and PNG verification.
 compatibility: "gemini-cli, antigravity, openclaudio"
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # Presentations That Riccardo Likes 📽️🦖🦞
@@ -319,7 +320,22 @@ Never rotate `[Blue, Red, Yellow, Green]` mechanically across neutral tabs (whic
 4. **Always Current Model Names (`Gemma 4`, Never `Gemma 3`)**:
    - Audit slides and Speaker Notes so deprecated open-weight generations (`Gemma 3`) never appear when teaching modern 2026 stacks (`Gemma 4`, `Apertus`).
 
+---
 
+## 20. 🎓 Help Riccardo Teach This (`HRTT.md`) — Math-Calibrated Speaker Study Guide
 
+### 1. Automatic Trigger & Verbatim Comment Ledger (`DECISIONS.md`)
+Whenever Riccardo prepares a talk or workshop and flags any concept, acronym, diagram, or historical milestone as unclear — in chat or in Google Slides / Docs comments (e.g., *"non capisco X"*, *"spiegamelo"*, *"aiutami a capire"*, *"explain Y"*, `#HRTT`, `#TRTT`):
+1. **Log the Comment Verbatim Locally**: Record the exact comment ID, slide ID, and verbatim quote in the presentation's local `DECISIONS.md` so zero context is ever lost across sessions.
+2. **Append a Dedicated English `## <Topic>` (`H2`) Section to `HRTT.md`**: Create or update `HRTT.md` (*Help Riccardo Teach This*, and recompile `HRTT.pdf` / `just study-pdf` if present) at the presentation root. Never bury distinct doubts inside a single catch-all bullet list — give each tricky concept its own printable `H2` chapter!
 
+### 2. Content Contract per `## <Topic>` Section in `HRTT.md` (Always in English)
+- **`3-4` Crisp `#parlacomemangi` Paragraphs (Self-Contained for Offline Print Study)**:
+  1. *The Concrete Problem & Stage Hook*: What broke in the previous era, and what 1-sentence intuition unlocks the room.
+  2. *How It Actually Works (Zero Buzzwords, Exact Math)*: Plain-English mechanics grounded in clean equations or SRE/systems analogies.
+  3. *Architectural Trade-Off / Fatal Limit*: Why it mattered, where it hits a wall, and what replaced or governs it today.
+- **Riccardo's Cognitive Calibration (`Math & SRE = HIGH` | `ML Jargon & Non-Ruby = UNPACK FROM ZERO`)**:
+  - **Assume freely**: Calculus (partial derivatives `dL/dw`, multivariate Chain Rule / Jacobians), Linear Algebra (matrix-vector vs matrix-matrix products, projections, rank), Probability & Statistics (Poisson processes, Bayes' rule, exponential decay `lambda^T`, log-log power laws), plus SRE, networking, Unix, and Ruby mental models.
+  - **Never assume**: Insider ML/AI jargon (*Markov chains*, *autoregressive causal masks*, *vanishing/exploding gradients*, *convolutional feature maps vs hand-crafted SIFT*, *Encoder vs Decoder at inference*, *in-context conditioning vs fine-tuning*, *KV-cache prefill vs decode*) or verbose TypeScript/JS framework idioms — define every ML term from first principles in `#parlacomemangi` clarity using the math Riccardo already owns!
+- **`3-5` Verified Deep-Dive Links**: Always close the `H2` section with clickable primary URLs: (a) the seminal paper (`arXiv` / *Nature*), (b) the best visual/interactive explainer (e.g., TensorFlow Playground, Jay Alammar, `colah.github.io`, 3Blue1Brown), and (c) official reference docs.
 

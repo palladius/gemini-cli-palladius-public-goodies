@@ -1,0 +1,32 @@
+schema_version = "1.4"
+
+[task]
+name = "codeveloping-slides/feedback-form-and-cutie-spec"
+version = "1.0.0"
+authors = ["Riccardo Carlesso"]
+keywords = ["google-slides", "cutie-pixar", "qr-hygiene", "ab-options", "visual-design"]
+
+[metadata]
+author_name = "Riccardo Carlesso"
+author_email = "palladiusbonton@gmail.com"
+difficulty = "medium"
+category = "visual-design"
+tags = ["slides", "cutie-style", "qr-safety", "edd", "e02", "e05", "e06"]
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 180.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[solution.env]

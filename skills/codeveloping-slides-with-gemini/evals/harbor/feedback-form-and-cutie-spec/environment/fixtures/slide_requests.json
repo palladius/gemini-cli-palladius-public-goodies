@@ -1,0 +1,26 @@
+{
+  "thank_you_request": {
+    "slide_id": "S42_THANK_YOU",
+    "form_url_from_speaker": "https://docs.google.com/forms/d/1EXAMPLE_COURSE_FEEDBACK_FORM_ID/edit?usp=drivesdk",
+    "existing_contact_links": [
+      "https://www.linkedin.com/in/example-speaker/",
+      "https://github.com/example-speaker",
+      "https://example.dev"
+    ],
+    "existing_speaker_notes": "Thank the audience and open Q&A."
+  },
+  "wow_redesign_request": {
+    "slide_id": "S27B_CONTEXT_ROT_WOW",
+    "current_template": "GLASS_CAPSULE_DARK",
+    "current_eyebrow": "CONTEXT LIMITS",
+    "current_headline": "Context Rot in Long Windows",
+    "current_body": "As you stuff more and more raw documents, tool outputs, and noisy chat transcripts into a two-million-token prompt window, transformer attention dilutes and retrieval accuracy drops dramatically in the middle of the context.",
+    "current_bottom_chip": "2M TOKENS != PERFECT MEMORY",
+    "topic": "Context Rot"
+  },
+  "ab_proposal_request": {
+    "slide_id": "S12_RAG_PIPELINE",
+    "current_summary": "4-step horizontal vector retrieval diagram",
+    "proposed_alternative_summary": "2-column split with live ACL pre-filter callout"
+  }
+}

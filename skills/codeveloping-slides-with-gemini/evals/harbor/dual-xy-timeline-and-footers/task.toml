@@ -1,0 +1,32 @@
+schema_version = "1.4"
+
+[task]
+name = "codeveloping-slides/dual-xy-timeline-and-footers"
+version = "1.0.0"
+authors = ["Riccardo Carlesso"]
+keywords = ["google-slides", "timeline", "footers", "geometry", "exercise-ribbon"]
+
+[metadata]
+author_name = "Riccardo Carlesso"
+author_email = "palladiusbonton@gmail.com"
+difficulty = "medium"
+category = "design-systems"
+tags = ["slides", "geometry", "edd", "e03", "e04"]
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 180.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[solution.env]

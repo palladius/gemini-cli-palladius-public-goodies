@@ -1,3 +1,17 @@
+## [0.6.56] - 2026-11-30
+
+- ✨📽️🤖 **`codeveloping-slides-with-gemini` (`v1.0.0`)**: New public skill distilling end-to-end live human-agent Google Slides co-development:
+  - **Asynchronous Comment-Bot Protocol** (`"👀"` instant read receipt -> surgical `batchUpdate` -> `1600x900` visual QA -> `"🤖 "` reply -> effect-only `RESOLVE` + verbatim `DECISIONS.md` ledger).
+  - **Bright "Cutie Pixar" Full-Bleed Visual Style** (`references/cutie-visual-style.md`): `16:9` sunlit pastel open left `40-45%` + literal cute cartoon robot metaphor on right `55-60%`, zero baked text, floating 1-punchline + `<= 14`-word sentence, zero dark `GLASS_CAPSULE` boxes, plus `256x256` RGBA micro-icon floodfill spec.
+  - **Signature Deck Mechanics** (`references/deck-mechanics.md`): Dual `(X,Y)` piecewise non-linear chronological timeline (`x=596, y=10` + `y=366`), pixel-locked 2-slide reveals (`0 PT` drift), Teal `4pt` exercise ribbons + Blue `BEYOND THE LAB` reset pills, garish `#FFFF00` A/B Option pills, active-only footer luminance resync, and public `/viewform` QR vs Speaker-Notes `/edit` hygiene.
+  - **Eval-Driven Development & Harbor v1.4 Benchmark Suite**: `EVAL.md` (`E01..E06` zero-leakage scenarios + Stage-2 multimodal visual rubric) + `3` executable Harbor `schema_version = "1.4"` tasks (`comment-bot-triage`, `dual-xy-timeline-and-footers`, `feedback-form-and-cutie-spec`) + Docker-free local oracle runner (`12/12` pytest assertions passing).
+- 🚀 Bumped version to 0.6.56 across all 4 extension/plugin manifests.
+
+## [0.6.55] - 2026-11-25
+
+- 📽️🎓📐 **`presentation-that-riccardo-likes` (`v1.8.0`)**: Added **§20 Help Riccardo Teach This (`HRTT.md`) — Math-Calibrated Speaker Study Guide**: whenever Riccardo flags any concept, acronym, diagram, or milestone as unclear in chat or Google Slides/Docs comments (*"non capisco X"*, *"spiegamelo"*, *"explain Y"*, `#HRTT`, `#TRTT`), logs the verbatim comment in local `DECISIONS.md` and appends a standalone English `## <Topic>` (`H2`) chapter to `HRTT.md` (`3-4` `#parlacomemangi` paragraphs + `3-5` primary/visual links) calibrated to Riccardo's strong Mathematics/Physics/SRE profile while unpacking ML/AI buzzwords and non-Ruby idioms from zero.
+- 🚀 Bumped version to 0.6.55 across all 4 extension/plugin manifests.
+
 ## [0.6.54] - 2026-11-23
 
 - 📽️🚦🧩 **`presentation-that-riccardo-likes` (`v1.7.0`)**: Added **§19 Anti-Wall-of-Tabs, Semantic Traffic-Light Colors & "70-Year-Old Mom" Clarity**: splits dense `6-8` tab grids into uniform `1/N..N/N` Card + Visual sequences (with real editable examples like an Enterprise AI Model Inventory table), enforces strict semantic colors (`Red` = danger/broken/banned ONLY, `Green` = safe/fix, `Amber` = regulated/caution, `Blue/Teal` = neutral architecture), bans unexplained 3-letter acronyms (`Zero Data Retention (ZDR)` spelled out on sight), mandates `Month + Year` regulatory dates + clickable primary links, styles code/token identifiers (`sub=alice`, `~/.config`, `0.95^20`) in `Roboto Mono` pills, and enforces `Gemma 4` over deprecated `Gemma 3`.

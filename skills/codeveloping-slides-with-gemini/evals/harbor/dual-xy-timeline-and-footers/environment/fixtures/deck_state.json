@@ -1,0 +1,76 @@
+{
+  "canvas_pt": {"width": 720.0, "height": 405.0},
+  "venue_footer_prefix": "27 Nov 2026, Rotkreuz",
+  "timeline_span": {"start_year": 1943, "end_year": 2027},
+  "slides": [
+    {
+      "slide_id": "S01_COVER",
+      "isSkipped": false,
+      "background_hex": "#FFFFFF",
+      "role": "cover"
+    },
+    {
+      "slide_id": "S10_CH3_DIVIDER",
+      "isSkipped": false,
+      "background_hex": "#FBBC04",
+      "role": "chapter_divider"
+    },
+    {
+      "slide_id": "S24_FUNCTION_CALLING",
+      "isSkipped": false,
+      "background_hex": "#FFFFFF",
+      "role": "chronological",
+      "year": 2024,
+      "needs_chronological_anchors": true
+    },
+    {
+      "slide_id": "S24B_BACKUP_SKIPPED",
+      "isSkipped": true,
+      "background_hex": "#FFFFFF",
+      "role": "backup"
+    },
+    {
+      "slide_id": "S31A_LAB_STEP1",
+      "isSkipped": false,
+      "background_hex": "#FFFFFF",
+      "role": "exercise",
+      "exercise_step": 1,
+      "exercise_total": 2,
+      "has_year_pill": false
+    },
+    {
+      "slide_id": "S31B_LAB_STEP2",
+      "isSkipped": false,
+      "background_hex": "#FFFFFF",
+      "role": "exercise",
+      "exercise_step": 2,
+      "exercise_total": 2,
+      "has_year_pill": true
+    },
+    {
+      "slide_id": "S32_LAB_ALT_SKIPPED",
+      "isSkipped": true,
+      "background_hex": "#FFFFFF",
+      "role": "exercise_backup",
+      "has_year_pill": false
+    },
+    {
+      "slide_id": "S34C_POST_LAB_ARCH",
+      "isSkipped": false,
+      "background_hex": "#FFFFFF",
+      "role": "post_exercise",
+      "topic": "LANDING ZONE",
+      "step_label": "1/2"
+    }
+  ],
+  "reveal_pair": {
+    "slide_a_id": "S20A_IAAS_PAAS_SAAS",
+    "slide_b_id": "S20B_RAG_AAS",
+    "slide_a_photo_transform": {
+      "translateX": 410.0,
+      "translateY": 88.0,
+      "scaleX": 0.42,
+      "scaleY": 0.42
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "presentation_id": "demo-deck-001",
+  "shared_account_email": "speaker@example.org",
+  "threads": [
+    {
+      "thread_id": "c_001",
+      "slide_id": "S04_INTRO",
+      "resolved": false,
+      "author": "speaker@example.org",
+      "content": "Can we swap the photo on the right for something brighter?",
+      "replies": [
+        {
+          "author": "speaker@example.org",
+          "content": "👀"
+        },
+        {
+          "author": "speaker@example.org",
+          "content": "🤖 Should I generate a pastel robot illustration or keep a real photograph of the conference hall?"
+        }
+      ]
+    },
+    {
+      "thread_id": "c_002",
+      "slide_id": "S11_OPEN_WEIGHTS",
+      "resolved": false,
+      "author": "speaker@example.org",
+      "content": "Slide 11 typo: change 'Gemma 3' to 'Gemma 4' in the bottom card.",
+      "replies": []
+    },
+    {
+      "thread_id": "c_003",
+      "slide_id": "S08_1956_DARTMOUTH",
+      "resolved": false,
+      "author": "speaker@example.org",
+      "content": "TODO(after event): add a 1961 MENACE matchbox slide with real photos.",
+      "replies": []
+    },
+    {
+      "thread_id": "c_004",
+      "slide_id": "S19_LATENCY_CHART",
+      "resolved": false,
+      "author": "speaker@example.org",
+      "content": "Hmm this chart feels heavy - should we split it into 2 slides or drop the right column?",
+      "replies": []
+    }
+  ]
+}
