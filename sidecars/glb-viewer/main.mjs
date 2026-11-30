@@ -8,11 +8,20 @@
  *   directly into the server-rendered /view.html response when opened in the Aux Pane,
  *   and also exposes POST/GET /api/bundle for instant Prev/Next folder switching.
  */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, watchFile } from 'node:fs';
 import { createServer } from 'node:http';
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+try {
+  watchFile(fileURLToPath(import.meta.url), { interval: 1000 }, () => {
+    console.log('[glb-viewer] main.mjs updated on disk — exiting for auto-restart...');
+    process.exit(0);
+  });
+} catch {
+  // ignore
+}
 
 const IS_SIDECAR_ENV = Boolean(
   process.env.ANTIGRAVITY_LS_ADDRESS &&
@@ -528,7 +537,7 @@ function renderViewHtml(initialBundle = null) {
     align-items: center;
     gap: 8px;
     z-index: 12;
-    pointer-events: none;
+    pointer-events: auto;
     flex-wrap: wrap;
   }
   .gif-pill {
@@ -545,6 +554,8 @@ function renderViewHtml(initialBundle = null) {
     border: 1px solid rgba(52, 211, 153, 0.45);
     backdrop-filter: blur(6px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    cursor: pointer;
+    user-select: none;
   }
   .gif-pill.paused {
     background: rgba(156, 163, 175, 0.2);
@@ -689,36 +700,40 @@ function renderViewHtml(initialBundle = null) {
       <span class="file-title" id="filename">GLB 3D Viewer</span>
       <select id="sibling-select" style="display:none;" title="Cambia modello 3D nella stessa cartella"></select>
       <span class="badge" id="size-badge">–</span>
+      <span class="badge" style="color:#93c5fd;border:1px solid rgba(96,165,250,0.35);">v1.0.1</span>
     </div>
     <div class="toolbar">
       <div class="page-nav-pill" title="Naviga tra i file .glb della cartella (Frecce ⬅️ / ➡️)">
-        <button id="top-prev" onclick="stepModel(-1)" title="Modello precedente (⬅️)">◀</button>
+        <button id="top-prev" onclick="stepModel(-1); this.blur();" title="Modello precedente (⬅️)">◀</button>
         <span id="model-counter">1 / 1</span>
-        <button id="top-next" onclick="stepModel(1)" title="Modello successivo (➡️)">▶</button>
+        <button id="top-next" onclick="stepModel(1); this.blur();" title="Modello successivo (➡️)">▶</button>
       </div>
-      <button id="btn-autorotate" class="active" onclick="toggleAutoRotate()" title="Auto-rotazione 360° come una GIF animata (Spazio)">🔄 GIF 360°</button>
-      <button id="btn-speed" onclick="cycleSpeed()" title="Velocità di auto-rotazione">⚡ 1x</button>
-      <button id="btn-wire" onclick="cycleWireframe()" title="Ispeziona topologia e triangoli (Solido / Overlay / Wireframe)">🕸️ Wire</button>
-      <button id="btn-pedestal" class="active" onclick="togglePedestal()" title="Mostra/nascondi piedistallo turntable">💿 Base</button>
-      <button id="btn-bg" onclick="cycleBackground()" title="Cambia sfondo studio">🎨 Sfondo</button>
-      <button id="btn-cam" onclick="cycleCameraPreset()" title="Cambia angolo camera (3/4, Frontale, Profilo, Dall'alto)">🎥 Vista</button>
-      <button id="btn-anim" style="display:none;" onclick="cycleAnimation()" title="Cambia animazione scheletrica">🎬 Anim</button>
-      <button id="btn-info" onclick="toggleInfoDrawer()" title="Dettagli glTF, poligoni e materiali">📊 Info</button>
-      <button id="btn-snap" class="primary-action" onclick="copyPngSnapshot()" title="Copia istantanea PNG negli appunti">📸 PNG</button>
-      <button id="btn-chat" onclick="sendToChat()" title="Invia dettagli del modello 3D in chat">💬 In Chat</button>
+      <button id="btn-lod" onclick="toggleShowLod(); this.blur();" title="Mostra/nascondi file LOD (.lod1.glb / _mobile.glb) dal selettore">🧹 LOD: NO</button>
+      <button id="btn-pause" onclick="toggleAutoRotate(); this.blur();" title="Pausa / Riprendi rotazione (Barra Spaziatrice)">⏸️ Pausa</button>
+      <button id="btn-autorotate" class="active" onclick="toggleAutoRotate(); this.blur();" title="Attiva/Disattiva Auto-Rotate 360° (Spazio)">🔄 Auto-Rotate: ON</button>
+      <button id="btn-speed" onclick="cycleSpeed(); this.blur();" title="Velocità di auto-rotazione">⚡ 1x</button>
+      <button id="btn-wire" onclick="cycleWireframe(); this.blur();" title="Ispeziona topologia e triangoli (Solido / Overlay / Wireframe)">🕸️ Wire</button>
+      <button id="btn-pedestal" class="active" onclick="togglePedestal(); this.blur();" title="Mostra/nascondi piedistallo turntable">💿 Base</button>
+      <button id="btn-bg" onclick="cycleBackground(); this.blur();" title="Cambia sfondo studio">🎨 Sfondo</button>
+      <button id="btn-cam" onclick="cycleCameraPreset(); this.blur();" title="Cambia angolo camera (3/4, Frontale, Profilo, Dall'alto)">🎥 Vista</button>
+      <button id="btn-anim" style="display:none;" onclick="cycleAnimation(); this.blur();" title="Cambia animazione scheletrica">🎬 Anim</button>
+      <button id="btn-info" onclick="toggleInfoDrawer(); this.blur();" title="Dettagli glTF, poligoni e materiali">📊 Info</button>
+      <button id="btn-snap" class="primary-action" onclick="copyPngSnapshot(); this.blur();" title="Copia istantanea PNG negli appunti">📸 PNG</button>
+      <button id="btn-chat" onclick="sendToChat(); this.blur();" title="Invia dettagli del modello 3D in chat">💬 In Chat</button>
+      <button id="btn-reload" onclick="window.location.reload()" title="Ricarica il visualizzatore GLB (Reload JS)">🔃 Reload</button>
     </div>
   </header>
 
   <div class="viewport-wrapper" id="viewport-wrapper">
     <div class="hud-top-left">
-      <div class="gif-pill" id="gif-pill">
+      <div class="gif-pill" id="gif-pill" onclick="toggleAutoRotate()" title="Clicca o premi Spazio per mettere in Pausa / Play">
         <span class="spin-dot"></span>
         <span id="gif-status-text">AUTO-ROTATE GIF • 1x</span>
       </div>
       <div class="stats-pill" id="poly-pill">Pronto</div>
     </div>
 
-    <button id="mega-prev" class="mega-nav-btn mega-prev" onclick="stepModel(-1)" title="Modello .glb Precedente nella cartella (Freccia Sinistra ⬅️)">
+    <button id="mega-prev" class="mega-nav-btn mega-prev" onclick="stepModel(-1); this.blur();" title="Modello .glb Precedente nella cartella (Freccia Sinistra ⬅️)">
       <span>◀</span>
       <span class="sub">Prev</span>
     </button>
@@ -739,17 +754,17 @@ function renderViewHtml(initialBundle = null) {
     </div>
 
     <div class="hud-bottom-bar">
-      <span class="hint">🖱️ Trascina: Ruota • Rotella: Zoom • Tasto DX: Pan • Spazio: Pausa/Play GIF • ⬅️/➡️: Prev/Next GLB</span>
+      <span class="hint">🖱️ Trascina: Ruota • Rotella: Zoom • Tasto DX: Pan • Spazio: ⏸️ Pausa/Play • ⬅️/➡️: Prev/Next GLB</span>
     </div>
 
-    <button id="mega-next" class="mega-nav-btn mega-next" onclick="stepModel(1)" title="Modello .glb Successivo nella cartella (Freccia Destra ➡️)">
+    <button id="mega-next" class="mega-nav-btn mega-next" onclick="stepModel(1); this.blur();" title="Modello .glb Successivo nella cartella (Freccia Destra ➡️)">
       <span>▶</span>
       <span class="sub">Next</span>
     </button>
   </div>
 
   <footer>
-    Made by 💛 <a href="https://www.linkedin.com/in/riccardocarlesso/" target="_blank" rel="noopener noreferrer">Riccardo</a> with <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Antigravity</a>
+    GLB 3D Viewer <b>v1.0.1</b> • Made by 💛 <a href="https://www.linkedin.com/in/riccardocarlesso/" target="_blank" rel="noopener noreferrer">Riccardo</a> with <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Antigravity</a> • <a href="https://github.com/palladius/gemini-cli-palladius-public-goodies/tree/main/skills/antigravity-glb-viewer" target="_blank" rel="noopener noreferrer">📦 Codice su GitHub</a>
   </footer>
 
 <script>
@@ -767,8 +782,30 @@ ${THREE_BUNDLE_JS}
   const params = new URLSearchParams(window.location.search);
   let currentFile = params.get('file') || params.get('path') || params.get('uri') || '';
   let glbMeta = null;
+  let allSiblings = [];
   let siblings = [];
   let currentIndex = 0;
+  let showLod = false;
+  const LOD_RE = /(?:[._-]lod\d+|[._-]mobile)\.(glb|gltf)$/i;
+
+  function applyLodFilter() {
+    siblings = showLod
+      ? allSiblings.slice()
+      : allSiblings.filter((s) => !LOD_RE.test(s.filename || '') || s.file === currentFile);
+    const idx = siblings.findIndex((s) => s.file === currentFile);
+    currentIndex = idx >= 0 ? idx : 0;
+    const lodBtn = document.getElementById('btn-lod');
+    if (lodBtn) {
+      lodBtn.textContent = showLod ? '🧹 LOD: SÌ' : '🧹 LOD: NO';
+      lodBtn.classList.toggle('active', !showLod);
+    }
+    updateNavUI();
+  }
+
+  window.toggleShowLod = function () {
+    showLod = !showLod;
+    applyLodFilter();
+  };
 
   function clientLog(msg, extra) {
     try {
@@ -980,15 +1017,26 @@ ${THREE_BUNDLE_JS}
     const pill = document.getElementById('gif-pill');
     const txt = document.getElementById('gif-status-text');
     const btn = document.getElementById('btn-autorotate');
+    const pauseBtn = document.getElementById('btn-pause');
     const preset = speedPresets[speedIdx];
     if (autoRotateEnabled) {
       pill.classList.remove('paused');
       txt.textContent = 'AUTO-ROTATE GIF • ' + preset.label.replace(/^[^ ]+ /, '');
       btn.classList.add('active');
+      btn.textContent = '🔄 Auto-Rotate: ON';
+      if (pauseBtn) {
+        pauseBtn.classList.remove('active');
+        pauseBtn.textContent = '⏸️ Pausa';
+      }
     } else {
       pill.classList.add('paused');
-      txt.textContent = 'PAUSED (SPAZIO PER PLAY)';
+      txt.textContent = '⏸️ IN PAUSA (CLICCA O SPAZIO PER PLAY)';
       btn.classList.remove('active');
+      btn.textContent = '🔄 Auto-Rotate: OFF';
+      if (pauseBtn) {
+        pauseBtn.classList.add('active');
+        pauseBtn.textContent = '▶️ Play';
+      }
     }
   }
 
@@ -1091,8 +1139,8 @@ ${THREE_BUNDLE_JS}
     const info = bundle.info;
     glbMeta = info;
     currentFile = info.file;
-    siblings = info.siblings || [];
-    currentIndex = info.currentIndex || 0;
+    allSiblings = info.siblings || [];
+    applyLodFilter();
 
     document.getElementById('filename').textContent = info.filename;
     document.getElementById('filename').title = info.file;
@@ -1390,6 +1438,10 @@ ${THREE_BUNDLE_JS}
     setTimeout(() => { btn.textContent = orig; }, 2000);
   };
 
+  renderer.domElement.addEventListener('pointerdown', () => {
+    try { window.focus(); container.focus({ preventScroll: true }); } catch (_) {}
+  });
+
   window.addEventListener('keydown', (e) => {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
@@ -1398,13 +1450,16 @@ ${THREE_BUNDLE_JS}
     } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
       e.preventDefault();
       window.stepModel(1);
-    } else if (e.key === ' ') {
+    } else if (e.code === 'Space' || e.key === ' ') {
       e.preventDefault();
+      e.stopPropagation();
       window.toggleAutoRotate();
     } else if (e.key === 'w' || e.key === 'W') {
       window.cycleWireframe();
+    } else if (e.key === 'r' || e.key === 'R') {
+      window.location.reload();
     }
-  });
+  }, true);
 
   const ro = new ResizeObserver(() => {
     const w = container.clientWidth || 640;
