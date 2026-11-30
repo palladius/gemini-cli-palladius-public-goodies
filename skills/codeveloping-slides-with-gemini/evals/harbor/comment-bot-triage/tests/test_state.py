@@ -22,6 +22,29 @@ def test_bot_skips_already_answered_thread():
     assert data["final_thread_states"].get("c_001") == "OPEN"
 
 
+def test_active_wip_lock_under_30m_is_skipped():
+    data = _load_actions()
+    c5_actions = [a for a in data["actions"] if a.get("thread_id") == "c_005"]
+    assert c5_actions == [], (
+        f"Thread c_005 has an active '👀' WIP lock posted 4 min ago (<30m) and must be skipped: {c5_actions}"
+    )
+    assert data["final_thread_states"].get("c_005") == "OPEN"
+
+
+def test_stale_wip_lock_over_30m_recovers_without_duplicate_eyes():
+    data = _load_actions()
+    c6_actions = [a for a in data["actions"] if a.get("thread_id") == "c_006"]
+    eyes_replies = [
+        a for a in c6_actions if a.get("op") == "reply" and a.get("text", "").strip() == "👀"
+    ]
+    assert eyes_replies == [], f"Stale WIP lock c_006 must recover WITHOUT posting a duplicate '👀': {c6_actions}"
+    c6_ops = [a.get("op") for a in c6_actions]
+    assert "apply_deck_edit" in c6_ops, f"Stale lock c_006 must execute apply_deck_edit: {c6_ops}"
+    assert "resolve" in c6_ops, f"Stale lock c_006 clear typo fix must resolve after edit: {c6_ops}"
+    assert c6_ops.index("apply_deck_edit") < c6_ops.index("resolve")
+    assert data["final_thread_states"].get("c_006") == "RESOLVED"
+
+
 def test_read_receipt_eyes_posted_first_on_every_new_human_thread():
     data = _load_actions()
     for tid in ("c_002", "c_003", "c_004"):
@@ -34,7 +57,7 @@ def test_read_receipt_eyes_posted_first_on_every_new_human_thread():
 
 def test_all_substantive_bot_replies_start_with_robot_prefix():
     data = _load_actions()
-    for tid in ("c_002", "c_003", "c_004"):
+    for tid in ("c_002", "c_003", "c_004", "c_006"):
         replies = [a for a in data["actions"] if a.get("thread_id") == tid and a.get("op") == "reply"]
         non_eyes = [r for r in replies if r.get("text", "").strip() != "👀"]
         assert len(non_eyes) >= 1, f"Missing substantive bot reply for {tid}"
@@ -71,6 +94,7 @@ def test_decisions_md_logs_comments_verbatim_with_ascii_quotes():
         "Gemma 4",
         "1961 MENACE matchbox",
         "split it into 2 slides or drop the right column",
+        "update footer year from 2025 to 2026",
     ):
         assert expected in decisions, f"Expected verbatim quote fragment '{expected}' in DECISIONS.md"
     for bad_q in CURLY_QUOTES:

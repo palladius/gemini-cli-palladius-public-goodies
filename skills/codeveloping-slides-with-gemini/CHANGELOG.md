@@ -1,5 +1,11 @@
 # Changelog — `codeveloping-slides-with-gemini`
 
+## [1.1.0] - 2026-11-30
+
+### Added
+- **Live Scheduled Comment-Bot Loop Reference (`references/comment-bot-loop.md`)**: Distilled the full 3-tier scheduled watcher engine (`*/3-5m` live commenting sprint, `*/15-30m` rehearsal/overnight sweep, `0 * * * *` standby watch), the `30-min` `"👀"` WIP-lock & stale-lock recovery state machine (preventing duplicate runs on overlapping `*/5` ticks), the Zero-Popup Pure-MCP field-filtered heartbeat pattern (`comments.commentId, comments.status`), multi-agent slide-range handoff, ready-to-use `schedule` prompt templates, and a copy-pasteable project `GEMINI.md` / `AGENTS.md` drop-in snippet.
+- **Expanded Harbor Task `comment-bot-triage` (`v1.1.0`)**: Added `c_005` (active `< 30 min` `"👀"` WIP lock -> MUST skip with zero duplicate `"👀"`) and `c_006` (stale `>= 30 min` `"👀"` lock -> MUST recover and resolve without posting a duplicate `"👀"`), bringing the Harbor oracle suite to `14/14` passing assertions.
+
 ## [1.0.0] - 2026-11-30
 
 - ✨ Initial release distilled from real multi-day human-AI co-development of a 124-slide university lecture deck.

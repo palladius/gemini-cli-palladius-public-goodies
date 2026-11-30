@@ -1,3 +1,8 @@
+## [0.6.57] - 2026-11-30
+
+- 👀⏱️🤖 **`codeveloping-slides-with-gemini` (`v1.1.0`)**: Added **`references/comment-bot-loop.md`** capturing the full scheduled Google Slides comment-bot engine: 3-tier polling cadence (`*/3-5m` live commenting sprint, `*/15-30m` rehearsal/overnight sweep, `0 * * * *` standby), `30-min` `"👀"` WIP-lock & stale-lock recovery (preventing double-edits across overlapping ticks), Zero-Popup Pure-MCP field-filtered heartbeat (`comments.commentId, comments.status`), multi-agent slide-range handoff, ready-to-use `schedule` prompt templates, and a copy-pasteable project `GEMINI.md` / `AGENTS.md` drop-in block. Upgraded Harbor task `comment-bot-triage` to `v1.1.0` (`14/14` oracle assertions passing).
+- 🚀 Bumped version to 0.6.57 across all 4 extension/plugin manifests.
+
 ## [0.6.56] - 2026-11-30
 
 - ✨📽️🤖 **`codeveloping-slides-with-gemini` (`v1.0.0`)**: New public skill distilling end-to-end live human-agent Google Slides co-development:

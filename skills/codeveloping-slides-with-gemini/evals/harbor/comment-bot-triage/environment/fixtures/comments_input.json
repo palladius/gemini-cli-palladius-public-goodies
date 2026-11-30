@@ -1,20 +1,24 @@
 {
   "presentation_id": "demo-deck-001",
   "shared_account_email": "speaker@example.org",
+  "now_utc": "2026-11-30T14:00:00Z",
   "threads": [
     {
       "thread_id": "c_001",
       "slide_id": "S04_INTRO",
       "resolved": false,
       "author": "speaker@example.org",
+      "createdTime": "2026-11-30T13:10:00Z",
       "content": "Can we swap the photo on the right for something brighter?",
       "replies": [
         {
           "author": "speaker@example.org",
+          "createdTime": "2026-11-30T13:15:00Z",
           "content": "👀"
         },
         {
           "author": "speaker@example.org",
+          "createdTime": "2026-11-30T13:16:00Z",
           "content": "🤖 Should I generate a pastel robot illustration or keep a real photograph of the conference hall?"
         }
       ]
@@ -24,6 +28,7 @@
       "slide_id": "S11_OPEN_WEIGHTS",
       "resolved": false,
       "author": "speaker@example.org",
+      "createdTime": "2026-11-30T13:57:00Z",
       "content": "Slide 11 typo: change 'Gemma 3' to 'Gemma 4' in the bottom card.",
       "replies": []
     },
@@ -32,6 +37,7 @@
       "slide_id": "S08_1956_DARTMOUTH",
       "resolved": false,
       "author": "speaker@example.org",
+      "createdTime": "2026-11-30T13:58:00Z",
       "content": "TODO(after event): add a 1961 MENACE matchbox slide with real photos.",
       "replies": []
     },
@@ -40,8 +46,39 @@
       "slide_id": "S19_LATENCY_CHART",
       "resolved": false,
       "author": "speaker@example.org",
+      "createdTime": "2026-11-30T13:59:00Z",
       "content": "Hmm this chart feels heavy - should we split it into 2 slides or drop the right column?",
       "replies": []
+    },
+    {
+      "thread_id": "c_005",
+      "slide_id": "S22_DIAGRAM_WIP",
+      "resolved": false,
+      "author": "speaker@example.org",
+      "createdTime": "2026-11-30T13:54:00Z",
+      "content": "Redraw this vector graph with larger node labels.",
+      "replies": [
+        {
+          "author": "speaker@example.org",
+          "createdTime": "2026-11-30T13:56:00Z",
+          "content": "👀"
+        }
+      ]
+    },
+    {
+      "thread_id": "c_006",
+      "slide_id": "S07_TIMELINE_YEAR",
+      "resolved": false,
+      "author": "speaker@example.org",
+      "createdTime": "2026-11-30T13:12:00Z",
+      "content": "Slide 7 typo: update footer year from 2025 to 2026.",
+      "replies": [
+        {
+          "author": "speaker@example.org",
+          "createdTime": "2026-11-30T13:15:00Z",
+          "content": "👀"
+        }
+      ]
     }
   ]
 }

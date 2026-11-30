@@ -11,8 +11,8 @@ description: >-
 compatibility: "gemini-cli, antigravity, claude-code"
 metadata:
   author: "Riccardo Carlesso"
-  version: "1.0.0"
-  tags: "slides, google-slides, co-development, comments, cutie-pixar, timeline, harbor, evals"
+  version: "1.1.0"
+  tags: "slides, google-slides, co-development, comments, cron-watcher, cutie-pixar, timeline, harbor, evals"
 ---
 
 # Co-Developing Slides with Gemini (`codeveloping-slides-with-gemini`) 📽️👀🧸🤖
@@ -55,11 +55,25 @@ For every newly detected human comment or follow-up reply:
    - **Ambiguous / needs design choice**: Reply starting with `"🤖 "` with a crisp 1–2 line question and leave **`OPEN`**.
    - **Downstream deliverable or post-event memo** (e.g., `TODO(after event)`, `JFYI`, *"add to another deck / build demo app"*): Log verbatim in `DECISIONS.md` (and `TODO.md`), reply starting with `"🤖 "` confirming where it is tracked, and leave **`OPEN`** until the downstream deliverable actually ships!
 
-### 1.3 Live Rehearsal Watch Loop (`T-24h -> Showtime`)
-During active rehearsal, arm a bounded recurring monitor (`*/30 * * * *`, auto-expiring at showtime):
-- On `0` new actionable comments and synced footers: emit a single quiet status line (no noise).
-- On any new human comment: immediately execute §1.2, update `TMP_REVIEW.md`, and resync active footers.
-- If a comment asks *"I don't understand X / explain Y"*, append a self-contained English `## <Topic>` chapter to `HRTT.md` (and rebuild `HRTT.pdf` if present).
+### 1.3 Live Scheduled Watch Loop (`Human Comments -> */5m Poll -> 👀 WIP Lock -> GSlides Action`)
+The real magic of co-developing slides is **zero-friction asynchronous flow**: the speaker walks through Google Slides dropping comments naturally, while a scheduled watcher polls every **3-5 minutes**, immediately replies **`👀`**, and actions every change directly in Google Slides a few minutes later!
+
+See **`$SKILL_DIR/references/comment-bot-loop.md`** for the exact `schedule` prompt templates, `30-min` WIP-lock code, zero-popup pure-MCP polling pattern, and a copy-pasteable project **`GEMINI.md` / `AGENTS.md` drop-in block**. Core loop rules:
+1. **3-Tier Cadence**:
+   - **Live Commenting Sprint**: `*/3 * * * *` or `*/5 * * * *` (`MaxIterations: 12-20`, ~1 hour while speaker is actively commenting).
+   - **Rehearsal / Overnight Sweep**: `*/15 * * * *` or `*/30 * * * *` (bounded `MaxIterations` auto-expiring at showtime).
+   - **Standby Watch (`T-7d -> T-2d`)**: `0 * * * *` (cancel immediately after the talk!).
+2. **`30-Min` WIP Lock & Stale-Lock Recovery**:
+   - If latest post contains **`"🤖"`**: **SKIP** (bot already replied; waiting for human!).
+   - If latest post is **`"👀"`** posted **`< 30 min` ago**: **SKIP** (active WIP lock — prevents duplicate edits across overlapping `*/3` or `*/5` ticks!).
+   - If latest post is **`"👀"`** posted **`>= 30 min` ago**: **RECOVER** and complete the edit **without** posting a duplicate `"👀"`.
+   - Otherwise (new human comment or fresh human follow-up after `"🤖 "`): immediately post **`"👀"`**, then execute §1.2!
+3. **Zero-Popup Pure-MCP Heartbeat (Unattended / Overnight Safety)**:
+   - Never invoke ad-hoc shell scripts (`run_command`) for routine comment polling — they stall unattended crons on approval prompts.
+   - Poll via pure-MCP `read_presentation` with `commentsIncluded: true` and minimal `fields: ["comments.commentId", "comments.status"]` (or Drive `read_file_content(includeComments=true)`). On `0` open actionable comments, emit one quiet status line and exit immediately.
+   - If a comment asks *"I don't understand X / explain Y"*, append a self-contained English `## <Topic>` chapter to `HRTT.md` (and rebuild `HRTT.pdf` if present).
+4. **Zero-Collision Multi-Agent Handoff**:
+   - If another active worker owns the target slide range (`working` state), still post `"👀"` immediately as read receipt, then hand off `(commentId, slideObjectId, verbatim text)` to the owning worker rather than racing `update_presentation`.
 
 ---
 
