@@ -571,7 +571,165 @@ def generate_card_for_city(
         print(f"Saved 16:9 Nest Hub JPG: {out_jpg}", file=sys.stderr)
     return out_jpg
 
-def generate_vannacci_tts_mp3(city_name: str, api_key: str, out_mp3: Path) -> Path | None:
+PRIMARY_GAS_MODEL = "gemini-4-hydrogen"
+FALLBACK_GAS_MODEL = "gemini-4-argon"
+
+WEEKDAYS_IT = [
+    "lunedì",
+    "martedì",
+    "mercoledì",
+    "giovedì",
+    "venerdì",
+    "sabato",
+    "domenica",
+]
+
+DAILY_COMIC_ANGLES = [
+    "Stile Caserma Culinaria: entra in scena annusando il profumo del caffè o del cappuccino in cucina Carlesso e commenta il cielo sopra Zurigo con una battuta versiliese fresca.",
+    "Stile Bollettino Aeronautico & Correnti Elvetiche: osserva le nuvole o il sole sopra l'Uetliberg e il Grossmünster come un pilota/paracadutista toscano che studia il lancio.",
+    "Stile Nostalgia della Versilia vs Svizzera: confronta scherzosamente il lungomare di Viareggio o le Apuane con l'aria mattutina di Zurigo.",
+    "Stile Ispezione Vestiario & Equipaggiamento: passa in rassegna in modo buffo giacche, sciarpe, vestizione a cipolla o occhiali da sole prima di uscire da Todistrasse.",
+    "Stile Cronaca dei Tram Blu VBZ: commenta la precisione svizzera dei tram e delle biciclette sotto il meteo di oggi con ironia toscana verace.",
+    "Stile Proverbio Toscano del Mattino: apri con un proverbio o modo di dire toscano sempre diverso adatto al meteo di oggi, senza preamboli ripetitivi.",
+    "Stile Allenamento Mattutino: dà la carica atletica alla famiglia Carlesso commentando l'escursione termica tra mattina e pomeriggio.",
+]
+
+
+def build_dynamic_vannacci_script(
+    city_name: str,
+    air: dict,
+    water_temp: float | None,
+    target_dt: datetime | None = None,
+    api_key: str | None = None,
+) -> tuple[str, str]:
+    """
+    Generates a fresh, non-repetitive Tuscan (Viareggio) morning weather script for General Robertino:
+    1. Changes framing/impostazione every day (never repeats 'siccome ho perso le elezioni...').
+    2. Weekday vs Weekend aware:
+       - Saturday/Sunday: NEVER talks about school or work! Talks about weekend plans, relaxation, family outings.
+       - Monday-Friday: adapts to start of week, mid-week, or Friday pre-weekend.
+    3. Lake/Limmat water temperature rule:
+       - If water_temp < 16°C (or None): completely OMITTED from the spoken script (only shown in the 3D image).
+       - If water_temp >= 16°C: only briefly mentioned in passing (appena accennata).
+    """
+    dt = target_dt or datetime.now()
+    wd_idx = dt.weekday()  # 0=Mon .. 5=Sat, 6=Sun
+    wd_name = WEEKDAYS_IT[wd_idx]
+    is_weekend = wd_idx in (5, 6)
+    angle = DAILY_COMIC_ANGLES[(dt.toordinal() + dt.day) % len(DAILY_COMIC_ANGLES)]
+
+    # Rule 3: Only mention water temperature if >= 16.0°C (and only in passing)
+    mention_water = water_temp is not None and float(water_temp) >= 16.0
+    water_brief_it = (
+        f", con un accenno rapidissimo di massimo 5 parole al fatto che l'acqua del lago è a {round(water_temp)} gradi"
+        if mention_water
+        else ""
+    )
+    water_rule_instruction = (
+        f"Accenna solo di sfuggita (massimo 4-5 parole!) che l'acqua è a {round(water_temp)} gradi."
+        if mention_water
+        else "NON menzionare ASSOLUTAMENTE l'acqua della Limmat o del Lago di Zurigo (sotto i 16 gradi è vietato parlarne a voce, c'è già nel disegno!)."
+    )
+
+    # Rule 2: Weekend vs Weekday context
+    if wd_idx == 5:  # Sabato
+        day_context_instruction = (
+            "Oggi è SABATO (fine settimana!): è SEVERAMENTE VIETATO parlare di scuola o di andare a lavorare! "
+            "Parla invece di programmi da sabato in famiglia per Riccardo, Kate, Ale e Seby (es. gita fuori porta, passeggiata in centro o sull'Uetliberg, "
+            "colazione con calma, bicicletta se c'è bel tempo, oppure museo, giochi o cioccolata calda se piove)."
+        )
+    elif wd_idx == 6:  # Domenica
+        day_context_instruction = (
+            "Oggi è DOMENICA (fine settimana!): è SEVERAMENTE VIETATO parlare di scuola o di andare a lavorare! "
+            "Parla invece di domenica di relax in famiglia, dormita supplementare, pranzo domenicale, passeggiata o riposo dei guerrieri."
+        )
+    elif wd_idx == 4:  # Venerdì
+        day_context_instruction = (
+            "Oggi è VENERDÌ: ultimo sprint di scuola per i ragazzi e di lavoro prima del meritato fine settimana!"
+        )
+    elif wd_idx == 0:  # Lunedì
+        day_context_instruction = (
+            "Oggi è LUNEDÌ: inizia una nuova settimana, dai la sveglia con simpatia per ripartire tra scuola e impegni."
+        )
+    else:  # Martedì, Mercoledì, Giovedì
+        day_context_instruction = (
+            f"Oggi è {wd_name.upper()} (giorno feriale): cita con brio la giornata tra scuola e impegni senza usare frasi fatte."
+        )
+
+    # Varied deterministic fallback templates (in case offline / API unavailable)
+    water_fallback_clause = f" L'acqua tocca appena i {round(water_temp)} gradi." if mention_water else ""
+    if is_weekend:
+        if air.get("umbrella"):
+            fallback_script = (
+                f"Sveglia truppa Carlesso, buon {wd_name} mattina da {city_name}! "
+                f"Oggi niente scuola e niente sveglie da caserma, ma fori il cielo ci manda {air.get('condition_it', 'pioggia')} "
+                f"con temperature tra {air.get('min_temp')} e {air.get('max_temp')} gradi.{water_fallback_clause} "
+                f"Se uscite per una gita o una cioccolata calda in centro, pigliate l'ombrello, sennò godetevi il fine settimana belli comodi! "
+                f"Un saluto dal generale Robertino!"
+            )
+        else:
+            fallback_script = (
+                f"Buon {wd_name} famiglia Carlesso! Oggi libri chiusi e niente scuola, ché a {city_name} c'è {air.get('condition_it', 'bel tempo')} "
+                f"e il termometro viaggia dai {air.get('min_temp')} gradi della mattina fino ai {air.get('max_temp')} del pomeriggio.{water_fallback_clause} "
+                f"Niente ombrello: copritevi il giusto e buttatevi fori a godervi questo {wd_name} in famiglia! "
+                f"Passo e chiudo dal generale Robertino!"
+            )
+    else:
+        if air.get("umbrella"):
+            fallback_script = (
+                f"Buon {wd_name} mattina casa Carlesso! Qui a {city_name} oggi il cielo fa i capricci con {air.get('condition_it', 'pioggia')} "
+                f"e temperature dai {air.get('min_temp')} ai {air.get('max_temp')} gradi.{water_fallback_clause} "
+                f"Prima di schizzare tra scuola e impegni, infilate l'ombrello nello zaino e la giacca antipioggia! "
+                f"Buona giornata dal generale Robertino!"
+            )
+        else:
+            fallback_script = (
+                f"Su dalle brande famiglia Carlesso, buon {wd_name}! A {city_name} ci aspetta un cielo {air.get('condition_it', 'sereno')}, "
+                f"con {air.get('min_temp')} gradi di minima fresca e {air.get('max_temp')} di massima.{water_fallback_clause} "
+                f"L'ombrello lasciatelo pure a casa, vestitevi a cipolla e via a tutto gas per questo {wd_name}! "
+                f"Un saluto dal generale Robertino!"
+            )
+
+    resolved_key = get_api_key(api_key)
+    if not resolved_key:
+        return fallback_script, "template-fallback"
+
+    try:
+        from google import genai
+        client = genai.Client(api_key=resolved_key)
+        llm_prompt = (
+            f"Sei il Generale Robertino (parodia affettuosa, brillante e scanzonata in vernacolo toscano della Versilia/Viareggio). "
+            f"Scrivi un bollettino meteo mattutino di 3 frasi brevi e ritmate (massimo 65-75 parole in tutto, solo testo parlato puro senza markdown né asterischi) "
+            f"per la famiglia Carlesso a {city_name} per oggi, {wd_name} {dt.strftime('%d/%m/%Y')}.\n\n"
+            f"REGOLE TASSATIVE DI OGGI:\n"
+            f"1. CAMBIA IMPOSTAZIONE (NON ESSERE RIPETITIVO): NON dire MAI 'siccome ho perso le elezioni', NON usare sempre 'Attenti! Buongiorno famiglia Carlesso!' e NON chiudere sempre con 'Rompete le righe!'. "
+            f"Oggi usa questa angolazione comica specifica: {angle}\n"
+            f"2. GIORNO DELLA SETTIMANA ({wd_name.upper()}): {day_context_instruction}\n"
+            f"3. REGOLA ACQUA LAGO/LIMMAT: {water_rule_instruction}\n"
+            f"4. DATI METEO REALI DA CITARE CON NATURALEZZA: cielo {air.get('condition_it', 'variabile')}, "
+            f"minima {air.get('min_temp')}°C, massima {air.get('max_temp')}°C, "
+            f"probabilità pioggia {air.get('precip_prob', 0)}% ({'serve l ombrello' if air.get('umbrella') else 'non serve l ombrello'}){water_brief_it}."
+        )
+        for gas_model in (PRIMARY_GAS_MODEL, FALLBACK_GAS_MODEL):
+            try:
+                resp = client.models.generate_content(model=gas_model, contents=llm_prompt)
+                txt = (resp.text or "").strip().replace("*", "").replace("#", "")
+                if len(txt) > 50:
+                    return txt, gas_model
+            except Exception as inner_e:
+                print(f"Warning: {gas_model} script generation failed ({inner_e}), trying fallback...", file=sys.stderr)
+    except Exception as e:
+        print(f"Warning: Dynamic Vannacci script generation failed ({e}), using day-aware template.", file=sys.stderr)
+
+    return fallback_script, "template-fallback"
+
+
+def generate_vannacci_tts_mp3(
+    city_name: str,
+    api_key: str,
+    out_mp3: Path,
+    target_dt: datetime | None = None,
+) -> Path | None:
     """Generates the General Vannacci Tuscan (Viareggio) morning weather monologue at +10% speed via Gemini 2.5 Flash TTS."""
     import base64
     import subprocess
@@ -580,26 +738,15 @@ def generate_vannacci_tts_mp3(city_name: str, api_key: str, out_mp3: Path) -> Pa
     geo = geocode_city(city_name)
     air = fetch_air_weather(geo["lat"], geo["lon"], geo["timezone"])
     water = fetch_zuerichsee_water_temp() if geo["is_zurich"] else fetch_marine_water_temp(geo["lat"], geo["lon"])
-    water_str = (
-        f"Un parliamo poi dell'acqua della Limmat e del Lago di Zurigo: {round(water)} gradi appena, roba da veri incursori paracadutisti col costume di ghisa! "
-        if water is not None
-        else ""
+    spoken_script, gas_model_used = build_dynamic_vannacci_script(
+        geo["name"], air, water, target_dt=target_dt, api_key=api_key
     )
-    umbrella_str = (
-        "oggi niente scuse, pigliate tutti l'ombrello, mettetevi la giacca impermeabile e filate dritti a scuola e a lavorare!"
-        if air["umbrella"]
-        else "oggi niente ombrello, ma copritevi bene lo stesso e filate dritti a scuola e a lavorare!"
-    )
+    print(f"🎖️ Vannacci Script ({gas_model_used}): {spoken_script}", file=sys.stderr)
+
     prompt = (
         "Recita questo bollettino meteo in italiano con il MARCATISSIMO ACCENTO TOSCANO DI VIAREGGIO (Versilia) "
-        "tipico del Generale Roberto Vannacci: tono fiero, marziale, ironico e scanzonato, con la tipica C aspirata toscana e cadenza toscana verace:\n\n"
-        f"Attenti! Buongiorno famiglia Carlesso! "
-        f"Maremma bona, siccome ho perso le elezioni, m'hanno messo qui dentro a questo aggeggio a fare il meteo... per gl'italiani a Zurigo! "
-        f"E allora guardiamolo bene questo tempo di oggi a {geo['name']}: il cielo l'è {air['condition_it']}, "
-        f"la temperatura minima la scende a {air['min_temp']} gradi, mentre la massima l'arriva a {air['max_temp']} gradi nel pomeriggio. "
-        f"{water_str}"
-        f"Quindi ascoltate gli ordini: {umbrella_str} "
-        f"Rompete le righe! Un saluto dal vostro generale Robertino delle previsioni di Zurigo!"
+        "tipico del Generale Roberto Vannacci: tono fiero, brillante, ironico e scanzonato, con la tipica C aspirata toscana e cadenza toscana verace:\n\n"
+        f"{spoken_script}"
     )
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -654,6 +801,7 @@ def cast_image_to_nest_hub(
     duration_sec: int = 1800,
     city_name: str = "Zurich",
     api_key: str | None = None,
+    target_dt: datetime | None = None,
 ) -> bool:
     """
     Casts a 16:9 JPEG image persistently to the Google Nest Hub (Default Media Receiver),
@@ -673,7 +821,7 @@ def cast_image_to_nest_hub(
         return False
 
     intro_mp3 = image_path.parent / f"{image_path.stem}_vannacci.mp3"
-    tts_mp3 = generate_vannacci_tts_mp3(city_name, api_key, intro_mp3) if api_key else None
+    tts_mp3 = generate_vannacci_tts_mp3(city_name, api_key, intro_mp3, target_dt=target_dt) if api_key else None
 
     intro_mp4 = image_path.parent / f"{image_path.stem}_intro.mp4"
     seg_mp4 = image_path.parent / f"{image_path.stem}_seg10.mp4"
@@ -879,6 +1027,7 @@ def main():
             title=f"{args.city} Weather — {target_dt.strftime('%a %-d %b %Y')}",
             city_name=args.city,
             api_key=api_key,
+            target_dt=target_dt,
         )
 
     # 3. Optional second card if traveling away from Zurich

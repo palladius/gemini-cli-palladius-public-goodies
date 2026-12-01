@@ -10,12 +10,13 @@
   - **Bright "Cutie Pixar" Full-Bleed Visual Style** (`references/cutie-visual-style.md`): `16:9` sunlit pastel open left `40-45%` + literal cute cartoon robot metaphor on right `55-60%`, zero baked text, floating 1-punchline + `<= 14`-word sentence, zero dark `GLASS_CAPSULE` boxes, plus `256x256` RGBA micro-icon floodfill spec.
   - **Signature Deck Mechanics** (`references/deck-mechanics.md`): Dual `(X,Y)` piecewise non-linear chronological timeline (`x=596, y=10` + `y=366`), pixel-locked 2-slide reveals (`0 PT` drift), Teal `4pt` exercise ribbons + Blue `BEYOND THE LAB` reset pills, garish `#FFFF00` A/B Option pills, active-only footer luminance resync, and public `/viewform` QR vs Speaker-Notes `/edit` hygiene.
   - **Eval-Driven Development & Harbor v1.4 Benchmark Suite**: `EVAL.md` (`E01..E06` zero-leakage scenarios + Stage-2 multimodal visual rubric) + `3` executable Harbor `schema_version = "1.4"` tasks (`comment-bot-triage`, `dual-xy-timeline-and-footers`, `feedback-form-and-cutie-spec`) + Docker-free local oracle runner (`12/12` pytest assertions passing).
+- 📽️🎓📐 **`presentation-that-riccardo-likes` (`v1.8.0`)**: Added **§20 Help Riccardo Teach This (`HRTT.md`) — Math-Calibrated Speaker Study Guide**: whenever Riccardo flags any concept, acronym, diagram, or milestone as unclear in chat or Google Slides/Docs comments (*"non capisco X"*, *"spiegamelo"*, *"explain Y"*, `#HRTT`, `#TRTT`), logs the verbatim comment in local `DECISIONS.md` and appends a standalone English `## <Topic>` (`H2`) chapter to `HRTT.md` (`3-4` `#parlacomemangi` paragraphs + `3-5` primary/visual links) calibrated to Riccardo's strong Mathematics/Physics/SRE profile while unpacking ML/AI buzzwords and non-Ruby idioms from zero.
 - 🚀 Bumped version to 0.6.56 across all 4 extension/plugin manifests.
 
-## [0.6.55] - 2026-11-25
+## [0.6.55] - 2026-11-28
 
-- 📽️🎓📐 **`presentation-that-riccardo-likes` (`v1.8.0`)**: Added **§20 Help Riccardo Teach This (`HRTT.md`) — Math-Calibrated Speaker Study Guide**: whenever Riccardo flags any concept, acronym, diagram, or milestone as unclear in chat or Google Slides/Docs comments (*"non capisco X"*, *"spiegamelo"*, *"explain Y"*, `#HRTT`, `#TRTT`), logs the verbatim comment in local `DECISIONS.md` and appends a standalone English `## <Topic>` (`H2`) chapter to `HRTT.md` (`3-4` `#parlacomemangi` paragraphs + `3-5` primary/visual links) calibrated to Riccardo's strong Mathematics/Physics/SRE profile while unpacking ML/AI buzzwords and non-Ruby idioms from zero.
-- 🚀 Bumped version to 0.6.55 across all 4 extension/plugin manifests.
+- 💃🚫 **`chumbia` (`v1.5.5`)**: Replaced the fake Antigravity "📦 Archivia Chat" applet (POST to a non-existent `/_sidecar/send-message`, error swallowed, false "Sessione Archiviata") with an honest static Sign-Off Card + manual archive instructions, and added a rule to render it only when all Phase 1 gates pass.
+- 🚀 Bumped version to 0.6.55.
 
 ## [0.6.54] - 2026-11-23
 
@@ -133,6 +134,13 @@
 - 🇨🇭🍌 **`zurich-morning-weather` (`v0.1.1`)**:
   - Updated default model in `scripts/generate_weather_art.py` from retired `gemini-3-pro-image-preview` to `gemini-3-pro-image` and added `--model` (`-m`) CLI flag.
   - Updated `SKILL.md` CLI usage to reference `$SKILL_DIR`.
+
+## [0.6.38] - 2026-11-14
+
+- 🧊🔄 **`antigravity-glb-viewer` (`v0.2.1`) & Plugin `sidecars/glb-viewer/`**:
+  - Added interactive 3D Turntable GLB/GLTF Viewer Sidecar (`file_extensions: [".glb", ".gltf"]`) for Google Antigravity's Aux Pane and standalone CLI/web mode (`node main.mjs <file.glb>`).
+  - Bundled under both `skills/antigravity-glb-viewer/` and `<plugin_root>/sidecars/glb-viewer/` so Antigravity 2.28+ auto-discovers and starts the UI sidecar automatically whenever the `palladius-public-goodies` plugin is enabled.
+  - Self-contained single-script Three.js + OrbitControls + GLTFLoader bundle compatible with Electron `plugin://` custom protocol schemes, with 360° GIF-like auto-rotation, Prev/Next sibling navigation, wireframe overlay, skeletal animation support, PNG snapshot, and Chat context injection.
 
 ## [0.6.37] - 2026-11-07
 

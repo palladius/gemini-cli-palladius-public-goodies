@@ -17,6 +17,8 @@ import json
 import os
 import re
 import sys
+import shutil
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -272,6 +274,66 @@ def run_self_test() -> int:
     return 0
 
 
+def run_doctor(repo_root: Path) -> int:
+    """Inspect host-level and repo-level ai-ethics wiring (global GEMINI.md, chezmoi, skill plugin, gcert, repo)."""
+    print("🩺 [Carlessian AI Ethics Doctor — Host & Repo Diagnostic]")
+    home = Path.home()
+    issues = 0
+
+    # 1. Work vs Personal host detection (which gcert)
+    gcert_path = shutil.which("gcert")
+    if gcert_path:
+        print(f"  🏢 Host Context      : WORK MACHINE detected (gcert={gcert_path}) -> Corporate Air-Gap ACTIVE")
+    else:
+        print("  🏠 Host Context      : PERSONAL MACHINE (no gcert in PATH)")
+
+    # 2. Global ~/.gemini/GEMINI.md
+    global_gemini = home / ".gemini" / "GEMINI.md"
+    if global_gemini.exists():
+        txt = global_gemini.read_text(encoding="utf-8", errors="ignore")
+        has_ethics = "ai-ethics" in txt or "AI_ETHICS.md" in txt
+        has_airgap = "gcert" in txt or "Non-Exfiltration" in txt
+        print(
+            f"  🧠 Global GEMINI.md  : {'✅ HOOKED' if has_ethics else '❌ MISSING ai-ethics'} "
+            f"| Work Air-Gap: {'✅' if has_airgap else '⚠️ MISSING'} ({global_gemini})"
+        )
+        if not has_ethics:
+            issues += 1
+    else:
+        print(f"  🧠 Global GEMINI.md  : ❌ NOT FOUND at {global_gemini}")
+        issues += 1
+
+    # 3. Chezmoi template
+    chezmoi_tmpl = home / ".local" / "share" / "chezmoi" / "acadame" / "GEMINI.md.tmpl"
+    if chezmoi_tmpl.exists():
+        c_txt = chezmoi_tmpl.read_text(encoding="utf-8", errors="ignore")
+        c_ok = "ai-ethics" in c_txt
+        print(f"  📦 Chezmoi Template  : {'✅ HOOKED' if c_ok else '⚠️ MISSING ai-ethics'} ({chezmoi_tmpl})")
+    else:
+        print(f"  📦 Chezmoi Template  : ℹ️  Not present at {chezmoi_tmpl}")
+
+    # 4. Skill installation
+    print(f"  📚 Active Skill Dir  : ✅ {SKILL_DIR} (Template SHA-256: {CARLESSIAN_COMMONS_V1_1_SHA256[:16]}...)")
+    eu_ref = SKILL_DIR / "references" / "EU_AI_ACT.md"
+    const_ref = SKILL_DIR / "references" / "CARLESSIAN_CONSTITUTION.md"
+    print(
+        f"  🇪🇺 Reference Docs    : CARLESSIAN_CONSTITUTION.md={'✅' if const_ref.exists() else '❌'} "
+        f"| EU_AI_ACT.md={'✅' if eu_ref.exists() else '❌'}"
+    )
+
+    # 5. Current repository check
+    res = verify_repo(repo_root, strict_links=False)
+    if res["exists"] and res["body_valid"]:
+        print(
+            f"  📁 Repo AI_ETHICS.md : ✅ Verified v{res['version']} in {repo_root} "
+            f"(AGENTS/GEMINI linked: {'✅' if res['agents_md_linked'] else '⚠️ NO'})"
+        )
+    else:
+        print(f"  📁 Repo AI_ETHICS.md : ⚠️  Not installed or invalid in {repo_root} (run with --install)")
+
+    return 0 if issues == 0 else 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Verify or install AI_ETHICS.md (Carlessian Commons Ethics v1.0)."
@@ -322,6 +384,11 @@ def main() -> int:
         action="store_true",
         help="Run built-in unit tests for tamper detection.",
     )
+    parser.add_argument(
+        "--doctor",
+        action="store_true",
+        help="Run full host + repository diagnostic showing all active ai-ethics hooks.",
+    )
 
     args = parser.parse_args()
 
@@ -329,6 +396,9 @@ def main() -> int:
         return run_self_test()
 
     repo_root = Path(args.repo_path).resolve()
+
+    if args.doctor:
+        return run_doctor(repo_root)
 
     if args.install:
         installed = install_ethics(
