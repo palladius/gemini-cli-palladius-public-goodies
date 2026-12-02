@@ -1,7 +1,7 @@
 ---
 name: using-zapfast
 description: >-
-  💛 Guide for interacting with ZapFast (native Rust + egui WhatsApp client) on Linux/macOS/Windows: CLI URI targets, local XDG file paths, SQLCipher archive encryption pitfalls, and safe ways to export or inspect chats for AI agents.
+  (💛) Guide for interacting with ZapFast (native Rust + egui WhatsApp client) on Linux/macOS/Windows: CLI URI targets, local XDG file paths, SQLCipher archive encryption pitfalls, and safe ways to export or inspect chats for AI agents.
 compatibility: Gemini CLI
 metadata:
   version: "1.0.0"

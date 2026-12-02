@@ -1,7 +1,7 @@
 ---
 name: gemini-model-selector
 description: >-
-  💛 Provides current recommendations for Gemini, Nano Banana, Omni, Veo, and Lyria model selection, concise capability descriptions, deprecation alerts, and migration paths. Updated November 2026.
+  (💛) Provides current recommendations for Gemini, Nano Banana, Omni, Veo, and Lyria model selection, concise capability descriptions, deprecation alerts, and migration paths. Updated November 2026.
 compatibility: Antigravity / Gemini CLI
 metadata:
   version: 0.3.3

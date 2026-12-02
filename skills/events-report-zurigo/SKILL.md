@@ -1,7 +1,7 @@
 ---
 name: events-report-zurigo
 description: >-
-  Generates a verified daily report in Italian about upcoming events in Zurich (7-day window) and provides real-time Zurich cycling weather, lake water temperature (Zürichsee / Mythenquai / Tiefenbrunnen), and Colnago clothing tiers via scripts/bike_weather.py.
+  (💛) Generates a verified daily report in Italian about upcoming events in Zurich (7-day window) and provides real-time Zurich cycling weather, lake water temperature (Zürichsee / Mythenquai / Tiefenbrunnen), and Colnago clothing tiers via scripts/bike_weather.py.
 compatibility: Gemini CLI
 license: MIT
 metadata:

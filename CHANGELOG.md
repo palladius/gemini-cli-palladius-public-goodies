@@ -1,3 +1,8 @@
+## [0.6.59] - 2026-12-02
+
+- 💛 **All skills (`67/67`)**: Standardized every `SKILL.md` frontmatter `description` to start with `(💛) ` (updated 26 skills that were missing the prefix or used bare `💛` / `(💛🍓)`).
+- 🚀 Bumped version to 0.6.59 across all 4 extension/plugin manifests.
+
 ## [0.6.58] - 2026-12-02
 
 - 🧹💛 **`codeveloping-slides-with-gemini` (`v1.1.1`)**: Public hygiene polish — replaced personal email with `palladius@users.noreply.github.com` in Harbor `task.toml` manifests, anonymized `"27 Nov 2026, Rotkreuz"` to `"27 Nov 2026, ExampleConf"` in `dual-xy-timeline-and-footers`, updated `EVAL.md` local oracle command to `uv run --with pytest`, and added the skill to `README.md`.
