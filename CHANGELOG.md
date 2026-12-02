@@ -1,3 +1,8 @@
+## [0.6.60] - 2026-12-02
+
+- 🎲📜 **`antigravity-dnd-character-viewer` (`v0.1.0`)**: Added zero-NPM 1982 D&D BECMI Character Record Sheet UI Sidecar (`scripts/main.mjs`, `scripts/sidecar.json`, `examples/raistlin.character.json`, `scripts/test_dnd_viewer.sh`, `CHANGELOG.md`) with smoke test and `0` validation warnings.
+- 🚀 Bumped version to 0.6.60 across all 4 extension/plugin manifests.
+
 ## [0.6.59] - 2026-12-02
 
 - 💛 **All skills (`67/67`)**: Standardized every `SKILL.md` frontmatter `description` to start with `(💛) ` (updated 26 skills that were missing the prefix or used bare `💛` / `(💛🍓)`).

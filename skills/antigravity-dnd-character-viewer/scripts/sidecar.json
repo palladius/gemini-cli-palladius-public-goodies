@@ -1,0 +1,19 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "D&D Sheet Viewer",
+  "description": "Interactive 1982 D&D BECMI Character Record Sheet viewer for .character.json / .dnd.json files (STR/DEX/CON/INT/WIS/CHA, modifiers, HP, AC, Saving Throws, Skills). Open with sidecar://dnd-character-viewer/view.html?path=/abs/hero.character.json",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "D&D Sheet Viewer",
+    "views": [
+      {
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "path": "/view.html",
+        "title": "D&D Character Sheet",
+        "file_extensions": [".character.json", ".dnd.json"]
+      }
+    ]
+  }
+}

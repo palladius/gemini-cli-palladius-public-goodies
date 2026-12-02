@@ -1,0 +1,46 @@
+{
+  "name": "Riccardino the Red",
+  "player": "Riccardo Carlesso (@SREccardo)",
+  "dungeon_master": "Google Antigravity",
+  "class": "Red-Robed Wizard (DevRel / SRE)",
+  "alignment": "Chaotic Good",
+  "level": 14,
+  "becmi_tier": "Master",
+  "xp": 142500,
+  "next_level_xp": 200000,
+  "hp": { "current": 48, "max": 52 },
+  "ac": 2,
+  "movement_rate": "120' (40')",
+  "abilities": {
+    "STR": 10,
+    "DEX": 15,
+    "CON": 14,
+    "INT": 18,
+    "WIS": 16,
+    "CHA": 17
+  },
+  "saving_throws": {
+    "Poison or Death Ray": 11,
+    "Magic Wand": 12,
+    "Turn to Stone / Paralysis": 12,
+    "Dragon Breath": 14,
+    "Spells or Magic Staff": 13
+  },
+  "general_skills": [
+    "GEMINI.md (Slim <30-line invariants)",
+    "Interactive Diff Line-Quoting",
+    "Planning Mode & Artifacts"
+  ],
+  "special_skills": [
+    "niccolo-game-design (Managers + Event Bus)",
+    "antigravity-glb-viewer (3D Aux Pane)",
+    "chumbia (End-of-Session Cleanup + /learn)",
+    "speedgrapher (Numeric AI-Slop Gate)"
+  ],
+  "equipment": [
+    { "item": "Staff of the Ruby Harness (+3)", "enc": 40 },
+    { "item": "Alphatia Skill Tome (SKILL.md)", "enc": 20 },
+    { "item": "Scroll of Deterministic Hooks (hooks.json)", "enc": 5 },
+    { "item": "Crystal Orb of /browser QA", "enc": 15 }
+  ]
+}
