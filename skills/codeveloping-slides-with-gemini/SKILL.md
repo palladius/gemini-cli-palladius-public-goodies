@@ -11,7 +11,7 @@ description: >-
 compatibility: "gemini-cli, antigravity, claude-code"
 metadata:
   author: "Riccardo Carlesso"
-  version: "1.1.0"
+  version: "1.1.1"
   tags: "slides, google-slides, co-development, comments, cron-watcher, cutie-pixar, timeline, harbor, evals"
 ---
 

@@ -34,7 +34,7 @@ uv run harbor run -p "$SKILL_DIR/evals/harbor/comment-bot-triage" \
   --agent gemini-cli --model gemini/gemini-2.5-pro
 
 # 3. Quick local pytest smoke check without Docker
-python3 "$SKILL_DIR/evals/harbor/run_local_oracle_checks.py"
+uv run --with pytest python3 "$SKILL_DIR/evals/harbor/run_local_oracle_checks.py"
 ```
 
 ---

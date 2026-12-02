@@ -1,6 +1,6 @@
 {
   "canvas_pt": {"width": 720.0, "height": 405.0},
-  "venue_footer_prefix": "27 Nov 2026, Rotkreuz",
+  "venue_footer_prefix": "27 Nov 2026, ExampleConf",
   "timeline_span": {"start_year": 1943, "end_year": 2027},
   "slides": [
     {

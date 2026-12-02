@@ -1,5 +1,10 @@
 # Changelog — `codeveloping-slides-with-gemini`
 
+## [1.1.1] - 2026-12-02
+
+### Changed
+- **Public Hygiene & Harbor Runner**: Replaced personal Gmail with `palladius@users.noreply.github.com` in the 3 Harbor `task.toml` manifests, anonymized `"27 Nov 2026, Rotkreuz"` to `"27 Nov 2026, ExampleConf"` in `dual-xy-timeline-and-footers`, and updated `EVAL.md` to invoke the Docker-free oracle via `uv run --with pytest python3`.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added

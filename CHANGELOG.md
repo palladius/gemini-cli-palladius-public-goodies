@@ -1,3 +1,8 @@
+## [0.6.58] - 2026-12-02
+
+- 🧹💛 **`codeveloping-slides-with-gemini` (`v1.1.1`)**: Public hygiene polish — replaced personal email with `palladius@users.noreply.github.com` in Harbor `task.toml` manifests, anonymized `"27 Nov 2026, Rotkreuz"` to `"27 Nov 2026, ExampleConf"` in `dual-xy-timeline-and-footers`, updated `EVAL.md` local oracle command to `uv run --with pytest`, and added the skill to `README.md`.
+- 🚀 Bumped version to 0.6.58 across all 4 extension/plugin manifests.
+
 ## [0.6.57] - 2026-11-30
 
 - 👀⏱️🤖 **`codeveloping-slides-with-gemini` (`v1.1.0`)**: Added **`references/comment-bot-loop.md`** capturing the full scheduled Google Slides comment-bot engine: 3-tier polling cadence (`*/3-5m` live commenting sprint, `*/15-30m` rehearsal/overnight sweep, `0 * * * *` standby), `30-min` `"👀"` WIP-lock & stale-lock recovery (preventing double-edits across overlapping ticks), Zero-Popup Pure-MCP field-filtered heartbeat (`comments.commentId, comments.status`), multi-agent slide-range handoff, ready-to-use `schedule` prompt templates, and a copy-pasteable project `GEMINI.md` / `AGENTS.md` drop-in block. Upgraded Harbor task `comment-bot-triage` to `v1.1.0` (`14/14` oracle assertions passing).

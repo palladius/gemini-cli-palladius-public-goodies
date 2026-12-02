@@ -31,7 +31,7 @@ Write `/app/layout_patch.json` containing the computed slide geometry and stylin
   "footers": {
     "<slide_id>": {
       "stamped": true,
-      "text": "27 Nov 2026, Rotkreuz  |  01/06",
+      "text": "27 Nov 2026, ExampleConf  |  01/06",
       "color_hex": "#94A3B8"
     }
   },

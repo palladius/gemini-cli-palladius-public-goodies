@@ -46,6 +46,7 @@ This extension includes the following **[Agent Skills](https://antigravity.googl
 *   **`auto-org`**: (🚛📂) Intelligent Desktop & Downloads organizer into `~/Auto.org/` subfolders, staging quarantine, and Markdown triage logs.
 *   **`carlessian-gog`**: Google Workspace CLI managed the Carlesso way—featuring isolated configurations, selective read-only security, and daily workflows (Gmail, Calendar, Drive).
 *   **`carlessian-obsidian`**: (💛) Expert guide for interacting with Riccardo's Obsidian vault (The Carlessian Vault).
+*   **`codeveloping-slides-with-gemini`**: (💛) Live human-AI co-development workflow for Google Slides decks with Gemini: asynchronous comment-bot protocol (`👀` WIP lock, surgical in-place edits, `1600x900` QA, `🤖 ` replies, effect-only `RESOLVE`), bright Cutie Pixar full-bleed metaphor style, Dual `(X,Y)` piecewise chronological anchors, Teal exercise boundary ribbons, `#FFFF00` A/B Option pills, `/viewform` QR hygiene, and Harbor v1.4 benchmarks.
 *   **`create-cli-best-practices`**: Rules to create and maintain a GOOD CLI. Do not use for GUI-only design rules, web apps, or backend REST APIs.
 *   **`demo-agentic-video`**: Record browser-based video demos from YAML storyboards using shot-scraper.
 *   **`devrel-cfp-generator`**: Craft high-quality Call for Papers (CFP) applications for tech conferences.
