@@ -309,10 +309,10 @@ def render_marp_to_pngs(compiled_md: Path, slides_dir: Path) -> list[Path]:
         shutil.copy2(compiled_md, local_md)
 
     out_pattern = cache_dir / "slide.png"
+    marp_bin = shutil.which("marp")
+    marp_cmd = [marp_bin] if marp_bin else ["npx", "--yes", "@marp-team/marp-cli"]
     cmd = [
-        "npx",
-        "--yes",
-        "@marp-team/marp-cli",
+        *marp_cmd,
         "--html",
         "--allow-local-files",
         "--images",
@@ -403,7 +403,7 @@ def build_slides_payload(
         else:
             dest_png = png_path.resolve()
 
-        wm_matches = re.findall(r"(?:deck-(?:en|it)/[^\s<\"']+\.md|[^\s<\"'/]+\.md)", sec)
+        wm_matches = re.findall(r"(?:deck-(?:en|it)/[^\s<\"']+\.(?:md|marp)|[^\s<\"'/]+\.(?:md|marp))", sec)
         source_rel = wm_matches[-1] if wm_matches else f"slide_{idx:03d}.md"
         cand_abs = (slides_dir / source_rel).resolve()
         source_abs = str(cand_abs if cand_abs.is_file() else compiled_md.resolve())
@@ -989,7 +989,7 @@ def main() -> None:
     )
     parser.add_argument(
         "target",
-        help="Path to a Marp .md file (single deck or @import manifest) or directory of rendered slide.*.png images.",
+        help="Path to a Marp file (.marp, .marp.md, or .md; single deck or @import manifest) or directory of rendered slide.*.png images.",
     )
     parser.add_argument(
         "-o",
@@ -1039,14 +1039,22 @@ def main() -> None:
     if target_path.is_dir():
         slug = target_path.name
         slides_dir = target_path
-        compiled_md = target_path / "slides.md"
+        compiled_md = next(
+            (target_path / name for name in ("slides.marp.md", "slides.marp", "slides.md") if (target_path / name).is_file()),
+            target_path / "slides.md",
+        )
         png_files = sorted(target_path.glob("slide.*.png"))
         if not png_files:
             print(f"❌ Error: No slide.*.png found in directory {target_path}", file=sys.stderr)
             sys.exit(1)
     else:
         parent_name = target_path.parent.name
-        slug = parent_name if target_path.stem == "slides" and parent_name != "slides" else target_path.stem
+        raw_stem = (
+            target_path.name[: -len(".marp.md")]
+            if target_path.name.lower().endswith(".marp.md")
+            else target_path.stem
+        )
+        slug = parent_name if raw_stem == "slides" and parent_name != "slides" else raw_stem
         slides_dir = find_slides_root(target_path)
         work_dir = Path(tempfile.gettempdir()) / "marpione_work"
         work_dir.mkdir(parents=True, exist_ok=True)

@@ -3,7 +3,7 @@
   "args": ["main.mjs"],
   "restart_policy": "always",
   "display_name": "Marpione Slides 🎭",
-  "description": "Marpione (marpi1) — Visualizzatore interattivo di slide Marp con Copy PNG e Paste to Conversation per Antigravity.",
+  "description": "Marpione (marpi1) — Interactive Marp slide deck viewer (.marp, .marp.md, .md) with Copy PNG and Paste to Conversation.",
   "has_web_ui": true,
   "ui_config": {
     "display_name": "Marpione Slides 🎭",
@@ -11,7 +11,8 @@
       {
         "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
         "path": "/view.html",
-        "title": "Marpione Slides 🎭"
+        "title": "Marpione Slides 🎭",
+        "file_extensions": [".marp", ".marp.md"]
       }
     ]
   }

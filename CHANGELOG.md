@@ -1,3 +1,8 @@
+## [0.6.61] - 2026-12-03
+
+- 🎭 **`marpione` (`v0.2.0`)**: Added `"file_extensions": [".marp", ".marp.md"]` to `scripts/sidecar.json` (`*.marp` 1-click inline Aux Pane open, `*.marp.md` Markdown-friendly + `"Open with -> Marpione Slides"`), accepted both `?file=` / `?path=` and `?conversationId=` in `scripts/main.mjs`, preferred local `marp` binary + `.marp`/`.marp.md` stem/watermark handling in `scripts/marpione.py`, and added `skills/marpione/CHANGELOG.md`.
+- 🚀 Bumped version to 0.6.61 across all 4 extension/plugin manifests.
+
 ## [0.6.60] - 2026-12-02
 
 - 🎲📜 **`antigravity-dnd-character-viewer` (`v0.1.0`)**: Added zero-NPM 1982 D&D BECMI Character Record Sheet UI Sidecar (`scripts/main.mjs`, `scripts/sidecar.json`, `examples/raistlin.character.json`, `scripts/test_dnd_viewer.sh`, `CHANGELOG.md`) with smoke test and `0` validation warnings.

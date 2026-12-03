@@ -9,14 +9,21 @@ description: >-
   invokes /marpione or /marpi1, or asks to view, scrub, or paste Marp slides inline.
 compatibility: Antigravity, Gemini CLI, Claude
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   author: "Riccardo Carlesso"
   tags: "marpione, marpi1, marp, slides, presentation, antigravity_sidecar, generative_ui"
 ---
 
 # 🎭 Marpione (`/marpione` & `/marpi1`) — Inline Marp Slide Viewer & Sidecar
 
-**Marpione** (`marpi1`) turns any Marp presentation (single `.md` file or multi-file `@import "..."` manifest deck) into a rich, interactive **Generative UI inline widget (`<agent-embed>`)** and dockable **Antigravity Aux Pane Sidecar**.
+**Marpione** (`marpi1`) turns any Marp presentation (single `.marp` / `.marp.md` / `.md` file or multi-file `@import "..."` manifest deck) into a rich, interactive **Generative UI inline widget (`<agent-embed>`)** and dockable **Antigravity Aux Pane Sidecar**.
+
+## Recommended File Extensions (`.marp` vs `.marp.md`)
+
+`sidecar.json` registers **`"file_extensions": [".marp", ".marp.md"]`**:
+- **`*.marp`**: Opens directly in Marpione on a **single click** in the inline Aux Pane File Viewer (standard single-segment `extname` match).
+- **`*.marp.md`**: Preserves native Markdown syntax highlighting and preview in GitHub, Obsidian, and editors, while appearing in **"Open with → Marpione Slides 🎭"** and opening via `sidecar://marpione/view.html?file=/abs/path/to/deck.marp.md` (both `?file=` and `?path=` query parameters are supported).
+- **`*.md`**: Still fully supported via CLI (`marpione slides.md`), `/marpione`, `/marpi1`, or `sidecar://marpione/view.html?file=...`.
 
 ---
 
@@ -24,9 +31,9 @@ metadata:
 
 All code is 100% self-contained inside `$SKILL_DIR/scripts/`:
 - `$SKILL_DIR/scripts/marpione.py`: Zero-dependency Python 3 CLI & `<agent-embed>` HTML builder (resolves `@import` manifests, renders high-DPI PNGs via `@marp-team/marp-cli` with SHA-256 caching in `/tmp/marpione_cache/`, encodes inline WebP/PNG data URLs, and injects the live Sidecar bridge config).
-- `$SKILL_DIR/scripts/main.mjs`: Node.js `sidecar_sdk` server providing both the Aux Pane UI (`/view.html`) and the local CORS bridge (`/api/bridge-config`, `/_sidecar/send-message`) so **💬 Paste to Conversation** works on every machine (`derek`, macOS, Linux).
-- `$SKILL_DIR/scripts/sidecar.json`: Antigravity UI Sidecar manifest (`SIDECAR_UI_ENTRYPOINT_AUX_PANE`).
-- `$SKILL_DIR/scripts/install_marpione.sh`: One-command installer for any workstation (`derek`, macOS, Linux) that hardlinks the sidecar into `~/.gemini/config/sidecars/marpione/`, symlinks `marpione` and `marpi1` into `~/.local/bin/`, and links the skills into `~/.gemini/config/skills/`.
+- `$SKILL_DIR/scripts/main.mjs`: Node.js `sidecar_sdk` server providing both the Aux Pane UI (`/view.html`, accepting `?file=` or `?path=` plus `?conversationId=`) and the local CORS bridge (`/api/bridge-config`, `/_sidecar/send-message`) so **💬 Paste to Conversation** works on every machine (macOS, Linux).
+- `$SKILL_DIR/scripts/sidecar.json`: Antigravity UI Sidecar manifest (`SIDECAR_UI_ENTRYPOINT_AUX_PANE`, `file_extensions: [".marp", ".marp.md"]`).
+- `$SKILL_DIR/scripts/install_marpione.sh`: One-command installer for any workstation (macOS, Linux) that hardlinks the sidecar into `~/.gemini/config/sidecars/marpione/`, symlinks `marpione` and `marpi1` into `~/.local/bin/`, and links the skills into `~/.gemini/config/skills/`.
 
 ---
 
@@ -68,7 +75,7 @@ Include the `<agent-embed>` tag (and optional Aux Pane sidecar pill) in your res
 
 ---
 
-## Installation on Any Machine (`derek`, macOS, Linux)
+## Installation on Any Machine (macOS, Linux)
 
 Run the bundled installer script:
 
