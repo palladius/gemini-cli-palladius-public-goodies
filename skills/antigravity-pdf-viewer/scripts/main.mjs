@@ -477,7 +477,7 @@ const VIEW_HTML = `<!DOCTYPE html>
 
 <script>
   const params = new URLSearchParams(window.location.search);
-  let currentFile = params.get('file') || '';
+  let currentFile = params.get('file') || params.get('path') || '';
   let zoomPct = 100;
   let pdfMeta = null;
   let showingText = false;

@@ -1,5 +1,8 @@
 # CHANGELOG for antigravity-pdf-viewer
 
+## 0.1.4 (2026-12-03)
+- Fixed frontend URL query parameter parsing in `scripts/main.mjs` to accept both `?file=` (auto-interception) and `?path=` (manual `sidecar://` deep links), matching backend `/api/info` and sibling sidecars (`glb-viewer`, `marpione`).
+
 ## 0.1.3 (2026-11-05)
 - Added cross-platform Poppler binary discovery (`findPopplerBin`) in `scripts/main.mjs` supporting macOS Homebrew (`/opt/homebrew/bin`, `/usr/local/bin`) alongside Linux `/usr/bin` for `pdftoppm`, `pdfinfo`, and `pdftotext`.
 

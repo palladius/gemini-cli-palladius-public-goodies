@@ -1,3 +1,8 @@
+## [0.6.62] - 2026-12-03
+
+- 📄🐛 **`antigravity-pdf-viewer` (`v0.1.4`)**: Fixed frontend query param parsing in `scripts/main.mjs` to accept both `?file=` and `?path=` (`params.get('file') || params.get('path') || ''`) so manual `sidecar://pdf-viewer/view.html?path=...` links work identically to auto-intercepted `?file=` links.
+- 🚀 Bumped version to 0.6.62 across all 4 extension/plugin manifests.
+
 ## [0.6.61] - 2026-12-03
 
 - 🎭 **`marpione` (`v0.2.0`)**: Added `"file_extensions": [".marp", ".marp.md"]` to `scripts/sidecar.json` (`*.marp` 1-click inline Aux Pane open, `*.marp.md` Markdown-friendly + `"Open with -> Marpione Slides"`), accepted both `?file=` / `?path=` and `?conversationId=` in `scripts/main.mjs`, preferred local `marp` binary + `.marp`/`.marp.md` stem/watermark handling in `scripts/marpione.py`, and added `skills/marpione/CHANGELOG.md`.

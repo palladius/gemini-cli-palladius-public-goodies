@@ -8,7 +8,7 @@ description: >-
   multi-profile "Open in Chrome for Printing" via xdg-open-as.
 compatibility: Antigravity, Gemini CLI
 metadata:
-  version: 0.1.3
+  version: 0.1.4
   tags: antigravity_sidecar, pdf, utility
 ---
 # Antigravity Inline PDF Viewer Sidecar (`antigravity-pdf-viewer`)
