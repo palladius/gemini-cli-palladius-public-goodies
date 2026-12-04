@@ -1,3 +1,8 @@
+## [0.6.64] - 2026-12-04
+
+- 🧠💃 **`chumbia` (`v1.5.6`)**: Updated Phase 3 (`/learn` Piggyback) routing to distinguish cross-machine chezmoi learnings (`AGENTS_GLOBAL.md`), Git-repo learnings (`<repo>/GEMINI.md` / `AGENTS.md`), and single-host memories (`AGENTS_LOCAL.md`).
+- 🚀 Bumped version to 0.6.64 across all 4 extension/plugin manifests.
+
 ## [0.6.63] - 2026-12-04
 
 - 🛠️ **`carlessian-justfile` (`v1.0.0`)**: Added new public skill codifying Carlessian `justfile` / `Justfile` conventions — explicit safe `default: @just --list` + `list: default` first, standard AX & `/chumbia` recipes (`list`, `test`, `run`/`deploy`, `clean`), safe `clean` invariants (`*.tfstate*` & agent worktree protection), portable paths (`env_var("HOME")`, `justfile_directory()`), and untracked `justfile.riccardo` overlays via `.git/info/exclude` for upstream repos.

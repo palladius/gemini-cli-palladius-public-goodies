@@ -14,7 +14,7 @@ description: >-
   and concludes with CHUMBIA! so the session can be archived.
 compatibility: gemini-cli, antigravity, claude, t3-code
 metadata:
-  version: "1.5.5"
+  version: "1.5.6"
   author: "Riccardo Carlesso"
   tags: "cleanup, git, worktree, branch, workflow, session-end, chumbia, hygiene, learn, learnings, breadcrumbs, superpowers, t3-code, mcp, auto-archive"
 ---
@@ -179,14 +179,15 @@ Before declaring `CHUMBIA!`, run a `/learn` pass and an **Agent Experience (AX)*
          --fix "<the deterministic AX rule or Golden Path fix>"
      fi
      ```
-3. **Target Routing — NEVER Edit Chezmoi-Managed Global `AGENTS.md` / `GEMINI.md`**:
-   - 🚫 **NEVER write learnings directly into `~/.gemini/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/AGENTS.md`, or `~/GEMINI.md`** — those are chezmoi-managed and identical/templated across machines!
+3. **Target Routing — NEVER Edit Rendered `~/.gemini/AGENTS.md` / `GEMINI.md` Directly**:
+   - 🚫 **NEVER edit `~/.gemini/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/AGENTS.md`, or `~/GEMINI.md` directly** — those are rendered by chezmoi!
    - Route each learning to the proper destination:
-     - **Repo / project-specific learning** -> the repository's `AGENTS.md` (or the relevant `skills/<name>/SKILL.md`).
-     - **Global / user-wide learning** -> **`~/.gemini/carlessian/AGENTS_LOCAL.md`** (unmanaged by chezmoi after creation).
+     - **Repo / project-specific** (anything tied to a Git repo, which already syncs across all machines via Git) -> that repo's `GEMINI.md` / `AGENTS.md` (or `skills/<name>/SKILL.md`).
+     - **Cross-machine / ALL computers** (universal rules, gotchas, tooling lessons) -> **`~/.local/share/chezmoi/acadame/dot_gemini/carlessian/AGENTS_GLOBAL.md`** (then `just apply-agents`; respects `autopush-enabled`).
+     - **Machine-local ONLY** (host-specific hardware, local mounts/paths) -> **`~/.gemini/carlessian/AGENTS_LOCAL.md`** (unmanaged by chezmoi after creation).
      - **Work-only learning** (only on work machines) -> **`~/.gemini/carlessian/AGENTS_WORK.md`** (never leak work details into personal or public repos).
 4. **Persist or Stage the Learnings**:
-   - Save directly to the appropriate routed file above if clearly warranted, and always output a ready-to-copy `/learn` snippet with an explicit destination hint (e.g., `/learn [target: ~/.gemini/carlessian/AGENTS_LOCAL.md] <frase>` or `/learn [AX] <frase>`), so built-in `/learn` commands never pollute `~/.gemini/GEMINI.md`.
+   - Save directly to the appropriate routed file above if clearly warranted, and always output a ready-to-copy `/learn` snippet with the right destination (`<repo>/GEMINI.md` for repo-specific, chezmoi `AGENTS_GLOBAL.md` for cross-machine, `AGENTS_LOCAL.md` only for machine-local), so built-in `/learn` commands never pollute `~/.gemini/GEMINI.md` or strand cross-machine/git learnings on a single host.
 
 ---
 

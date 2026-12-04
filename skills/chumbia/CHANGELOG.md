@@ -2,6 +2,10 @@
 
 All notable changes to this skill will be documented in this file.
 
+## [1.5.6] - 2026-12-04
+
+- 🧠 **Chezmoi Cross-Machine vs Machine-Local `/learn` Routing**: Updated Phase 3 target routing so universal/cross-machine learnings go to chezmoi-managed `AGENTS_GLOBAL.md`, Git-repo learnings go to `<repo>/GEMINI.md` / `AGENTS.md` (which already sync across all machines), and `AGENTS_LOCAL.md` is reserved strictly for single-host quirks.
+
 ## [1.3.0] - 2026-10-27
 
 - 📌 **`.chumbia.touch` Breadcrumb Lock**: Added Phase 0 creation of `<GIT_ROOT>/.chumbia.touch` (with ISO timestamp, branch, and status) at the start of `chumbia_audit.sh` and removal via `chumbia_audit.sh --complete` in Phase 4. Enables the companion `git-disk-cleanup` skill to detect interrupted or failed `/chumbia` executions across `$GIT_WORKSPACE_DIR`.
