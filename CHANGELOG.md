@@ -1,3 +1,8 @@
+## [0.6.63] - 2026-12-04
+
+- 🛠️ **`carlessian-justfile` (`v1.0.0`)**: Added new public skill codifying Carlessian `justfile` / `Justfile` conventions — explicit safe `default: @just --list` + `list: default` first, standard AX & `/chumbia` recipes (`list`, `test`, `run`/`deploy`, `clean`), safe `clean` invariants (`*.tfstate*` & agent worktree protection), portable paths (`env_var("HOME")`, `justfile_directory()`), and untracked `justfile.riccardo` overlays via `.git/info/exclude` for upstream repos.
+- 🚀 Bumped version to 0.6.63 across all 4 extension/plugin manifests.
+
 ## [0.6.62] - 2026-12-03
 
 - 📄🐛 **`antigravity-pdf-viewer` (`v0.1.4`)**: Fixed frontend query param parsing in `scripts/main.mjs` to accept both `?file=` and `?path=` (`params.get('file') || params.get('path') || ''`) so manual `sidecar://pdf-viewer/view.html?path=...` links work identically to auto-intercepted `?file=` links.
