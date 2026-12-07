@@ -86,3 +86,19 @@ When a speaker shares a Google Form link (`.../forms/d/<ID>/edit`):
 2. Resolve the public responder URL via `curl -sL` against `https://docs.google.com/forms/d/<ID>/viewform` and verify `HTTP 200 OK` (no corporate login redirect).
 3. Generate the QR with **`ERROR_CORRECT_M`** (`border=3`, high-contrast `#1A73E8` or `#0F172A` on `#FFFFFF`) on the shortest `HTTP 200` / `302->200` `/viewform` URL so QR modules remain chunky and scannable from 15 meters.
 4. Place the **`/edit`** URL strictly inside **Speaker Notes** (`- Feedback Form (Speaker EDIT / Responses): https://docs.google.com/forms/d/<ID>/edit`) so the presenter has instant 1-click access to responses without exposing edit links to the room.
+
+---
+
+## 6. Crisp Image Sizing — Never Inflate a Tiny `size` with Large `scaleX`/`scaleY`
+
+Google Slides samples/rasterizes an image against its intrinsic `elementProperties.size` (`width`, `height`) **before** applying `transform.scaleX` / `scaleY`.
+
+- **Anti-pattern (causes severe blur even on `2048px` PNGs):**
+  - Setting `size = 14,000 x 6,100 EMU` (`~1.1 x 0.5 PT`) with `scaleX = 400, scaleY = 400`.
+  - Visually occupies `5,600,000 x 2,440,000 EMU`, but renders as an unreadable upscaled thumbnail.
+- **Mandatory Rule:**
+  - Always pass the **true rendered dimensions** in `elementProperties.size` (in `PT` or full `EMU`, e.g., `441 x 192 PT` / `5,600,000 x 2,440,000 EMU`) and keep **`scaleX = 1.0, scaleY = 1.0`**.
+- **Diagnostic & Fix Recipe for Blurry Slides:**
+  1. Inspect the slide via `read_slide_page` (`fields: ["pageElements.objectId", "pageElements.size", "pageElements.transform", "pageElements.image.contentUrl"]`).
+  2. Flag any image where `abs(scaleX) > 2.0` (or `abs(scaleY) > 2.0`) paired with a tiny `size`.
+  3. Compute true rendered dimensions `W = size.width * scaleX`, `H = size.height * scaleY`, recreate the image at `(W, H)` with `scaleX = 1, scaleY = 1` at the same `(translateX, translateY)`, restore Z-order (`SEND_TO_BACK` if callout arrows sit on top), and verify with a `LARGE` (`1600x900`) thumbnail.

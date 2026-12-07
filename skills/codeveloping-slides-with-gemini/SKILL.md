@@ -11,7 +11,7 @@ description: >-
 compatibility: "gemini-cli, antigravity, claude-code"
 metadata:
   author: "Riccardo Carlesso"
-  version: "1.1.1"
+  version: "1.1.2"
   tags: "slides, google-slides, co-development, comments, cron-watcher, cutie-pixar, timeline, harbor, evals"
 ---
 
@@ -48,7 +48,7 @@ For every newly detected human comment or follow-up reply:
    - **Never overwrite manual human edits** (e.g. speaker-chosen agendas, custom stickers/stamps, manually tweaked titles).
 4. **Mandatory `1600x900` Visual Verification Gate**:
    - After every edit, fetch the `LARGE` (`1600x900`) thumbnail and visually inspect it with image reading before replying.
-   - Check: zero 3-line text overflow, zero overlapping pills/stamps, zero stretched aspect ratios, crisp footer contrast on dark/colored dividers.
+   - Check: zero 3-line text overflow, zero overlapping pills/stamps, zero stretched aspect ratios, zero blurry/upscaled images (verify `size` holds true rendered `PT`/`EMU` dimensions at `scaleX ≈ 1, scaleY ≈ 1` — never a tiny `size` inflated by `scaleX >> 2`; see `references/deck-mechanics.md` §6), and crisp footer contrast on dark/colored dividers.
    - Mirror verified PNGs + clickable `#slide=id.<OBJECT_ID>` deep links into a live side-pane review document (`TMP_REVIEW.md`).
 5. **Effect-Only Resolution (`RESOLVE` vs Keep `OPEN`)**:
    - **Clear in-deck fix applied & verified**: Reply starting with `"🤖 "` summarizing the exact change, log verbatim in local `DECISIONS.md` (straight ASCII quotes), and **`RESOLVE`** the thread.
