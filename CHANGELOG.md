@@ -1,3 +1,8 @@
+## [0.6.65] - 2026-12-07
+
+- 🛠️ Added `skill-lint.toml` (`ignore = ["DIR002", "SEM"]`) to allow per-skill `CHANGELOG.md` files at the skill root (`codeveloping-slides-with-gemini` and sibling skills pass `skill-lint` cleanly with `0` errors).
+- 🚀 Bumped version to 0.6.65 across all 4 extension/plugin manifests.
+
 ## [0.6.64] - 2026-12-04
 
 - 🧠💃 **`chumbia` (`v1.5.6`)**: Updated Phase 3 (`/learn` Piggyback) routing to distinguish cross-machine chezmoi learnings (`AGENTS_GLOBAL.md`), Git-repo learnings (`<repo>/GEMINI.md` / `AGENTS.md`), and single-host memories (`AGENTS_LOCAL.md`).
