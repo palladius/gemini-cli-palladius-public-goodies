@@ -1,5 +1,10 @@
 # Changelog — `codeveloping-slides-with-gemini`
 
+## [1.1.2] - 2026-12-07
+
+### Added
+- **Crisp Image Sizing Invariant (`references/deck-mechanics.md` §6 & `SKILL.md` §1.2)**: Documented the Google Slides API rasterization trap where tiny `elementProperties.size` values inflated by large `transform.scaleX`/`scaleY` cause severe image blur even on `2048px` PNGs; added mandatory `scaleX = scaleY = 1.0` sizing rule and diagnostic/fix checklist to the `1600x900` visual verification gate.
+
 ## [1.1.1] - 2026-12-02
 
 ### Changed
