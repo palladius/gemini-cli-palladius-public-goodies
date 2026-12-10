@@ -1,3 +1,8 @@
+## [0.6.67] - 2026-12-10
+
+- 🍌✂️ **`nano-banana-ricc` (`v0.10`)**: Split into the legacy `generate_image.py` (restored to v0.8, backward compatible) and the new `generate_image_nb3.py` (Interactions API). Added `--depth scene|sticker|metric`, offline `animate_25d.py` (2.5D orbit + transparent sticker tilt/glint), and `examples/sprite_anim_tram_boat.py`. Corrected the docs: parallax/2.5D are built on NB3 outputs, not NB3 features. New `references/nb3-guide.md` with Riccardo 2.5D, SRExt sticker and tram/boat demos.
+- 🚀 Bumped version to 0.6.67.
+
 ## [0.6.66] - 2026-12-10
 
 - 🍌3️⃣ **`nano-banana-ricc` (`v0.9`)**: Default model is now `gemini-nano-banana-3` (Interactions API `v1beta`). Added `--background transparent` (native RGBA; fixed the old flatten-to-white bug), `--layers N` + `--layer-desc` layer decomposition, `--parallax` plus new `scripts/make_parallax.py` (GIF/WebP + self-contained HTML), `8K`, `--aspect-ratio`, and `--thinking`. Added `references/nb3-transparency-and-parallax.md` with live-tested demos. 19 unit tests.

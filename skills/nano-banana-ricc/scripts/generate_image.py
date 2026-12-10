@@ -2,46 +2,29 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "google-genai>=3.2.0",
+#     "google-genai>=1.0.0",
 #     "pillow>=10.0.0",
 # ]
 # ///
 """
-Generate / edit images with Gemini Nano Banana 3 (default) via the Interactions API (v1beta).
-
-Nano Banana 3 extras exposed here:
-  * --background transparent   -> true RGBA PNG with alpha channel (stickers, icons, cut-outs)
-  * --layers N (with -i image) -> decompose into N full-canvas registered PNG layers
-                                  (layer_0 = inpainted background, 1..N-1 = transparent foregrounds)
-  * --parallax                 -> after --layers, compose a parallax GIF + interactive HTML
-  * --resolution 8K, --thinking minimal|medium|high, --aspect-ratio 16:9 ...
+Generate images using Nano Banana Pro / Nano Banana 2.x via generateContent (legacy, unchanged since v0.8).
+For Gemini Nano Banana 3 (transparency, layers, depth maps) use generate_image_nb3.py.
 
 Usage:
-    uv run generate_image.py -p "a cute robot" -f robot.png
-    uv run generate_image.py -p "a brass compass icon" -f icon.png --background transparent
-    uv run generate_image.py -f scene.png -i scene_src.png --layers 4 --parallax
-    uv run generate_image.py -p "..." -f old.png --model gemini-3-pro-image      # legacy generateContent path
+    uv run generate_image.py --prompt "your image description" --filename "output.png" [--resolution 1K|2K|4K] [--api-key KEY]
 
 Multi-image editing (up to 14 images):
-    uv run generate_image.py -p "combine these images" -f out.png -i img1.png -i img2.png
+    uv run generate_image.py --prompt "combine these images" --filename "output.png" -i img1.png -i img2.png -i img3.png
 """
 
 import argparse
-import base64
-import mimetypes
 import os
-import re
 import sys
-from io import BytesIO
 from pathlib import Path
-
-DEFAULT_MODEL = "gemini-nano-banana-3"
-NB3_MODELS = ("gemini-nano-banana-3",)
-RESOLUTIONS = ["1K", "2K", "4K", "8K"]
 
 
 def get_api_key(provided_key: str | None) -> str | None:
-    """API key from argument, then GEMINI_API_KEY env var."""
+    """Get API key from argument first, then environment."""
     if provided_key:
         return provided_key
     return os.environ.get("GEMINI_API_KEY")
@@ -59,7 +42,7 @@ def auto_detect_resolution(max_input_dim: int) -> str:
 def choose_output_resolution(
     resolution: str | None, max_input_dim: int, is_input_provided: bool
 ) -> tuple[str, bool]:
-    """Select output resolution: explicit choice, then auto-detection from inputs, then 1K."""
+    """Select the output resolution, prioritizing explicit choice, then auto-detection, then default."""
     if resolution is not None:
         return resolution, False
     if is_input_provided and max_input_dim > 0:
@@ -67,255 +50,169 @@ def choose_output_resolution(
     return "1K", False
 
 
-def is_nb3(model: str) -> bool:
-    return model.startswith(NB3_MODELS)
-
-
-def closest_aspect_ratio(width: int, height: int) -> str:
-    """Map an input image size to the nearest supported aspect ratio (layers must match the source)."""
-    ratios = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9", "1:4", "4:1"]
-    target = width / height
-
-    def val(r: str) -> float:
-        a, b = r.split(":")
-        return int(a) / int(b)
-
-    return min(ratios, key=lambda r: abs(val(r) - target))
-
-
-def build_layers_prompt(n_layers: int, descriptions: list[str] | None) -> str:
-    """Prompt template for registered full-canvas layer decomposition (3 to 6 layers)."""
-    head = (
-        f"Decompose this image into {n_layers} separate full-canvas registered layers, keeping every element at "
-        "its EXACT original pixel coordinates and scale (do not re-center, enlarge, or crop any layer): "
+def main():
+    parser = argparse.ArgumentParser(
+        description="Generate images using Nano Banana Pro (Gemini 3 Pro Image)"
     )
-    if descriptions:
-        parts = []
-        for idx, desc in enumerate(descriptions, start=1):
-            suffix = "" if idx == 1 else " isolated at its exact original position and size on a transparent background"
-            parts.append(f"({idx}) {desc}{suffix}")
-        return head + "; ".join(parts) + "."
-    return head + (
-        "(1) the clean, fully inpainted far background with all foreground subjects removed; "
-        f"then {n_layers - 1} more layers ordered from farthest to nearest, each containing one depth plane "
-        "(midground to foreground subjects) isolated at its exact original position and size on a transparent background."
+    parser.add_argument(
+        "--prompt", "-p",
+        required=True,
+        help="Image description/prompt"
+    )
+    parser.add_argument(
+        "--filename", "-f",
+        required=True,
+        help="Output filename (e.g., sunset-mountains.png)"
+    )
+    parser.add_argument(
+        "--input-image", "-i",
+        action="append",
+        dest="input_images",
+        metavar="IMAGE",
+        help="Input image path(s) for editing/composition. Can be specified multiple times (up to 14 images)."
+    )
+    parser.add_argument(
+        "--resolution", "-r",
+        choices=["1K", "2K", "4K"],
+        default=None,
+        help="Output resolution: 1K (default), 2K, or 4K"
+    )
+    parser.add_argument(
+        "--api-key", "-k",
+        help="Gemini API key (overrides GEMINI_API_KEY env var)"
+    )
+    parser.add_argument(
+        "--model", "-m",
+        default="gemini-3-pro-image",
+        help="Gemini image model (default: gemini-3-pro-image)"
     )
 
+    args = parser.parse_args()
 
-def output_paths(base: Path, count: int) -> list[Path]:
-    if count <= 1:
-        return [base]
-    return [base.with_name(f"{base.stem}_layer_{i}{base.suffix}") for i in range(count)]
+    # Get API key
+    api_key = get_api_key(args.api_key)
+    if not api_key:
+        print("Error: No API key provided.", file=sys.stderr)
+        print("Please either:", file=sys.stderr)
+        print("  1. Provide --api-key argument", file=sys.stderr)
+        print("  2. Set GEMINI_API_KEY environment variable", file=sys.stderr)
+        sys.exit(1)
 
-
-def save_image_bytes(data: bytes, path: Path, keep_alpha: bool = True) -> str:
-    """Save image bytes as PNG, preserving alpha (NB3 transparency) unless keep_alpha=False."""
-    from PIL import Image as PILImage
-
-    image = PILImage.open(BytesIO(data))
-    if image.mode in ("RGBA", "LA") or (image.mode == "P" and "transparency" in image.info):
-        if keep_alpha:
-            image.convert("RGBA").save(str(path), "PNG")
-        else:
-            rgba = image.convert("RGBA")
-            flat = PILImage.new("RGB", rgba.size, (255, 255, 255))
-            flat.paste(rgba, mask=rgba.split()[3])
-            flat.save(str(path), "PNG")
-    else:
-        image.convert("RGB").save(str(path), "PNG")
-    return describe_alpha(path)
-
-
-def describe_alpha(path: Path) -> str:
-    from PIL import Image as PILImage
-
-    im = PILImage.open(path)
-    if im.mode != "RGBA":
-        return f"{im.size[0]}x{im.size[1]} {im.mode} (opaque)"
-    hist = im.getchannel("A").histogram()
-    total = sum(hist) or 1
-    clear = sum(hist[:16]) / total  # NB3 docs: treat alpha < 16 as empty
-    return f"{im.size[0]}x{im.size[1]} RGBA, {clear:.0%} transparent"
-
-
-def run_nb3(client, args, input_paths: list[str], prompt: str, resolution: str, aspect: str | None) -> list[bytes]:
-    """Nano Banana 3 via Interactions API. Returns every image produced (layers come back as N images)."""
-    blocks = []
-    for p in input_paths:
-        mime = mimetypes.guess_type(p)[0] or "image/png"
-        blocks.append({"type": "image", "mime_type": mime, "data": base64.b64encode(Path(p).read_bytes()).decode()})
-    blocks.append({"type": "text", "text": prompt})
-
-    response_format = {"type": "image", "mime_type": "image/png", "image_size": resolution}
-    if aspect:
-        response_format["aspect_ratio"] = aspect
-    if args.background and not args.layers:
-        response_format["background"] = args.background  # layers: leave 'auto' so layer_0 stays opaque
-
-    kwargs = {"model": args.model, "input": blocks, "response_format": response_format}
-    thinking = args.thinking or ("high" if args.layers else None)
-    if thinking:
-        kwargs["generation_config"] = {"thinking_level": thinking}
-
-    interaction = client.interactions.create(**kwargs)
-    images = []
-    for step in interaction.steps or []:
-        if getattr(step, "type", None) != "model_output":
-            continue
-        for block in step.content or []:
-            btype = getattr(block, "type", None)
-            if btype == "image" and block.data:
-                data = block.data
-                images.append(base64.b64decode(data) if isinstance(data, str) else data)
-            elif btype == "text" and getattr(block, "text", None):
-                print(f"Model response: {block.text}")
-    return images
-
-
-def run_legacy(client, args, input_paths: list[str], prompt: str, resolution: str) -> list[bytes]:
-    """Older image models (gemini-3-pro-image, gemini-nano-banana-2.1, ...) via generateContent."""
+    # Import here after checking API key to avoid slow import on error
+    from google import genai
     from google.genai import types
     from PIL import Image as PILImage
 
-    imgs = [PILImage.open(p).copy() for p in input_paths]
-    contents = [*imgs, prompt] if imgs else prompt
-    response = client.models.generate_content(
-        model=args.model,
-        contents=contents,
-        config=types.GenerateContentConfig(
-            response_modalities=["TEXT", "IMAGE"],
-            image_config=types.ImageConfig(image_size=resolution if resolution != "8K" else "4K"),
-        ),
-    )
-    out = []
-    for part in response.parts or []:
-        if part.text is not None:
-            print(f"Model response: {part.text}")
-        elif part.inline_data is not None:
-            data = part.inline_data.data
-            out.append(base64.b64decode(data) if isinstance(data, str) else data)
-    return out
+    # Initialise client
+    client = genai.Client(api_key=api_key)
 
-
-def main():
-    parser = argparse.ArgumentParser(description=f"Generate/edit images with Nano Banana 3 (default model: {DEFAULT_MODEL})")
-    parser.add_argument("--prompt", "-p", help="Image description / edit instructions (optional with --layers)")
-    parser.add_argument("--filename", "-f", required=True, help="Output filename (e.g., sunset-mountains.png)")
-    parser.add_argument("--input-image", "-i", action="append", dest="input_images", metavar="IMAGE",
-                        help="Input image path(s). Repeat up to 14 times.")
-    parser.add_argument("--resolution", "-r", choices=RESOLUTIONS, default=None,
-                        help="Output resolution: 1K (default), 2K, 4K, 8K (8K: Nano Banana 3 only)")
-    parser.add_argument("--aspect-ratio", "-a", default=None,
-                        help="Aspect ratio, e.g. 1:1, 16:9, 9:16, 3:4, 21:9, 4:1, 8:1 (default: model decides / source match for --layers)")
-    parser.add_argument("--background", "-b", choices=["auto", "transparent", "opaque"], default=None,
-                        help="NB3 only: 'transparent' = RGBA PNG with alpha channel; 'opaque' forces a background")
-    parser.add_argument("--layers", "-l", type=int, choices=range(3, 7), metavar="N", default=None,
-                        help="NB3 only: decompose the input image into N (3-6) registered full-canvas PNG layers")
-    parser.add_argument("--layer-desc", action="append", dest="layer_descs", metavar="TEXT",
-                        help="Describe each layer (farthest first). Repeat N times; layer 1 = inpainted background.")
-    parser.add_argument("--parallax", action="store_true",
-                        help="After --layers, also write <name>_parallax.gif and <name>_parallax.html")
-    parser.add_argument("--thinking", "-t", choices=["minimal", "medium", "high"], default=None,
-                        help="NB3 thinking level (default: medium; 'high' auto-selected for --layers)")
-    parser.add_argument("--flatten", action="store_true",
-                        help="Flatten any alpha onto white (old behaviour; default keeps transparency)")
-    parser.add_argument("--api-key", "-k", help="Gemini API key (overrides GEMINI_API_KEY env var)")
-    parser.add_argument("--model", "-m", default=DEFAULT_MODEL,
-                        help=f"Image model (default: {DEFAULT_MODEL}; legacy: gemini-3-pro-image, gemini-nano-banana-2.1)")
-    args = parser.parse_args()
-
-    input_paths = args.input_images or []
-    if len(input_paths) > 14:
-        sys.exit(f"Error: Too many input images ({len(input_paths)}). Maximum is 14.")
-    if args.layers and len(input_paths) != 1:
-        sys.exit("Error: --layers needs exactly one input image (-i source.png).")
-    if (args.layers or args.background or args.resolution == "8K") and not is_nb3(args.model):
-        sys.exit(f"Error: --layers/--background/8K require {DEFAULT_MODEL} (got --model {args.model}).")
-    if args.layer_descs and args.layers and len(args.layer_descs) != args.layers:
-        sys.exit(f"Error: got {len(args.layer_descs)} --layer-desc for --layers {args.layers}.")
-    if args.parallax and not args.layers:
-        sys.exit("Error: --parallax requires --layers N.")
-    prompt = args.prompt or (build_layers_prompt(args.layers, args.layer_descs) if args.layers else None)
-    if not prompt:
-        sys.exit("Error: --prompt is required (unless using --layers).")
-    if args.layers and args.prompt and "decompose" not in args.prompt.lower():
-        prompt = build_layers_prompt(args.layers, args.layer_descs) + " Extra guidance: " + args.prompt
-
-    api_key = get_api_key(args.api_key)
-    if not api_key:
-        print("Error: No API key provided. Use --api-key or set GEMINI_API_KEY.", file=sys.stderr)
-        sys.exit(1)
-
-    from google import genai
-    from PIL import Image as PILImage
-
-    # Output path (Lobby patch: NANOBANANA_OUTPUT_FOLDER)
-    filename = args.filename if args.filename.lower().endswith(".png") else args.filename + ".png"
+    # Set up output path
+    # Lobby patch: use NANOBANANA_OUTPUT_FOLDER if provided
+    filename = args.filename
+    if not filename.lower().endswith('.png'):
+        filename += '.png'
+        
     output_folder = os.environ.get("NANOBANANA_OUTPUT_FOLDER", "nano_banana/")
+
+    # Only prepend folder if filename is not already an absolute path
     if output_folder and not os.path.isabs(filename):
+        # Resolve output_folder relative to CWD (workspace)
         Path(output_folder).mkdir(parents=True, exist_ok=True)
         filename = os.path.join(output_folder, filename)
+
     output_path = Path(filename)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    max_input_dim, aspect = 0, args.aspect_ratio
-    for p in input_paths:
-        try:
-            with PILImage.open(p) as img:
-                w, h = img.size
-            print(f"Loaded input image: {p} ({w}x{h})")
-            max_input_dim = max(max_input_dim, w, h)
-            if args.layers and not aspect:
-                aspect = closest_aspect_ratio(w, h)
-        except Exception as e:  # noqa: BLE001
-            sys.exit(f"Error loading input image '{p}': {e}")
+    # Load input images if provided (up to 14 supported by Nano Banana Pro)
+    input_images = []
+    max_input_dim = 0
+    if args.input_images:
+        if len(args.input_images) > 14:
+            print(f"Error: Too many input images ({len(args.input_images)}). Maximum is 14.", file=sys.stderr)
+            sys.exit(1)
 
-    resolution, is_auto = choose_output_resolution(args.resolution, max_input_dim, bool(input_paths))
+        for img_path in args.input_images:
+            try:
+                with PILImage.open(img_path) as img:
+                    copied = img.copy()
+                    width, height = copied.size
+                input_images.append(copied)
+                print(f"Loaded input image: {img_path}")
+
+                # Track largest dimension for auto-resolution
+                max_input_dim = max(max_input_dim, width, height)
+            except Exception as e:
+                print(f"Error loading input image '{img_path}': {e}", file=sys.stderr)
+                sys.exit(1)
+
+    output_resolution, is_auto = choose_output_resolution(
+        args.resolution, max_input_dim, bool(args.input_images)
+    )
     if is_auto:
-        print(f"Auto-detected resolution: {resolution} (from max input dimension {max_input_dim})")
+        print(f"Auto-detected resolution: {output_resolution} (from max input dimension {max_input_dim})")
 
-    mode = f"{args.layers}-layer decomposition" if args.layers else ("editing" if input_paths else "generation")
-    extra = f", background={args.background}" if args.background else ""
-    print(f"🍌 {args.model}: {mode} at {resolution}{extra} ...")
+    # Build contents (images first if editing, prompt only if generating)
+    if input_images:
+        contents = [*input_images, args.prompt]
+        img_count = len(input_images)
+        print(f"Processing {img_count} image{'s' if img_count > 1 else ''} with resolution {output_resolution}...")
+    else:
+        contents = args.prompt
+        print(f"Generating image with resolution {output_resolution}...")
 
     try:
-        if is_nb3(args.model):
-            client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 600_000})
-            images = run_nb3(client, args, input_paths, prompt, resolution, aspect)
+        response = client.models.generate_content(
+            model=args.model,
+            contents=contents,
+            config=types.GenerateContentConfig(
+                response_modalities=["TEXT", "IMAGE"],
+                image_config=types.ImageConfig(
+                    image_size=output_resolution
+                )
+            )
+        )
+
+        # Process response and convert to PNG
+        image_saved = False
+        for part in response.parts:
+            if part.text is not None:
+                print(f"Model response: {part.text}")
+            elif part.inline_data is not None:
+                # Convert inline data to PIL Image and save as PNG
+                from io import BytesIO
+
+                # inline_data.data is already bytes, not base64
+                image_data = part.inline_data.data
+                if isinstance(image_data, str):
+                    # If it's a string, it might be base64
+                    import base64
+                    image_data = base64.b64decode(image_data)
+
+                image = PILImage.open(BytesIO(image_data))
+
+                # Ensure RGB mode for PNG (convert RGBA to RGB with white background if needed)
+                if image.mode == 'RGBA':
+                    rgb_image = PILImage.new('RGB', image.size, (255, 255, 255))
+                    rgb_image.paste(image, mask=image.split()[3])
+                    rgb_image.save(str(output_path), 'PNG')
+                elif image.mode == 'RGB':
+                    image.save(str(output_path), 'PNG')
+                else:
+                    image.convert('RGB').save(str(output_path), 'PNG')
+                image_saved = True
+
+        if image_saved:
+            full_path = output_path.resolve()
+            print(f"\nImage saved: {full_path}")
+            # OpenClaw parses MEDIA tokens and will attach the file on supported providers.
+            print(f"MEDIA: {full_path}")
         else:
-            client = genai.Client(api_key=api_key)
-            images = run_legacy(client, args, input_paths, prompt, resolution)
-    except Exception as e:  # noqa: BLE001
+            print("Error: No image was generated in the response.", file=sys.stderr)
+            sys.exit(1)
+
+    except Exception as e:
         print(f"Error generating image: {e}", file=sys.stderr)
         sys.exit(1)
-
-    if not images:
-        print("Error: No image was generated in the response.", file=sys.stderr)
-        sys.exit(1)
-
-    saved = []
-    for path, data in zip(output_paths(output_path, len(images)), images):
-        info = save_image_bytes(data, path, keep_alpha=not args.flatten)
-        saved.append(path)
-        print(f"\nImage saved: {path.resolve()}  [{info}]")
-        print(f"MEDIA: {path.resolve()}")
-
-    if args.parallax and len(saved) > 1:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from make_parallax import build_frames, write_html
-
-        layers = [PILImage.open(p).convert("RGBA") for p in saved]
-        base = layers[0].size
-        layers = [lay if lay.size == base else lay.resize(base) for lay in layers]
-        if base[0] > 720:
-            r = 720 / base[0]
-            layers = [lay.resize((720, int(base[1] * r))) for lay in layers]
-        frames = build_frames(layers, amplitude=28, frames=48, zoom=0.06)
-        gif = output_path.with_name(f"{output_path.stem}_parallax.gif")
-        frames[0].save(gif, save_all=True, append_images=frames[1:], duration=42, loop=0, optimize=True)
-        html = output_path.with_name(f"{output_path.stem}_parallax.html")
-        write_html(saved, html, amplitude=36)
-        print(f"\nParallax GIF: {gif.resolve()}\nMEDIA: {gif.resolve()}\nParallax HTML: {html.resolve()}")
 
 
 if __name__ == "__main__":

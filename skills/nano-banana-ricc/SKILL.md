@@ -1,14 +1,22 @@
 ---
 name: nano-banana-ricc
 description: >-
-  (💛) Generate or edit images via Gemini Nano Banana 3 (🍌 gemini-nano-banana-3, default) with Riccardo character consistency, native transparent (RGBA) backgrounds, layer decomposition, and parallax GIF/HTML animations.
+  (💛) Generate or edit images with Gemini Nano Banana 3 (🍌 gemini-nano-banana-3: transparent RGBA stickers, layer decomposition, depth maps, 8K) or legacy Nano Banana Pro/2.x, with Riccardo character consistency, plus offline 2.5D, parallax and sprite animations built from NB3 outputs.
 compatibility: Gemini CLI
 metadata:
-  version: 0.9
+  version: 0.10
 ---
-# Nano Banana Riccardo (Gemini Nano Banana 3)
+# Nano Banana Riccardo (Nano Banana 3 + legacy)
 
-Use the bundled script to generate or edit images. The default model is **`gemini-nano-banana-3`** (GA 8 Dec 2026, paid tier only, Interactions API `v1beta`). You can still pick older models with `--model gemini-3-pro-image` or `--model gemini-nano-banana-2.1` (for example when only a free-tier key is available).
+There are two independent scripts, so that old workflows stay backward compatible:
+
+| Script | Model / API | Use for |
+| :--- | :--- | :--- |
+| `{baseDir}/scripts/generate_image_nb3.py` | **`gemini-nano-banana-3`** via Interactions API (`v1beta`), **paid tier** | default for new work: transparency, layers, depth maps, 8K |
+| `{baseDir}/scripts/generate_image.py` | `gemini-3-pro-image` (Nano Banana Pro) / `gemini-nano-banana-2.1` via `generateContent` | unchanged since v0.8; free-tier keys; existing automations (OpenClaw, Hermes) |
+
+> **NB3 native abilities:** transparent background, layer decomposition, depth/height maps, 8K.
+> **Built offline on top of them (not NB3 features):** parallax, 2.5D motion, sprite animation (`make_parallax.py`, `animate_25d.py`, `examples/`).
 
 ## Character Consistency (Riccardo)
 
@@ -20,80 +28,65 @@ When the user asks for a picture of **Riccardo** (e.g., "Do a picture of Riccard
 - `{baseDir}/assets/riccardo/ricc-za-view-with-kids.png`
 - `{baseDir}/assets/riccardo/ricc-za-wine-tasting.png`
 
-Pass these images as input (`-i`) to the script.
-
-Example for Riccardo:
+Pass these images as input (`-i`) to the script (works with both scripts). For Pixar/cartoon renders, add "clean-shaven, zero beard, zero stubble".
 
 ```bash
-uv run {baseDir}/scripts/generate_image.py --prompt "Riccardo surfing in Hawaii, wearing a red shirt" --filename "output.png" -i "{baseDir}/assets/riccardo/ricc-pineapple-pizza.png" -i "{baseDir}/assets/riccardo/riccardosouthafrica.png" -i "{baseDir}/assets/riccardo/ricc-za-lake.png" -i "{baseDir}/assets/riccardo/ricc-za-view-with-kids.png" -i "{baseDir}/assets/riccardo/ricc-za-wine-tasting.png"
+uv run {baseDir}/scripts/generate_image_nb3.py --prompt "Riccardo surfing in Hawaii, wearing a red shirt" --filename "output.png" -i "{baseDir}/assets/riccardo/ricc-pineapple-pizza.png" -i "{baseDir}/assets/riccardo/riccardosouthafrica.png" -i "{baseDir}/assets/riccardo/ricc-za-lake.png" -i "{baseDir}/assets/riccardo/ricc-za-view-with-kids.png" -i "{baseDir}/assets/riccardo/ricc-za-wine-tasting.png"
 ```
 
-## General Usage
-
-### Generate
+## Nano Banana 3 (`generate_image_nb3.py`)
 
 ```bash
-uv run {baseDir}/scripts/generate_image.py --prompt "your image description" --filename "output.png" --resolution 1K
+# generate / edit / compose (up to 14 inputs)
+uv run {baseDir}/scripts/generate_image_nb3.py -p "your image description" -f output.png -r 2K -a 16:9
+# 🫥 transparent sticker / icon / logo -> die-cut sticker
+uv run {baseDir}/scripts/generate_image_nb3.py -f sticker.png --background transparent -a 1:1 -p "subject only, zero drop shadow, zero outer glow"
+# 🧅 layer decomposition (+ optional offline parallax)
+uv run {baseDir}/scripts/generate_image_nb3.py -f scene.png -i src.png --layers 4 --layer-desc "..." (x4) --parallax
+# 🗺️ depth map (scene = grayscale white-near; sticker = height map; metric = official rainbow metres)
+uv run {baseDir}/scripts/generate_image_nb3.py -f depth.png -i src.png --depth scene
 ```
-
-### Edit (single image)
-
-```bash
-uv run {baseDir}/scripts/generate_image.py --prompt "edit instructions" --filename "output.png" -i "/path/in.png" --resolution 2K
-```
-
-### Multi-image composition (up to 14 images)
-
-```bash
-uv run {baseDir}/scripts/generate_image.py --prompt "combine these into one scene" --filename "output.png" -i img1.png -i img2.png -i img3.png
-```
-
-### 🆕 Transparent background (RGBA sticker, icon, cut-out)
-
-```bash
-uv run {baseDir}/scripts/generate_image.py -f sticker.png --background transparent -a 1:1 \
-  -p "A cute banana mascot in a chef hat, crisp silhouette edges, zero white outline, zero outer glow, zero drop shadow"
-```
-
-Describe **only the subject**. Never write "white background" or "checkerboard".
-
-### 🆕 Parallax (layer decomposition, then GIF and HTML)
-
-```bash
-# 1) source image with clearly separated depth planes, 2) split into 3-6 registered layers + animate
-uv run {baseDir}/scripts/generate_image.py -f scene.png -i scene_src.png --layers 4 --parallax \
-  --layer-desc "fully inpainted far background (sky, mountains)" --layer-desc "midground lake + boat" \
-  --layer-desc "railings and trees" --layer-desc "foreground tram, bench and cat"
-# re-tune the motion offline (no API call):
-uv run {baseDir}/scripts/make_parallax.py nano_banana/scene_layer_*.png -o scene.webp --amplitude 60 --html scene.html
-```
-
-See [references/nb3-transparency-and-parallax.md](references/nb3-transparency-and-parallax.md) for measured timings, prompting rules, and gotchas.
-
-## Configuration
-
-- `GEMINI_API_KEY` env var. Nano Banana 3 needs a **paid-tier** key.
-- Or set `skills."nano-banana-ricc".apiKey` / `skills."nano-banana-ricc".env.GEMINI_API_KEY` in `~/.openclaw/openclaw.json`
-
-## Flags
 
 | Flag | Meaning |
 | :--- | :--- |
-| `-r/--resolution` | `1K` (default), `2K`, `4K`, `8K` (8K is NB3 only) |
-| `-a/--aspect-ratio` | `1:1`, `16:9`, `9:16`, `3:4`, `21:9`, `4:1`, `8:1`, ... |
-| `-b/--background` | `auto` / `transparent` / `opaque` (NB3 only) |
-| `-l/--layers N` | split the single `-i` image into N (3-6) layers (NB3 only) |
-| `--layer-desc` | describe each layer, farthest first (repeat N times) |
-| `--parallax` | with `--layers`: also write `<name>_parallax.gif` and `<name>_parallax.html` |
-| `-t/--thinking` | `minimal` / `medium` (default) / `high` (automatic for `--layers`) |
-| `--flatten` | flatten alpha onto white (old v0.8 behaviour) |
-| `-m/--model` | default `gemini-nano-banana-3` |
+| `-r` | `1K` (default), `2K`, `4K`, `8K` |
+| `-a` | `1:1`, `16:9`, `9:16`, `3:4`, `21:9`, `4:1`, `8:1`, ... (auto-matched to the source for `--layers` / `--depth`) |
+| `-b` | `auto` / `transparent` / `opaque` |
+| `-l N` + `--layer-desc` | 3-6 registered layers; name every object, farthest first |
+| `-d` | `scene` / `sticker` / `metric` depth map |
+| `-t` | `minimal` / `medium` / `high` (automatic `high` for layers and depth) |
+| `--flatten` | flatten alpha onto white |
+
+## Offline animation (no API calls)
+
+```bash
+uv run {baseDir}/scripts/animate_25d.py scene   img.png depth.png  -o out_25d          # 2.5D camera orbit -> .mp4 .webp .gif
+uv run {baseDir}/scripts/animate_25d.py sticker sticker.png height.png -o sticker_25d --width 512 --frames 48   # tilt + glint, alpha kept in .webp
+uv run {baseDir}/scripts/make_parallax.py nano_banana/scene_layer_*.png -o scene.webp --html scene.html
+uv run {baseDir}/scripts/examples/sprite_anim_tram_boat.py nano_banana/   # layers -> moving, scaling sprites
+```
+
+📚 **Read [references/nb3-guide.md](references/nb3-guide.md)** before NB3 work. It covers live-tested timings, prompt rules, depth encodings, the layer gotchas (continuous surfaces merge into the background; unnamed objects vanish), and demos.
+
+## Legacy (`generate_image.py`, unchanged)
+
+```bash
+uv run {baseDir}/scripts/generate_image.py --prompt "your image description" --filename "output.png" --resolution 1K
+uv run {baseDir}/scripts/generate_image.py --prompt "edit instructions" --filename "output.png" -i "/path/in.png" --resolution 2K
+uv run {baseDir}/scripts/generate_image.py --prompt "..." -f out.png --model gemini-nano-banana-2.1   # free-tier friendly
+```
+
+Resolutions `1K`/`2K`/`4K`. Note: this script flattens transparency onto white (historic behaviour).
+
+## Configuration
+
+- `GEMINI_API_KEY` env var (NB3 needs a **paid-tier** key).
+- Or set `skills."nano-banana-ricc".apiKey` / `skills."nano-banana-ricc".env.GEMINI_API_KEY` in `~/.openclaw/openclaw.json`
 
 ## Notes
 
+- NB3 latency varies a lot: 26 s to 4 min per call. Both scripts use long timeouts.
 - Use timestamps in filenames: `yyyy-mm-dd-hh-mm-ss-name.png`.
-- Transparency is now **preserved** (v0.8 silently flattened RGBA onto white).
-- NB3 is slower than Nano Banana Pro: about 1.5 min for a 1K sticker, about 3 min for a 2K scene, and several minutes for layers.
-- The script prints a `MEDIA:` line for OpenClaw to auto-attach on supported chat providers.
+- Both scripts print a `MEDIA:` line for OpenClaw to auto-attach on supported chat providers.
 - Do not read the image back; report the saved path only.
 - If called by Hermes software whose name is Ermete Bottazzi, THEN add a Camion emoji to the bottom left of it.

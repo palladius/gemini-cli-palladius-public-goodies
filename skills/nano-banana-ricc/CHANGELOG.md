@@ -1,5 +1,13 @@
 # CHANGELOG for nano-banana-ricc
 
+## 0.10 (2026-12-10)
+- ✂️ **Split into two scripts for backward compatibility.** `scripts/generate_image.py` is restored to the exact v0.8 behaviour (Nano Banana Pro / 2.x via `generateContent`). The new `scripts/generate_image_nb3.py` is Interactions-API-only for `gemini-nano-banana-3`.
+- 🗺️ New `--depth scene|sticker|metric` in the NB3 script. Grayscale depth (white = near) and sticker height-map prompts were live-tested; `metric` uses the official rainbow encoding.
+- 🎥 New `scripts/animate_25d.py` (offline): 2.5D camera orbit + dolly for scenes; perspective card tilt + specular glint for stickers, with alpha kept in animated WebP.
+- 🚋 New `scripts/examples/sprite_anim_tram_boat.py`: layers to sprite animation (the boat drifts, the tram approaches and scales up).
+- 📝 Corrected the docs: parallax and 2.5D are **built on top of** NB3 outputs; they are not NB3 features. `references/nb3-guide.md` replaces the old reference doc, with new demos (Riccardo 2.5D, SRExt tilting sticker, tram/boat).
+- 🐛 All ffmpeg calls use `-nostdin`; without it they hang in background/agent shells.
+
 ## 0.9 (2026-12-10)
 - 🍌3️⃣ Default model is now `gemini-nano-banana-3` (GA 2026-12-08), called via the Interactions API (`v1beta`); older models still go through `generateContent`.
 - 🫥 New `--background auto|transparent|opaque` for native RGBA output. **Fixed a bug**: alpha is now preserved (v0.8 flattened RGBA onto white); `--flatten` restores the old behaviour.
