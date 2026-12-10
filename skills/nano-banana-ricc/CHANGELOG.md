@@ -1,5 +1,13 @@
 # CHANGELOG for nano-banana-ricc
 
+## 0.9 (2026-12-10)
+- 🍌3️⃣ Default model is now `gemini-nano-banana-3` (GA 2026-12-08), called via the Interactions API (`v1beta`); older models still go through `generateContent`.
+- 🫥 New `--background auto|transparent|opaque` for native RGBA output. **Fixed a bug**: alpha is now preserved (v0.8 flattened RGBA onto white); `--flatten` restores the old behaviour.
+- 🧅 New `--layers N` (3-6) + `--layer-desc` for registered layer decomposition; each layer is saved as `<name>_layer_i.png`.
+- 🎞️ New `--parallax` and `scripts/make_parallax.py`: build a parallax GIF/WebP plus a self-contained mouse/tilt HTML page from the layers.
+- ➕ `8K` resolution, `--aspect-ratio`, `--thinking minimal|medium|high`.
+- 📚 Added `references/nb3-transparency-and-parallax.md` with live-tested timings and prompting rules. 19 pytest unit tests.
+
 ## 0.8 (2026-11-06)
 - 🔧 Updated default model in `scripts/generate_image.py` from retired `gemini-3-pro-image-preview` to `gemini-3-pro-image` and added `--model` CLI flag.
 

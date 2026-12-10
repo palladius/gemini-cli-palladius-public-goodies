@@ -1,3 +1,9 @@
+## [0.6.66] - 2026-12-10
+
+- 🍌3️⃣ **`nano-banana-ricc` (`v0.9`)**: Default model is now `gemini-nano-banana-3` (Interactions API `v1beta`). Added `--background transparent` (native RGBA; fixed the old flatten-to-white bug), `--layers N` + `--layer-desc` layer decomposition, `--parallax` plus new `scripts/make_parallax.py` (GIF/WebP + self-contained HTML), `8K`, `--aspect-ratio`, and `--thinking`. Added `references/nb3-transparency-and-parallax.md` with live-tested demos. 19 unit tests.
+- 💛 **`gemini-model-selector` (`v0.3.4`)**: Added `gemini-nano-banana-3`, `gemini-4-neon`, `genie-4`, `gemini-4-live-translate`; Argon (Dec 15) and Lyria RealTime (Dec 15) deprecation alerts.
+- 🚀 Bumped version to 0.6.66.
+
 ## [0.6.65] - 2026-12-07
 
 - 🛠️ Added `skill-lint.toml` (`ignore = ["DIR002", "SEM"]`) to allow per-skill `CHANGELOG.md` files at the skill root (`codeveloping-slides-with-gemini` and sibling skills pass `skill-lint` cleanly with `0` errors).
