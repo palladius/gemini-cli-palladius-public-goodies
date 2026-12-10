@@ -4,7 +4,7 @@ description: >-
   (💛) Generate or edit images with Gemini Nano Banana 3 (🍌 gemini-nano-banana-3: transparent RGBA stickers, layer decomposition, depth maps, 8K) or legacy Nano Banana Pro/2.x, with Riccardo character consistency, plus offline 2.5D, parallax and sprite animations built from NB3 outputs.
 compatibility: Gemini CLI
 metadata:
-  version: 0.10
+  version: 0.10.1
 ---
 # Nano Banana Riccardo (Nano Banana 3 + legacy)
 

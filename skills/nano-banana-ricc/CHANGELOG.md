@@ -1,5 +1,8 @@
 # CHANGELOG for nano-banana-ricc
 
+## 0.10.1 (2026-12-10)
+- 🚋 `examples/sprite_anim_tram_boat.py`: the tram now rides on the rails. It detects the rail line (RANSAC on layer_2), glues the wheel line to it, uses ground-plane perspective scaling and a contact shadow, and shares the rails' camera transform (fixes the "levitating" tram). Correct depth order: flowers in front, bench behind.
+
 ## 0.10 (2026-12-10)
 - ✂️ **Split into two scripts for backward compatibility.** `scripts/generate_image.py` is restored to the exact v0.8 behaviour (Nano Banana Pro / 2.x via `generateContent`). The new `scripts/generate_image_nb3.py` is Interactions-API-only for `gemini-nano-banana-3`.
 - 🗺️ New `--depth scene|sticker|metric` in the NB3 script. Grayscale depth (white = near) and sticker height-map prompts were live-tested; `metric` uses the official rainbow encoding.

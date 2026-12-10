@@ -1,3 +1,8 @@
+## [0.6.68] - 2026-12-10
+
+- 🚋 **`nano-banana-ricc` (`v0.10.1`)**: Tram sprite example now rides on the detected rail line (no more levitating), with perspective scaling, contact shadow and proper depth order.
+- 🚀 Bumped version to 0.6.68.
+
 ## [0.6.67] - 2026-12-10
 
 - 🍌✂️ **`nano-banana-ricc` (`v0.10`)**: Split into the legacy `generate_image.py` (restored to v0.8, backward compatible) and the new `generate_image_nb3.py` (Interactions API). Added `--depth scene|sticker|metric`, offline `animate_25d.py` (2.5D orbit + transparent sticker tilt/glint), and `examples/sprite_anim_tram_boat.py`. Corrected the docs: parallax/2.5D are built on NB3 outputs, not NB3 features. New `references/nb3-guide.md` with Riccardo 2.5D, SRExt sticker and tram/boat demos.

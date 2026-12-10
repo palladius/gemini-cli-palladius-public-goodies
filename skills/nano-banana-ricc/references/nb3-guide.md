@@ -81,7 +81,10 @@ Lessons:
 - **Anything you don't name can vanish.** An unnamed tree disappeared from every layer.
 - Objects that share a layer (tram + bench) can be split offline with connected components on alpha. `sprite_anim_tram_boat.py` does exactly that.
 
-**Sprite animation** (second demo): the boat drifts right to left over 12 s; the tram enters on the promenade, accelerates left to right, grows to about 2x the bench, and exits. The camera has a light parallax drift.
+**Sprite animation** (second demo): the boat drifts right to left over 12 s. The tram **rides on the rails**: its wheel line is glued to the track line, which is detected automatically from layer_2 with RANSAC on the dark rail ridges (slope ≈ 0.25). It accelerates towards the viewer, grows with ground-plane perspective (scale ∝ distance below the horizon) to about 2x the bench, and leaves through the bottom-right. A soft contact shadow grounds it. Light parallax drift.
+
+> [!TIP]
+> **Anti-levitation rule:** a sprite must get **exactly the same camera transform (over-scan + drift) as the layer it stands on**. v1/v2 gave the tram its own drift (opposite sign) and a hand-drawn straight path, which made it float. Glue it to a detected ground line and share the plane's transform.
 
 ![Tram and boat key frames](nb3-sprite-tram-boat-keys.jpg)
 
