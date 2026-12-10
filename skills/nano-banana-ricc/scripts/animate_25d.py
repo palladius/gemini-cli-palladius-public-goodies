@@ -149,11 +149,120 @@ def sticker(args):
     save_video(frames, Path(args.output), args.fps, alpha=True)
 
 
+def vertigo_factor(Z, d_s, t):
+    """Dolly-zoom magnification for a pixel at metric depth Z when the camera dollies by t metres towards the
+    subject (t < 0 = backwards) while the focal length compensates so the subject at d_s keeps its size."""
+    Zc = np.maximum(Z, abs(t) + 0.05) if t > 0 else Z
+    return ((d_s - t) / d_s) * (Zc / (Zc - t))
+
+
+def vertigo_warp(img, Z, d_s, t, iters=4):
+    """Backward-warp img (H,W,C) by the dolly-zoom magnification of its metric depth Z."""
+    h, w = Z.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    cx, cy = w / 2, h / 2
+    sx_, sy_ = xx.copy(), yy.copy()
+    for _ in range(iters):
+        z = ndimage.map_coordinates(Z, [sy_, sx_], order=1, mode="nearest")
+        k = vertigo_factor(z, d_s, t)
+        sx_ = cx + (xx - cx) / k
+        sy_ = cy + (yy - cy) / k
+    return np.stack([ndimage.map_coordinates(img[..., c], [sy_, sx_], order=1, mode="nearest")
+                     for c in range(img.shape[2])], axis=-1)
+
+
+def vertigo(args):
+    """'Vertigo' / 'Jaws' dolly zoom from a METRIC depth map (.npy in metres, e.g. from decode_metric_depth.py).
+
+    With --plate (the same scene with the subject inpainted away, e.g. via NB3) the subject and the background
+    are warped as separate layers, which removes the halos/tearing at the subject silhouette."""
+    im = Image.open(args.image).convert("RGB")
+    w = args.width
+    h = int(im.height * w / im.width)
+    img = load(args.image, (w, h))
+    Zfull = np.load(args.depth) if str(args.depth).endswith(".npy") else (
+        np.asarray(Image.open(args.depth)).astype(np.float32) / 1000.0)  # 16-bit PNG in millimetres
+    Zfull = np.where(np.isfinite(Zfull) & (Zfull < 60), Zfull, 1e4).astype(np.float32)
+    Z = np.asarray(Image.fromarray(Zfull).resize((w, h), Image.BILINEAR))
+    Z = ndimage.median_filter(Z, size=5)
+    if args.subject:
+        sx, sy = (float(v) for v in args.subject.split(","))
+        patch = Z[int(sy * h) - 4:int(sy * h) + 4, int(sx * w) - 4:int(sx * w) + 4]
+        d_s = float(np.median(patch))
+    else:
+        d_s = float(np.percentile(Z, 15))
+    T = args.travel * d_s
+    print(f"subject distance d_s = {d_s:.2f} m, dolly travel up to {T:.2f} m (background x{vertigo_factor(1e4, d_s, -T):.2f})")
+    layered = bool(args.plate)
+    if layered:
+        near = args.near or 1.3 * d_s
+        plate = load(args.plate, (w, h))
+        if args.matte:
+            # best: NB3 object segmentation of the subject (RGBA cut-out, full canvas, same framing)
+            ma = load(args.matte, (w, h), "RGBA")[..., 3] / 255.0
+            fg = ndimage.binary_fill_holes(ma >= 0.5)
+            matte_alpha = ma
+        else:
+            matte_alpha = None
+        # subject layer = the solid blob nearer than `near` that contains the subject point (just the person);
+        # laptop / table / railing stay in the plate WITH their true depth, so nothing gets doubled
+        fg_all = ndimage.binary_opening(Z <= near, iterations=max(2, w // 160))
+        lab, nlab = ndimage.label(fg_all)
+        if matte_alpha is not None:
+            pass
+        elif args.subject and nlab:
+            sx, sy = (float(v) for v in args.subject.split(","))
+            k_sub = lab[min(h - 1, int(sy * h)), min(w - 1, int(sx * w))]
+            fg = (lab == k_sub) if k_sub else fg_all
+        elif nlab:
+            areas = ndimage.sum(fg_all, lab, index=np.arange(1, nlab + 1))
+            fg = lab == (1 + int(np.argmax(areas)))
+        else:
+            fg = fg_all
+        fg = ndimage.binary_fill_holes(fg)
+        fill = ndimage.binary_dilation(fg, iterations=max(2, w // 320))  # behind the person: unknown -> fill
+        alpha = (matte_alpha if matte_alpha is not None else ndimage.gaussian_filter(fg.astype(np.float32), 1.2))[..., None]
+        # background depth under the subject: smooth fill in INVERSE depth (sky = 0, mountains ~0) via normalized
+        # convolution, so the plate warp has no seams where the fill would jump between far planes
+        inv = np.where(fill, 0.0, 1.0 / np.maximum(Z, 0.05)).astype(np.float32)
+        wgt = (~fill).astype(np.float32)
+        sig = max(8.0, w / 60)
+        inv_fill = ndimage.gaussian_filter(inv, sig) / np.maximum(ndimage.gaussian_filter(wgt, sig), 1e-4)
+        inv_bg = np.where(fill, inv_fill, inv)
+        Zbg = 1.0 / np.maximum(ndimage.gaussian_filter(inv_bg, 2), 1e-4)
+        # subject depth: edge pixels carry interpolated (wrong) depths that fly outward as an arc during the zoom,
+        # so give every subject pixel the depth of the nearby subject INTERIOR (normalized convolution on an eroded core)
+        core = ndimage.binary_erosion(fg, iterations=max(2, w // 240)).astype(np.float32)
+        sig_fg = max(3.0, w / 240)
+        wcore = ndimage.gaussian_filter(core, sig_fg)
+        Zfg = ndimage.gaussian_filter(Z * core, sig_fg) / np.maximum(wcore, 1e-4)
+        fallback = float(np.median(Z[core > 0])) if core.any() else d_s
+        Zfg = np.where(wcore < 0.05, fallback, Zfg)
+        Zfg = np.where(core > 0, Z, Zfg)
+        Zfg = np.clip(Zfg, 0.05, 3.0 * d_s if matte_alpha is not None else near)
+        fg_rgba = np.concatenate([img, alpha * 255.0], axis=-1)
+        print(f"layered vertigo: subject layer {fg.mean():.0%} of the frame, plate-filled depth {fill.mean():.0%}")
+    frames = []
+    n = args.frames
+    for f in range(n):
+        u = 0.5 - 0.5 * math.cos(2 * math.pi * f / n)       # 0 -> 1 -> 0, smooth
+        t = -T * u                                          # dolly OUT + zoom IN: background looms, subject fixed
+        if not layered:
+            frames.append(vertigo_warp(img, Z, d_s, t))
+            continue
+        bgf = vertigo_warp(plate, Zbg, d_s, t)
+        fgf = vertigo_warp(fg_rgba, Zfg, d_s, t)
+        a = np.clip(fgf[..., 3:4] / 255.0, 0, 1)
+        frames.append(bgf * (1 - a) + fgf[..., :3] * a)
+    save_video(frames, Path(args.output), args.fps, alpha=False)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["scene", "sticker"])
+    ap.add_argument("mode", choices=["scene", "sticker", "vertigo"])
     ap.add_argument("image")
-    ap.add_argument("depth", help="grayscale depth/height map from NB3 (white = near / raised)")
+    ap.add_argument("depth", help="grayscale depth/height map from NB3 (white = near / raised); "
+                                  "for 'vertigo': metric depth .npy (metres) or 16-bit PNG (mm) from decode_metric_depth.py")
     ap.add_argument("-o", "--output", required=True, help="output base path (writes .webp, .gif, and .mp4 for scenes)")
     ap.add_argument("--width", type=int, default=960)
     ap.add_argument("--frames", type=int, default=72)
@@ -163,9 +272,16 @@ def main() -> None:
     ap.add_argument("--relief", type=float, default=40.0, help="sticker: height-map relief for normals")
     ap.add_argument("--gloss", type=float, default=0.55, help="sticker: specular strength")
     ap.add_argument("--tilt", type=float, default=14.0, help="sticker: max card tilt in degrees (0 = no perspective tilt)")
+    ap.add_argument("--subject", help="vertigo: subject point as 'x,y' fractions (default: 15th percentile depth)")
+    ap.add_argument("--travel", type=float, default=0.45, help="vertigo: max dolly-out distance as a fraction of d_s")
+    ap.add_argument("--plate", help="vertigo: clean plate = same scene with the subject removed (NB3 inpaint) -> no halos")
+    ap.add_argument("--near", type=float, default=None, help="vertigo+plate: metres; the subject blob is nearer than this (default 1.3*d_s)")
+    ap.add_argument("--matte", help="vertigo+plate: RGBA cut-out of the subject (NB3 -b transparent 'extract ONLY the man ...'); its alpha is the subject mask")
     a = ap.parse_args()
     if a.mode == "scene":
         scene(a)
+    elif a.mode == "vertigo":
+        vertigo(a)
     else:
         sticker(a)
 

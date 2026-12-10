@@ -1,3 +1,8 @@
+## [0.6.69] - 2026-12-10
+
+- 🎬📏 **`nano-banana-ricc` (`v0.11`)**: New `decode_metric_depth.py` (NB3 rainbow depth to metres), an `animate_25d.py vertigo` dolly zoom with layered `--plate`/`--matte` rendering (artifact-free after 9 iterations), `examples/ricc_25d_boat.py` (2.5D orbit plus a boat passing behind the subject via depth occlusion), and the SRE Plugin tilting-sticker demo.
+- 🚀 Bumped version to 0.6.69.
+
 ## [0.6.68] - 2026-12-10
 
 - 🚋 **`nano-banana-ricc` (`v0.10.1`)**: Tram sprite example now rides on the detected rail line (no more levitating), with perspective scaling, contact shadow and proper depth order.

@@ -4,7 +4,7 @@ description: >-
   (💛) Generate or edit images with Gemini Nano Banana 3 (🍌 gemini-nano-banana-3: transparent RGBA stickers, layer decomposition, depth maps, 8K) or legacy Nano Banana Pro/2.x, with Riccardo character consistency, plus offline 2.5D, parallax and sprite animations built from NB3 outputs.
 compatibility: Gemini CLI
 metadata:
-  version: 0.10.1
+  version: 0.11
 ---
 # Nano Banana Riccardo (Nano Banana 3 + legacy)
 
@@ -62,6 +62,9 @@ uv run {baseDir}/scripts/generate_image_nb3.py -f depth.png -i src.png --depth s
 ```bash
 uv run {baseDir}/scripts/animate_25d.py scene   img.png depth.png  -o out_25d          # 2.5D camera orbit -> .mp4 .webp .gif
 uv run {baseDir}/scripts/animate_25d.py sticker sticker.png height.png -o sticker_25d --width 512 --frames 48   # tilt + glint, alpha kept in .webp
+uv run {baseDir}/scripts/decode_metric_depth.py rainbow.png -o depth_m                         # NB3 --depth metric -> metres (.npy)
+uv run {baseDir}/scripts/animate_25d.py vertigo img.png depth_m.npy --plate plate.png --matte person.png -o vertigo   # Hitchcock dolly zoom (NB3 clean plate + NB3 subject cut-out)
+uv run {baseDir}/scripts/examples/ricc_25d_boat.py noboat.png noboat_depth.png boat_cut.png -o out  # 2.5D orbit + boat passing BEHIND the subject
 uv run {baseDir}/scripts/make_parallax.py nano_banana/scene_layer_*.png -o scene.webp --html scene.html
 uv run {baseDir}/scripts/examples/sprite_anim_tram_boat.py nano_banana/   # layers -> moving, scaling sprites
 ```

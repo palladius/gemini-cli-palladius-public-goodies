@@ -1,5 +1,11 @@
 # CHANGELOG for nano-banana-ricc
 
+## 0.11 (2026-12-10)
+- 📏 New `scripts/decode_metric_depth.py`: decodes NB3 rainbow metric depth into metres (`.npy`, 16-bit mm PNG, preview with percentiles), with a round-trip unit test on the anchor colours.
+- 🎬 New `animate_25d.py vertigo` mode: Hitchcock dolly zoom from metric depth (subject fixed, background looms). `--plate` (NB3 clean plate) + `--matte` (NB3 subject cut-out) add layered rendering with no halos, no edge arcs and no doubled objects. The hidden background depth is filled in inverse depth; subject edges take their interior depth.
+- ⛴️ New `examples/ricc_25d_boat.py`: 2.5D camera orbit plus a sprite crossing **behind** the subject, using per-pixel depth occlusion on a boat-less NB3 plate and an NB3 transparent boat cut-out.
+- 📚 Guide: metric depth section, Vertigo recipe, and deck-sticker notes (animated WebP keeps real alpha; GIF does not).
+
 ## 0.10.1 (2026-12-10)
 - 🚋 `examples/sprite_anim_tram_boat.py`: the tram now rides on the rails. It detects the rail line (RANSAC on layer_2), glues the wheel line to it, uses ground-plane perspective scaling and a contact shadow, and shares the rails' camera transform (fixes the "levitating" tram). Correct depth order: flowers in front, bench behind.
 

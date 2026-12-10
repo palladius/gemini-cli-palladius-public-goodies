@@ -111,3 +111,24 @@ def test_make_parallax_offsets_and_frames():
     layers = [Image.new("RGBA", (64, 36), (0, 0, 255, 255))] + [Image.new("RGBA", (64, 36), (0, 0, 0, 0))] * 2
     frames = mp.build_frames(layers, amplitude=8, frames=6, zoom=0.1)
     assert len(frames) == 6 and frames[0].size == (64, 36)
+
+
+def test_vertigo_factor_keeps_subject_fixed_and_moves_background():
+    sys.argv = ["animate_25d.py"]
+    anim = _load("animate_25d")
+    d_s, t = 0.7, -0.3                                   # dolly out 30 cm, zoom compensates
+    assert anim.vertigo_factor(np.array([d_s]), d_s, t)[0] == pytest.approx(1.0)
+    assert anim.vertigo_factor(np.array([1e4]), d_s, t)[0] > 1.3   # background looms
+    assert anim.vertigo_factor(np.array([0.4]), d_s, t)[0] < 1.0   # nearer than subject shrinks
+
+
+def test_decode_metric_depth_round_trips_anchor_colours():
+    dec = _load("decode_metric_depth")
+    anchors = [(d, c) for d, c in dec.ANCHORS if 0 < d < 60]
+    rgb = np.array([[c for _, c in anchors]], dtype=np.uint8)
+    metres, conf = dec.decode(rgb)
+    for (d, _), got in zip(anchors, metres[0]):
+        assert got == pytest.approx(d, rel=0.03)
+    white = dec.decode(np.array([[[255, 255, 255]]], np.uint8))[0][0, 0]
+    assert np.isinf(white)
+    assert conf.min() > 0.9

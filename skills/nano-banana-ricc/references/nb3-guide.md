@@ -11,7 +11,9 @@ Field notes from live tests of `gemini-nano-banana-3` (GA 8 Dec 2026, **paid tie
 | `scripts/generate_image_nb3.py` | NB3 generate/edit, `--background transparent`, `--layers N`, `--depth scene\|sticker\|metric`, 8K | ✅ NB3 |
 | `scripts/generate_image.py` | legacy Nano Banana Pro / 2.x via `generateContent`, **unchanged since v0.8** | ✅ legacy |
 | `scripts/make_parallax.py` | layers → parallax GIF/WebP + mouse/tilt HTML | offline |
-| `scripts/animate_25d.py` | depth map → 2.5D camera orbit (scenes) or card tilt + glint (stickers, alpha kept) | offline |
+| `scripts/animate_25d.py` | depth map → 2.5D camera orbit (`scene`), card tilt + glint (`sticker`, alpha kept), dolly zoom (`vertigo`, metric depth) | offline |
+| `scripts/decode_metric_depth.py` | NB3 rainbow metric depth → metres (`.npy`, 16-bit mm PNG, preview) | offline |
+| `scripts/examples/ricc_25d_boat.py` | 2.5D orbit + a boat crossing **behind** the subject (depth occlusion) | offline |
 | `scripts/examples/sprite_anim_tram_boat.py` | layers → sprite animation (objects move along paths and scale with distance) | offline |
 
 ## 1. Transparent background (native)
@@ -90,7 +92,45 @@ Lessons:
 
 Video: [nb3-sprite-tram-boat.mp4](nb3-sprite-tram-boat.mp4).
 
-## 4. Operational gotchas
+## 4. Metric depth (native rainbow), then decoding and dolly zoom (ours)
+
+`--depth metric` returns NB3's documented rainbow encoding. `decode_metric_depth.py` turns it into metres: it samples the anchor curve (black 0 m → … → pale pink 50 m → white ∞) in inverse depth and matches every pixel to the nearest colour with a KD-tree.
+
+Measured on the Riccardo scene: face **0.67 m**, cup 0.46 m, laptop 1.0 m, railing 1.4 m, near lake 5.5 m, boat ~22 m, mountains "246 m", sky ∞. Close range is very plausible. Far range saturates (pink/white band), which is harmless for a dolly zoom where the background is effectively at infinity.
+
+```bash
+uv run {baseDir}/scripts/generate_image_nb3.py -f d_rainbow.png -i scene.png --depth metric
+uv run {baseDir}/scripts/decode_metric_depth.py nano_banana/d_rainbow.png -o depth_m        # depth_m.npy (metres)
+# clean plate (subject removed) + subject matte (NB3 segmentation) = artifact-free layered dolly zoom:
+uv run {baseDir}/scripts/generate_image_nb3.py -f plate.png -i scene.png -p "Remove the man completely ... change NOTHING else"
+uv run {baseDir}/scripts/generate_image_nb3.py -f person.png -i scene.png -b transparent -p "Extract ONLY the man and his cup ... EXACT original position ..."
+uv run {baseDir}/scripts/animate_25d.py vertigo scene.png depth_m.npy --plate nano_banana/plate.png --matte nano_banana/person.png --subject 0.34,0.30 -o vertigo
+```
+
+**Vertigo** = dolly out + zoom in. Each pixel at depth Z is magnified by `((d_s - t)/d_s) · Z/(Z - t)`, so the subject at d_s stays fixed while the background looms (×1.45 here).
+
+- **Without a plate**, a single-layer warp tears at the 0.67 m → ∞ depth edge and leaves ghost outlines.
+- **With `--plate` + `--matte`**, the subject (NB3 cut-out alpha) and the clean plate are warped separately. The background depth hidden behind the subject is filled smoothly in 1/m (no seams). Subject edge pixels take their interior depth; otherwise interpolated edge depths fly outward as an arc.
+- **Getting there took 9 iterations, and each one taught something:**
+  - A depth-threshold mask pulls in railing bars, which show up as lines.
+  - A plate-difference mask is full of holes, because the plate is not pixel-identical everywhere.
+  - A tight depth threshold cuts off the torso.
+  - **NB3's own segmentation is the reliable subject mask.**
+- **The NB3 clean plate was near pixel-perfect**: removing the boat changed the rest of the image by only 0.75/255 on average.
+
+![Vertigo: start vs peak (subject fixed, Alps and steamer loom)](nb3-ricc-vertigo-keys.jpg)
+
+Demos: [nb3-ricc-vertigo.mp4](nb3-ricc-vertigo.mp4), [nb3-ricc-boat-25d.mp4](nb3-ricc-boat-25d.mp4) (the steamer crosses behind Riccardo; it is hidden per pixel wherever the warped scene is nearer than the boat's waterline depth).
+
+## 5. Stickers for decks (Marp / HTML)
+
+![SRE Plugin tilting sticker over dark, gradient and light backgrounds](nb3-sreplugin-overlay-check.png)
+
+Demo: [nb3-sreplugin-sticker-tilt.webp](nb3-sreplugin-sticker-tilt.webp) (logo → NB3 transparent die-cut sticker → NB3 height map → `animate_25d.py sticker`).
+
+Animated WebP keeps **real alpha**, so a tilting sticker floats over any slide theme in a browser-based deck (Marp, reveal.js). GIF only has 1-bit alpha (fringes), so the GIF fallback is composited on a solid colour. Google Slides accepts GIF/PNG but not animated alpha. Use the static RGBA PNG there, or an MP4 on the theme colour.
+
+## 6. Operational gotchas
 
 - **Latency varies a lot.** The same kind of 1K sticker took 97 s in the morning and 26 s at noon. A 2K scene took 183 s, then 42 s. Four layers took 227 s. Use a 600 s client timeout.
 - **NB3 is paid-tier only.** For free keys use `generate_image.py --model gemini-nano-banana-2.1`.
