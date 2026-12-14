@@ -76,11 +76,35 @@ def validate_skill(skill_dir):
     else:
         warnings.append("Missing 'metadata.version'")
 
-    # Check for CHANGELOG.md in the skill directory
-    changelog_path = os.path.join(skill_dir, 'CHANGELOG.md')
-    if not os.path.exists(changelog_path):
-        warnings.append(f"Missing {changelog_path}")
-    elif version:
+    # Check for per-skill changelog (preferred: references/CHANGELOG.md + metadata.changelog)
+    declared_changelog = None
+    if isinstance(metadata, dict) and metadata.get('changelog'):
+        declared_changelog = str(metadata.get('changelog')).strip()
+
+    preferred_changelog = os.path.join(skill_dir, 'references', 'CHANGELOG.md')
+    legacy_changelog = os.path.join(skill_dir, 'CHANGELOG.md')
+    changelog_path = None
+
+    if declared_changelog:
+        candidate = os.path.join(skill_dir, declared_changelog)
+        if os.path.exists(candidate):
+            changelog_path = candidate
+        else:
+            warnings.append(
+                f"Declared metadata.changelog '{declared_changelog}' not found at {candidate}"
+            )
+    elif os.path.exists(preferred_changelog):
+        changelog_path = preferred_changelog
+    elif os.path.exists(legacy_changelog):
+        changelog_path = legacy_changelog
+        warnings.append(
+            f"Legacy root {legacy_changelog} found; move to references/CHANGELOG.md "
+            f"and set metadata.changelog"
+        )
+    else:
+        warnings.append(f"Missing {preferred_changelog}")
+
+    if changelog_path and version:
         try:
             with open(changelog_path, 'r', encoding='utf-8') as f:
                 changelog_content = f.read()

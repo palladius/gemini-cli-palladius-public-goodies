@@ -9,6 +9,7 @@ metadata:
   author: Riccardo Carlesso & Ermete Bottazzi
   hermes_tags: "productivity, cleanup, files, macos, triage, desktop, downloads, obsidian"
   hermes_related_skills: "carlessian-obsidian, ocr-and-documents"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Auto.org File Organizer & Triage Skill 🚛📂

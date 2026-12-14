@@ -9,6 +9,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 1.1.0
+  changelog: "references/CHANGELOG.md"
 ---
 # Carlessian AI Ethics (`ai-ethics` — Carlessian Commons v1.1)
 

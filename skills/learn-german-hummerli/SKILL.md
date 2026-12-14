@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 0.0.4
+  changelog: "references/CHANGELOG.md"
 ---
 # Hummerli: Der Zürich-Einbürgerungstutor (B1)
 

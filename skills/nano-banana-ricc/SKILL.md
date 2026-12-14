@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 0.11
+  changelog: "references/CHANGELOG.md"
 ---
 # Nano Banana Riccardo (Nano Banana 3 + legacy)
 

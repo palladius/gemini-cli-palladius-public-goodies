@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 1.0.1
+  changelog: "references/CHANGELOG.md"
 ---
 
 # GOG (Google Workspace CLI) - The Carlesso Way

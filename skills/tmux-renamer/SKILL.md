@@ -5,6 +5,7 @@ description: >-
 compatibility: gemini-cli
 metadata:
   version: 0.1.0
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 💛 tmux-renamer

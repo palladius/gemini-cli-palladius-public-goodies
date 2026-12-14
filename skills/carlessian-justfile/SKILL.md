@@ -11,6 +11,7 @@ metadata:
   version: "1.0.0"
   author: "Riccardo Carlesso"
   tags: "justfile, just, task-runner, safety, ax, chumbia, cleanup, overlays"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🛠️ Carlessian Justfile Standards (`carlessian-justfile`)

@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI, Antigravity, Claude Code
 metadata:
   version: "0.2.2"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 💛 Niccolò Game Design — Managers, Events, and Rules That Own Themselves

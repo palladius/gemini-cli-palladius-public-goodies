@@ -5,6 +5,7 @@ description: >-
 compatibility: "gemini-cli, antigravity, openclaw"
 metadata:
   version: "1.0.0"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # gws-readonly-usage 📬📅🦞

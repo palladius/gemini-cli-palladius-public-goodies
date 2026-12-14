@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 0.2
+  changelog: "references/CHANGELOG.md"
 ---
 ## Python Best Practices
 

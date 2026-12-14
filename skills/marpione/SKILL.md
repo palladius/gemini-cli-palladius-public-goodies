@@ -12,6 +12,7 @@ metadata:
   version: "0.2.0"
   author: "Riccardo Carlesso"
   tags: "marpione, marpi1, marp, slides, presentation, antigravity_sidecar, generative_ui"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🎭 Marpione (`/marpione` & `/marpi1`) — Inline Marp Slide Viewer & Sidecar

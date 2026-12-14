@@ -10,6 +10,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 0.1.4
+  changelog: "references/CHANGELOG.md"
 ---
 # AI Coding & Agent Prompt Hygiene (`ai-coding`)
 

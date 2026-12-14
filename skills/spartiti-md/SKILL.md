@@ -7,6 +7,7 @@ metadata:
   version: "1.0.1"
   author: "Riccardo Carlesso"
   tags: "music, chords, lyrics, piano, markdown, chordpro, spartiti"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🎹 Spartiti-MD: Il Formato Smart per Accordi e Testo

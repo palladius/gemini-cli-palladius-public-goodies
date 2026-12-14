@@ -9,6 +9,7 @@ metadata:
   version: "0.1.0"
   author: "Riccardo Carlesso"
   tags: "marpi1, marpione, alias, marp, slides, antigravity_sidecar, generative_ui"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🎭 Marpi1 (`/marpi1` — Alias for `/marpione`)

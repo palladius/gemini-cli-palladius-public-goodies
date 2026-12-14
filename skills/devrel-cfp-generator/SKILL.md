@@ -4,6 +4,7 @@ description: >-
   (💛) A specialized workflow for crafting high-quality Call for Papers (CFP) applications. Use when the user wants to apply to a tech conference and needs to draft abstracts, outlines, and bios based on their existing work.
 metadata:
   version: 0.0.3
+  changelog: "references/CHANGELOG.md"
 compatibility: Gemini CLI
 ---
 

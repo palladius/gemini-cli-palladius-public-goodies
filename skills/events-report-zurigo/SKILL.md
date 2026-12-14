@@ -9,6 +9,7 @@ metadata:
   author: ErmeteBottazzi
   hermes_category: "productivity"
   hermes_tags: "journalism, news, events, zurich, enge, italian-community, ai, tech, verification, json"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Events Report Zurich Skill (Strict JSON Verification & Zero-Hallucination Policy)

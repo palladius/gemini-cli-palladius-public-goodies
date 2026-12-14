@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI, Hermes Agent
 metadata:
   version: 0.2.1
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Zurich Morning Weather Skill (🍌🇨🇭)

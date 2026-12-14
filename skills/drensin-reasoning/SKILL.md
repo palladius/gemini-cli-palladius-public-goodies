@@ -6,6 +6,7 @@ compatibility: Gemini CLI
 metadata:
   version: 0.1.0
   author: Lobby (inspired by Ben Drensin)
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Drensin Reasoning (EGM)

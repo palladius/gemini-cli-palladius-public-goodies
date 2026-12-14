@@ -7,6 +7,7 @@ metadata:
   version: 1.1.0
   author: Riccardo Carlesso & Ermete Bottazzi
   license: MIT
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Agentic Demo Video Recording 🎥🚛📼

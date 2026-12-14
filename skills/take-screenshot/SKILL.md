@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 1.0.0
+  changelog: "references/CHANGELOG.md"
 ---
 # Take Screenshot Skill
 

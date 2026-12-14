@@ -7,6 +7,7 @@ description: >-
 compatibility: Gemini CLI, Antigravity, Claude Code
 metadata:
   version: 0.1.0
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 💛 Spec-to-Code TDD — From `SPEC.md` to Verified Implementation

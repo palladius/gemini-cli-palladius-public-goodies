@@ -11,6 +11,7 @@ compatibility: Antigravity, Gemini CLI
 metadata:
   version: "0.1.0"
   author: "Riccardo Carlesso"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Antigravity D&D Character Sheet Viewer Sidecar (`antigravity-dnd-character-viewer`)

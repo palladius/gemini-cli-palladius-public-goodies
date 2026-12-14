@@ -6,6 +6,7 @@ compatibility: Gemini CLI
 metadata:
   version: "1.0.0"
   author: Riccardo Carlesso
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Using ZapFast (💛)

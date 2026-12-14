@@ -13,6 +13,7 @@ metadata:
   author: "Riccardo Carlesso"
   version: "1.1.2"
   tags: "slides, google-slides, co-development, comments, cron-watcher, cutie-pixar, timeline, harbor, evals"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Co-Developing Slides with Gemini (`codeveloping-slides-with-gemini`) 📽️👀🧸🤖

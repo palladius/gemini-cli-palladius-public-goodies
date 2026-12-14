@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 0.1.0
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Google STT

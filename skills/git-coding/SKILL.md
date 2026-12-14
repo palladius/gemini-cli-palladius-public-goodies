@@ -10,6 +10,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 0.0.5
+  changelog: "references/CHANGELOG.md"
 ---
 # Git Coding Best Practices
 

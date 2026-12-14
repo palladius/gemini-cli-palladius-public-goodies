@@ -10,6 +10,7 @@ compatibility: Antigravity, Gemini CLI
 metadata:
   version: 0.1.4
   tags: antigravity_sidecar, pdf, utility
+  changelog: "references/CHANGELOG.md"
 ---
 # Antigravity Inline PDF Viewer Sidecar (`antigravity-pdf-viewer`)
 

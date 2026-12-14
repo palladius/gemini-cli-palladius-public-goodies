@@ -7,6 +7,7 @@ metadata:
   version: 0.2.0
   author: Riccardo Carlesso
   license: Apache-2.0
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Veo Video Generation 🎥🎬

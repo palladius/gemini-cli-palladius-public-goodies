@@ -11,6 +11,7 @@ compatibility: Antigravity / Gemini CLI / OpenClaw / Hermes Agent
 metadata:
   version: "1.0.1"
   tags: "notebooklm, gemini-notebook, notebook-api, mcp, pdf, rag"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # (💛) Gemini Notebook API v1 & MCP Skill (`gemini-notebook-api`) 📓✨

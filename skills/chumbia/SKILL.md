@@ -17,6 +17,7 @@ metadata:
   version: "1.5.6"
   author: "Riccardo Carlesso"
   tags: "cleanup, git, worktree, branch, workflow, session-end, chumbia, hygiene, learn, learnings, breadcrumbs, superpowers, t3-code, mcp, auto-archive"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 💃🕺🎺 Chumbia! — End-of-Session Verification, Cleanup, `/learn` Piggyback & Auto-Archive

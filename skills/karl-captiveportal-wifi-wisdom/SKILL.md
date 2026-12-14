@@ -7,6 +7,7 @@ metadata:
   version: "0.1.0"
   author: "Karl Weinmeister (provenance: LinkedIn), packaged by Riccardo Carlesso"
   tags: "wifi, macos, captive-portal, networking, troubleshooting, hotel-wifi"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 💛 Karl's Captive Portal Wi-Fi Wisdom (macOS)

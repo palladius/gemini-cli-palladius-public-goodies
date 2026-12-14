@@ -5,6 +5,7 @@ description: >-
 metadata:
   author: Riccardo
   version: 1.7.0
+  changelog: "references/CHANGELOG.md"
 ---
 
 # GHI Fan-Out Coding

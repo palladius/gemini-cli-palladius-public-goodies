@@ -11,6 +11,7 @@ description: >-
 compatibility: Antigravity, Gemini CLI
 metadata:
   version: 0.1.0
+  changelog: "references/CHANGELOG.md"
 ---
 # Antigravity Inline GLB Viewer Sidecar (`antigravity-glb-viewer`)
 

@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI, Antigravity, T3 Code
 metadata:
   version: 0.1.0
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🍓🐧 Raspberry Pi 400 ("Sguisatazzo") Game Optimization Guide

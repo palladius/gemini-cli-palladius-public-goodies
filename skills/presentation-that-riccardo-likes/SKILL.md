@@ -10,6 +10,7 @@ description: >-
 compatibility: "gemini-cli, antigravity, openclaudio"
 metadata:
   version: "1.8.0"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Presentations That Riccardo Likes 📽️🦖🦞

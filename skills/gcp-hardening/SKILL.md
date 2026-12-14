@@ -7,6 +7,7 @@ metadata:
   version: "1.0.0"
   author: "Riccardo Carlesso"
   tags: "gcp, security, hardening, gcs, iam, oss-hygiene"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🛡️ GCP Hardening & Pre-Release Security Guide (`gcp-hardening`)

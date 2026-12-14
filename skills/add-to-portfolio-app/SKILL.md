@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI, Antigravity
 metadata:
   version: "0.2.0"
+  changelog: "references/CHANGELOG.md"
 ---
 # Add to Portfolio App Skill (`apps-portfolio`)
 

@@ -5,6 +5,7 @@ description: >-
 compatibility: Gemini CLI
 metadata:
   version: 0.3
+  changelog: "references/CHANGELOG.md"
 ---
 # Nanobanana Milan Demo Skill
 

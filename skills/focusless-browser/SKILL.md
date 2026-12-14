@@ -10,6 +10,7 @@ metadata:
   version: 0.1.0
   author: palladius
   tags: browser, browser-use, cdp, focusless, xephyr, xvfb, linux, automation, devx
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🖥️ Focusless Browser Use (`focusless-browser`)

@@ -10,6 +10,7 @@ metadata:
   version: 0.4.0
   author: palladius
   tags: medium, linkedin, blogging, cross-posting, seo, canonical-url, chrome-devtools, cdp, mermaid, latex
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 📰 Publish to Medium & LinkedIn Articles (`publish-to-medium`)

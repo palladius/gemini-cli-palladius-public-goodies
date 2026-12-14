@@ -9,6 +9,7 @@ metadata:
   version: "0.1.0"
   author: "Riccardo Carlesso"
   tags: "parla-come-mangi, dude, bro, eli5, romagnolo, bolognese, ferrarese, mansplaining, jargon-free"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🥖🍷 Parla Come Mangi (`/parla-come-mangi` & `/dude`)

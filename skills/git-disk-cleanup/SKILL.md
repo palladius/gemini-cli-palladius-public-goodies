@@ -14,6 +14,7 @@ metadata:
   version: "1.0.0"
   author: "Riccardo Carlesso"
   tags: "cleanup, disk, git, worktree, branch, chumbia, uv, node_modules, hygiene, weekly"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🧹💾 Git Disk Cleanup (`git-disk-cleanup`) — Fleet-Wide Workspace Janitor & Branch Merger

@@ -8,6 +8,7 @@ compatibility: "gemini-cli, antigravity, openclaudio"
 metadata:
   version: "1.1.0"
   author: "Riccardo Carlesso"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # Tri-Engine Slide Diagram Router & A/B Option Protocol 🧭🍌📐

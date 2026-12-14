@@ -9,6 +9,7 @@ metadata:
   version: "0.1.0"
   author: "Riccardo Carlesso"
   tags: "dude, bro, parla-come-mangi, alias, eli5, romagnolo, mansplaining, jargon-free"
+  changelog: "references/CHANGELOG.md"
 ---
 
 # 🤙🥖 Dude (`/dude` — Alias for `/parla-come-mangi`)

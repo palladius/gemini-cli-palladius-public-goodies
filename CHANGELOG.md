@@ -1,3 +1,8 @@
+## [0.6.70] - 2026-12-14
+
+- 📦🛠️ **Per-Skill `references/CHANGELOG.md` Migration (`palladius/pvt-skillume#5`)**: Migrated all 58 per-skill `CHANGELOG.md` files to `references/CHANGELOG.md` with explicit `metadata.changelog: "references/CHANGELOG.md"` in `SKILL.md`, updated `test/validate_skills.py`, and re-enabled `DIR002` in `skill-lint.toml` (zero `DIR002`/`MD019` violations, zero runtime context bloat).
+- 🚀 Bumped version to 0.6.70 across all 4 extension/plugin manifests.
+
 ## [0.6.69] - 2026-12-10
 
 - 🎬📏 **`nano-banana-ricc` (`v0.11`)**: New `decode_metric_depth.py` (NB3 rainbow depth to metres), an `animate_25d.py vertigo` dolly zoom with layered `--plate`/`--matte` rendering (artifact-free after 9 iterations), `examples/ricc_25d_boat.py` (2.5D orbit plus a boat passing behind the subject via depth occlusion), and the SRE Plugin tilting-sticker demo.
