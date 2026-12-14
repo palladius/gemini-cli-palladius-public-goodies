@@ -110,7 +110,7 @@ uv run {baseDir}/scripts/animate_25d.py vertigo scene.png depth_m.npy --plate na
 **Vertigo** = dolly out + zoom in. Each pixel at depth Z is magnified by `((d_s - t)/d_s) · Z/(Z - t)`, so the subject at d_s stays fixed while the background looms (×1.45 here).
 
 - **Without a plate**, a single-layer warp tears at the 0.67 m → ∞ depth edge and leaves ghost outlines.
-- **With `--plate` + `--matte`**, the subject (NB3 cut-out alpha) and the clean plate are warped separately. The background depth hidden behind the subject is filled smoothly in 1/m (no seams). Subject edge pixels take their interior depth; otherwise interpolated edge depths fly outward as an arc.
+- **With `--plate` + `--matte`**, the subject (NB3 cut-out alpha) and the clean plate are warped separately. The background depth hidden behind the subject is filled smoothly in 1/m (no seams). The subject is rendered as a **rigid card** (magnification exactly 1). Warping it with its own per-pixel depth (cup 0.46 m, face 0.67 m, torso ~1 m) made the head and arms deform against each other (user-reported; fixed in v0.11.1: subject change 21.9/255 → 0.00/255). Use `--no-rigid-subject` to get the old behaviour.
 - **Getting there took 9 iterations, and each one taught something:**
   - A depth-threshold mask pulls in railing bars, which show up as lines.
   - A plate-difference mask is full of holes, because the plate is not pixel-identical everywhere.

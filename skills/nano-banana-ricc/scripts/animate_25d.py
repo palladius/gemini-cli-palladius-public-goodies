@@ -251,7 +251,9 @@ def vertigo(args):
             frames.append(vertigo_warp(img, Z, d_s, t))
             continue
         bgf = vertigo_warp(plate, Zbg, d_s, t)
-        fgf = vertigo_warp(fg_rgba, Zfg, d_s, t)
+        # rigid subject (default): the whole person is ONE card at d_s -> magnification exactly 1, so head, arms
+        # and cup never deform against each other (per-pixel subject depth made the cup shrink and the torso grow)
+        fgf = fg_rgba if args.rigid_subject else vertigo_warp(fg_rgba, Zfg, d_s, t)
         a = np.clip(fgf[..., 3:4] / 255.0, 0, 1)
         frames.append(bgf * (1 - a) + fgf[..., :3] * a)
     save_video(frames, Path(args.output), args.fps, alpha=False)
@@ -276,6 +278,8 @@ def main() -> None:
     ap.add_argument("--travel", type=float, default=0.45, help="vertigo: max dolly-out distance as a fraction of d_s")
     ap.add_argument("--plate", help="vertigo: clean plate = same scene with the subject removed (NB3 inpaint) -> no halos")
     ap.add_argument("--near", type=float, default=None, help="vertigo+plate: metres; the subject blob is nearer than this (default 1.3*d_s)")
+    ap.add_argument("--no-rigid-subject", dest="rigid_subject", action="store_false",
+                    help="vertigo+plate: warp the subject with its own per-pixel depth (default: rigid card, no deformation)")
     ap.add_argument("--matte", help="vertigo+plate: RGBA cut-out of the subject (NB3 -b transparent 'extract ONLY the man ...'); its alpha is the subject mask")
     a = ap.parse_args()
     if a.mode == "scene":

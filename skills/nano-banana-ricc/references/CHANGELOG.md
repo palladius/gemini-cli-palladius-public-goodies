@@ -1,5 +1,8 @@
 # CHANGELOG for nano-banana-ricc
 
+## 0.11.1 (2026-12-14)
+- 🐛 `animate_25d.py vertigo --plate`: the subject is now a rigid card by default. Per-pixel subject depth made the head and arms wobble (cup shrank, torso grew). Measured subject change frame 0 → peak: 21.9/255 → 0.00/255. `--no-rigid-subject` restores the old warp.
+
 ## 0.11 (2026-12-10)
 - 📏 New `scripts/decode_metric_depth.py`: decodes NB3 rainbow metric depth into metres (`.npy`, 16-bit mm PNG, preview with percentiles), with a round-trip unit test on the anchor colours.
 - 🎬 New `animate_25d.py vertigo` mode: Hitchcock dolly zoom from metric depth (subject fixed, background looms). `--plate` (NB3 clean plate) + `--matte` (NB3 subject cut-out) add layered rendering with no halos, no edge arcs and no doubled objects. The hidden background depth is filled in inverse depth; subject edges take their interior depth.

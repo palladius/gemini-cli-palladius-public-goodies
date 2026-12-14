@@ -1,3 +1,8 @@
+## [0.6.71] - 2026-12-14
+
+- 🐛 **`nano-banana-ricc` (`v0.11.1`)**: Vertigo dolly zoom keeps the subject rigid (no more wobbling head and arms); demo re-rendered.
+- 🚀 Bumped version to 0.6.71.
+
 ## [0.6.70] - 2026-12-14
 
 - 📦🛠️ **Per-Skill `references/CHANGELOG.md` Migration (`palladius/pvt-skillume#5`)**: Migrated all 58 per-skill `CHANGELOG.md` files to `references/CHANGELOG.md` with explicit `metadata.changelog: "references/CHANGELOG.md"` in `SKILL.md`, updated `test/validate_skills.py`, and re-enabled `DIR002` in `skill-lint.toml` (zero `DIR002`/`MD019` violations, zero runtime context bloat).
