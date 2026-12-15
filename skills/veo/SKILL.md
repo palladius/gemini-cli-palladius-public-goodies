@@ -4,7 +4,7 @@ description: >-
   (💛) Generate short videos from text or image prompts using Google's Veo model (via API Key or Vertex AI). Use when the user asks to create a video, generate a clip, or animate an image.
 compatibility: Antigravity, Gemini CLI, Claude, OpenClaw
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   author: Riccardo Carlesso
   license: Apache-2.0
   changelog: "references/CHANGELOG.md"
@@ -13,6 +13,11 @@ metadata:
 # Veo Video Generation 🎥🎬
 
 Generate high-quality short videos from text prompts or input images using Google's **Veo** video generation model (`veo-3.1-fast-generate-001`).
+
+> [!WARNING]
+> **Model status (15 Dec 2026):** Veo is **no longer available in the Gemini API** (AI Studio / `GEMINI_API_KEY`). The `veo-3.1-*-preview` models shut down on Oct 22, 2026, and `veo-3.0-*` / `veo-2.0-*` on June 30, 2026. **Veo 3.1 GA still lives on Gemini Enterprise Agent Platform (Vertex AI)**, which is what the **Vertex AI / GCP mode** below calls (`*-aiplatform.googleapis.com`, `veo-3.1-fast-generate-001`).
+> - Only have a Gemini API key? Use **`gemini-omni-1.2-flash`** (3-15s video+audio, keyframe transitions, extensions up to 30s, editing) via `client.interactions`. See the `gemini-model-selector` skill.
+> - The "API Key Mode" script sends the API key as a Bearer token to the Vertex endpoint. That is not a supported auth path for AI Studio keys, so prefer Vertex AI mode. (Not re-tested on 15 Dec 2026.)
 
 ---
 

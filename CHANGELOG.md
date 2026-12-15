@@ -1,3 +1,9 @@
+## [0.6.72] - 2026-12-15
+
+- 💛 **`gemini-model-selector` (`v0.3.5`)**: Added `gemini-transcribe-1` / `gemini-transcribe-live-1` (Dec 10) and `gemini-4-live` (Dec 2). Fixed the Lyria rows (`lyria-3.5` = full-length songs, 44.1 kHz, text/image input; `lyria-3-clip-preview` = 30s clips). Alerts for Veo (gone from the Gemini API), Imagen 4, Argon → Carbon and Lyria RealTime (both Dec 15), Omni 1.1 → 1.2, and the Jan 12, 2027 Gemini 4 caching price change.
+- 🎥 **`veo` (`v0.2.1`)**: Model-status warning. Veo is no longer in the Gemini API; Veo 3.1 GA remains on Gemini Enterprise Agent Platform (Vertex mode); API-key users should use `gemini-omni-1.2-flash`.
+- 🚀 Bumped version to 0.6.72.
+
 ## [0.6.71] - 2026-12-14
 
 - 🐛 **`nano-banana-ricc` (`v0.11.1`)**: Vertigo dolly zoom keeps the subject rigid (no more wobbling head and arms); demo re-rendered.
