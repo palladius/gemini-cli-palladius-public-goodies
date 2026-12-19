@@ -1,3 +1,8 @@
+## [0.6.73] - 2026-12-19
+
+- 🔡🧹 **`carlessian-justfile` (`v1.1.0`)**: prefer lowercase `justfile` (even if `Justfile` is valid); `clean` must be unattended-safe (no precious outputs) and paired with a read-only `clean-inspect` (optionally via `$GIC/bin/repo-clean-inspect`).
+- 🚀 Bumped version to 0.6.73.
+
 ## [0.6.72] - 2026-12-15
 
 - 💛 **`gemini-model-selector` (`v0.3.5`)**: Added `gemini-transcribe-1` / `gemini-transcribe-live-1` (Dec 10) and `gemini-4-live` (Dec 2). Fixed the Lyria rows (`lyria-3.5` = full-length songs, 44.1 kHz, text/image input; `lyria-3-clip-preview` = 30s clips). Alerts for Veo (gone from the Gemini API), Imagen 4, Argon → Carbon and Lyria RealTime (both Dec 15), Omni 1.1 → 1.2, and the Jan 12, 2027 Gemini 4 caching price change.

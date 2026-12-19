@@ -4,11 +4,12 @@ description: >-
   (💛) Opinionated Carlessian standards for creating, editing, and auditing `justfile` /
   `Justfile` task runners across repositories. Enforces an explicit safe `default:` target
   (`@just --list` + `list: default`), Agent Experience (AX) & `/chumbia` standard recipes
-  (`list`, `test`, `run`/`deploy`, `clean`), safe cleanup invariants, portable paths, and
-  untracked `justfile.riccardo` overlays for upstream third-party repositories.
+  (`list`, `test`, `run`/`deploy`, `clean` + read-only `clean-inspect`), lowercase `justfile`
+  filename preference, safe cleanup invariants, portable paths, and untracked
+  `justfile.riccardo` overlays for upstream third-party repositories.
 compatibility: gemini-cli, antigravity, claude, codex, t3-code
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Riccardo Carlesso"
   tags: "justfile, just, task-runner, safety, ax, chumbia, cleanup, overlays"
   changelog: "references/CHANGELOG.md"
@@ -21,6 +22,11 @@ A `justfile` is the front door of every repository for both **humans** and **AI 
 ---
 
 ## Core Principles
+
+### 0. Filename: Prefer Lowercase `justfile`
+- `just` accepts `justfile`, `Justfile` and `.justfile`: **all are correct**. Still, **prefer lowercase `justfile`**: ~95% of Riccardo's repos use it, and uniformity keeps scripts, greps and fleet tools simple. Many AIs default to `Justfile`: don't.
+- Do **not** rename an existing `Justfile` on a whim: only when already doing justfile work in that repo, with `git mv Justfile justfile` in its own commit.
+- Tools that look for a justfile must still accept every valid casing.
 
 ### 1. Explicit Safe `default:` + `list:` First
 - **Never** let bare `just` mutate state, deploy, delete files, or run a heavy build.
@@ -60,6 +66,22 @@ When authoring or updating a `clean` recipe:
 - **NEVER** delete agent worktrees (`~/.gemini/jetski/worktrees`, `~/.gemini/antigravity/worktrees`).
 - **NEVER** run `git clean -fd` or `git reset --hard` inside a recipe (untracked files may hold active work from the user or parallel agents).
 - Restrict `clean` to reproducible build artifacts, caches, and temporary outputs (`dist/`, `build/`, `.pytest_cache/`, `__pycache__/`, etc.).
+- `clean` is run unattended by fleet tools (`repos-ricc-size`, `/chumbia`, `git-disk-cleanup`): it MUST be non-interactive and never delete **precious outputs** (renders, downloads, datasets, logs still needed). Give those their own opt-in recipe (e.g. `clean-renders`) that asks for confirmation.
+
+### 3b. Read-only `clean-inspect` (a targeted `df`)
+Pair every `clean` with a read-only `clean-inspect` showing what is reclaimable. If Riccardo's GIC is available, delegate both to `repo-clean-inspect` (only git-ignored + untracked folders; generic names like `log/`, `tmp/`, `out/` need `--include-soft`; never touches `.git`, `.worktrees` or nested clones):
+
+```justfile
+# 🧹 Show reclaimable build junk, read-only
+clean-inspect *args:
+    {{ env_var_or_default("GIC", home_directory() / "git/gic") }}/bin/repo-clean-inspect . {{args}}
+
+# 🧹 Remove regenerable junk (git-ignored only)
+clean:
+    {{ env_var_or_default("GIC", home_directory() / "git/gic") }}/bin/repo-clean-inspect --clean -y .
+```
+
+Otherwise write a stack-specific `clean` (`flutter clean`, `cargo clean`, ...) and a `clean-inspect` that `du -sh`'s the same paths.
 
 ### 4. Portability Across Machines (Linux & macOS)
 - **Never hardcode absolute user home paths** (e.g., `/Users/<name>` or `/home/<name>`).

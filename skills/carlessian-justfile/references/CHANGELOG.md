@@ -1,5 +1,11 @@
 # Changelog — `carlessian-justfile`
 
+## [1.1.0] - 2026-12-19
+
+### Added
+- 🔡 §0: prefer lowercase `justfile` (every casing is valid; do not rename on a whim).
+- 🧹 §3/§3b: `clean` must be unattended-safe and skip precious outputs (opt-in `clean-renders`-style recipes); new read-only `clean-inspect` pair, optionally delegated to `$GIC/bin/repo-clean-inspect`.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added
