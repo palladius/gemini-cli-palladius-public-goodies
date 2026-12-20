@@ -4,7 +4,7 @@ description: >-
   (💛) Generate or edit images with Gemini Nano Banana 3 (🍌 gemini-nano-banana-3: transparent RGBA stickers, layer decomposition, depth maps, 8K) or legacy Nano Banana Pro/2.x, with Riccardo character consistency, plus offline 2.5D, parallax and sprite animations built from NB3 outputs.
 compatibility: Gemini CLI
 metadata:
-  version: 0.11.1
+  version: 0.11.2
   changelog: "references/CHANGELOG.md"
 ---
 # Nano Banana Riccardo (Nano Banana 3 + legacy)
@@ -29,7 +29,9 @@ When the user asks for a picture of **Riccardo** (e.g., "Do a picture of Riccard
 - `{baseDir}/assets/riccardo/ricc-za-view-with-kids.png`
 - `{baseDir}/assets/riccardo/ricc-za-wine-tasting.png`
 
-Pass these images as input (`-i`) to the script (works with both scripts). For Pixar/cartoon renders, add "clean-shaven, zero beard, zero stubble".
+Pass these images as input (`-i`) to the script (works with both scripts).
+
+**🪒 NO BEARD, ALWAYS:** Riccardo is **clean-shaven** in every style (photo, fantasy, Pixar, cartoon, 3D). Some reference photos show a beard, so the model copies it unless told otherwise: **every** Riccardo prompt MUST include "strictly clean-shaven, zero beard, zero moustache, zero stubble". Hair: thick dark-brown salt-and-pepper (brizzolato), never white.
 
 ```bash
 uv run {baseDir}/scripts/generate_image_nb3.py --prompt "Riccardo surfing in Hawaii, wearing a red shirt" --filename "output.png" -i "{baseDir}/assets/riccardo/ricc-pineapple-pizza.png" -i "{baseDir}/assets/riccardo/riccardosouthafrica.png" -i "{baseDir}/assets/riccardo/ricc-za-lake.png" -i "{baseDir}/assets/riccardo/ricc-za-view-with-kids.png" -i "{baseDir}/assets/riccardo/ricc-za-wine-tasting.png"

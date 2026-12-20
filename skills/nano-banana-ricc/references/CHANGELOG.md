@@ -1,5 +1,8 @@
 # CHANGELOG for nano-banana-ricc
 
+## 0.11.2 (2026-12-20)
+- 🪒 Character consistency: Riccardo is ALWAYS clean-shaven (was: only for Pixar/cartoon renders). The beard in the reference photos leaked into every non-cartoon image.
+
 ## 0.11.1 (2026-12-14)
 - 🐛 `animate_25d.py vertigo --plate`: the subject is now a rigid card by default. Per-pixel subject depth made the head and arms wobble (cup shrank, torso grew). Measured subject change frame 0 → peak: 21.9/255 → 0.00/255. `--no-rigid-subject` restores the old warp.
 

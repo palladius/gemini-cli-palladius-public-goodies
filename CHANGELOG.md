@@ -1,3 +1,8 @@
+## [0.6.74] - 2026-12-20
+
+- 🪒 **`nano-banana-ricc` (`v0.11.2`)**: Riccardo is **always clean-shaven**, in every style (not only Pixar/cartoon). The reference photos include a beard, so every Riccardo prompt must say "strictly clean-shaven, zero beard, zero moustache, zero stubble". This was why he came out bearded everywhere.
+- 🚀 Bumped version to 0.6.74.
+
 ## [0.6.73] - 2026-12-19
 
 - 🔡🧹 **`carlessian-justfile` (`v1.1.0`)**: prefer lowercase `justfile` (even if `Justfile` is valid); `clean` must be unattended-safe (no precious outputs) and paired with a read-only `clean-inspect` (optionally via `$GIC/bin/repo-clean-inspect`).
