@@ -7,3 +7,4 @@ __pycache__/
 skills/gemini-notebook-api/.env
 .cache/
 node_modules/
+.chumbia.touch
