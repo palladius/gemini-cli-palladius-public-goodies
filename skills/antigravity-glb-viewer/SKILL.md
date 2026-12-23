@@ -51,15 +51,16 @@ self-contained, zero-NPM-dependency Node.js `sidecar_sdk` viewer with a
 
 ## How an agent should surface a GLB to the user
 1. Make sure the file is a local absolute path ending in `.glb` or `.gltf`.
-2. Emit a markdown pill link using the `sidecar://` scheme (the host renders it as a clickable pill that opens the Aux Pane):
+2. Check which sidecar ID is actually running (`palladius-public-goodies/glb-viewer` when installed via the plugin, or `glb-viewer` when installed standalone into `~/.gemini/config/sidecars/glb-viewer`). Avoid keeping both copies enabled at once.
+3. Emit a markdown pill link using the canonical `sidecar://` scheme (use `?file=` or `?path=` — both are accepted; `?file=` matches Antigravity's native `file_extensions` routing):
 
 ```markdown
-[👑 king-riccardo.glb — open in GLB Viewer 🧊](sidecar://glb-viewer/view.html?path=/abs/path/to/king-riccardo.glb)
+[👑 king-riccardo.glb — open in GLB Viewer 🧊](sidecar://palladius-public-goodies/glb-viewer/view.html?file=/abs/path/to/king-riccardo.glb)
 ```
 
-   `sidecar://glb-viewer/?path=…` works too (both `/` and `/view.html` serve the viewer). URL-encode the path if it contains spaces or `&`.
-3. Optionally also give the plain file link `[king-riccardo.glb](file:///abs/path/to/king-riccardo.glb)`; thanks to `file_extensions` it opens in the same viewer.
-4. Only emit the pill when the sidecar is installed and enabled/running (see below); otherwise install it first.
+   (If using the standalone copy instead of the plugin, use `sidecar://glb-viewer/view.html?file=…`.) URL-encode the path if it contains spaces or `&`.
+4. Optionally also give the plain file link `[king-riccardo.glb](file:///abs/path/to/king-riccardo.glb)`; on **local Antigravity Desktop** (`file_extensions`) it opens in the same viewer. **Caveat:** on **Antigravity Remote Control (Web/Mobile over WebRTC)**, clicking a `file://` link to `.glb` falls back to `"Preview is not available for this file type. Download <file>.glb"` because remote file previews do not route to local Electron `plugin://` sidecars — use the `sidecar://palladius-public-goodies/glb-viewer/...` pill or a LAN/Tailscale web viewer instead.
+5. Only emit the pill when the sidecar is installed and enabled/running (see below); otherwise install it first.
 
 ---
 
