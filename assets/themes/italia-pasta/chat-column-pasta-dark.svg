@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <style>
+    .pulse-a { animation: gentle 5.5s ease-in-out infinite; }
+    .pulse-b { animation: gentle 6.8s ease-in-out infinite; animation-delay: -2.6s; }
+    @keyframes gentle {
+      0%, 100% { opacity: 0.18; }
+      50%      { opacity: 0.48; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-a, .pulse-b { animation: none !important; }
+    }
+  </style>
+
+  <!-- Faded Tricolore night rails: verde salvia left, rosso pomodoro sbiadito right -->
+  <svg x="0" y="0" width="28" height="1000" viewBox="0 0 28 1000" preserveAspectRatio="xMinYMin meet">
+    <line x1="10" y1="0" x2="10" y2="1000" stroke="#78C296" stroke-width="1.5" stroke-opacity="0.20"/>
+    <circle class="pulse-a" cx="10" cy="140" r="2.4" fill="#78C296"/>
+    <circle class="pulse-b" cx="10" cy="480" r="2.2" fill="#F0CA7A"/>
+    <circle class="pulse-a" cx="10" cy="820" r="2.4" fill="#78C296"/>
+  </svg>
+
+  <svg x="972" y="0" width="28" height="1000" viewBox="0 0 28 1000" preserveAspectRatio="xMaxYMin meet">
+    <line x1="18" y1="0" x2="18" y2="1000" stroke="#E37C80" stroke-width="1.5" stroke-opacity="0.20"/>
+    <circle class="pulse-b" cx="18" cy="190" r="2.4" fill="#E37C80"/>
+    <circle class="pulse-a" cx="18" cy="540" r="2.2" fill="#F0CA7A"/>
+    <circle class="pulse-b" cx="18" cy="860" r="2.4" fill="#E37C80"/>
+  </svg>
+</svg>

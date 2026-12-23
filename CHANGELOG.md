@@ -1,3 +1,8 @@
+## [0.6.75] - 2026-12-23
+
+- 🇮🇹🍝 **Antigravity UI Theme (`Italia — Pioggia di Pasta` — Dark & Light)**: Added `themes/italia-pasta-light.json` and `themes/italia-pasta-dark.json` with muted vintage Tricolore (faded green/white/red) WCAG-verified palettes, Nano Banana 3 C.C. "Riccardo eating pasta under pasta rain" Home wallpapers (Light & Dark), and CSS-animated falling pasta Chat SVGs (spaghetti, fusilli, maccheroni, penne, farfalle, basil leaves & cherry tomatoes) under `assets/themes/italia-pasta/`.
+- 🚀 Synced version to `0.6.75` across all 4 extension/plugin manifests.
+
 ## [0.6.74] - 2026-12-20
 
 - 🪒 **`nano-banana-ricc` (`v0.11.2`)**: Riccardo is **always clean-shaven**, in every style (not only Pixar/cartoon). The reference photos include a beard, so every Riccardo prompt must say "strictly clean-shaven, zero beard, zero moustache, zero stubble". This was why he came out bearded everywhere.

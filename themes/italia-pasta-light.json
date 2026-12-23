@@ -1,0 +1,63 @@
+{
+  // Italia — Pioggia di Pasta (Light Mode: Trattoria al Sole, Tricolore Sbiadito)
+  "id": "italia-pasta-light",
+  "label": "Italia — Pioggia di Pasta",
+  "mode": "light",
+  "seeds": {
+    "background": "#FAF8F3",
+    "foreground": "#1E2B22",
+    "primary": "#347551",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#A63A42",
+    "sidebar": "#F1EFE7",
+    "card": "#FFFFFF",
+    "homeGlow": "#CC686E26",
+    "border": "#34755122",
+    "cardBorder": "#B84C5226",
+    "link": "#2D6B49",
+    "success": "#2D704B",
+    "warning": "#996412",
+    "error": "#AD3840",
+    "sidebarStrong": "#E7E4D9",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#34755148",
+    "cardBorderStrong": "#B84C524D"
+  },
+  "syntax": {
+    "comment": "#586B5E",
+    "punctuation": "#4B5D51",
+    "property": "#236475",
+    "deleted": "#AD3840",
+    "inserted": "#2D704B",
+    "tag": "#A63A42",
+    "constant": "#99531E",
+    "number": "#996412",
+    "string": "#2D704B",
+    "attrName": "#945E14",
+    "builtin": "#75468A",
+    "operator": "#A63A42",
+    "variable": "#1E2B22",
+    "attrValue": "#2D704B",
+    "keyword": "#A63A42",
+    "function": "#2D6B49",
+    "className": "#945E14",
+    "regex": "#236475"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/themes/italia-pasta/home-pasta-light.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/themes/italia-pasta/chat-pasta-light.svg",
+      "rendering": "auto",
+      "opacity": 0.78
+    },
+    "chatColumn": {
+      "src": "assets/themes/italia-pasta/chat-column-pasta-light.svg",
+      "rendering": "auto",
+      "opacity": 0.65
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  // Italia — Pioggia di Pasta (Dark Mode: Osteria di Sera, Tricolore Sbiadito)
+  "id": "italia-pasta-dark",
+  "label": "Italia — Pioggia di Pasta",
+  "mode": "dark",
+  "seeds": {
+    "background": "#141916",
+    "foreground": "#F4F1EA",
+    "primary": "#7BC499",
+    "primaryForeground": "#101A14",
+    "codeForeground": "#ED8A8E",
+    "sidebar": "#0F1411",
+    "card": "#1C231F",
+    "homeGlow": "#7BC4992E",
+    "border": "#7BC4992E",
+    "cardBorder": "#E8838730",
+    "link": "#85CFA3",
+    "success": "#7BC499",
+    "warning": "#F0CA7A",
+    "error": "#F08388",
+    "sidebarStrong": "#0B0F0D",
+    "cardStrong": "#222B26",
+    "borderStrong": "#7BC49966",
+    "cardBorderStrong": "#E8838766"
+  },
+  "syntax": {
+    "comment": "#8DA395",
+    "punctuation": "#BCCAC0",
+    "property": "#86CED6",
+    "deleted": "#F08388",
+    "inserted": "#7BC499",
+    "tag": "#ED8A8E",
+    "constant": "#F2AA7E",
+    "number": "#F0CA7A",
+    "string": "#7BC499",
+    "attrName": "#F0CA7A",
+    "builtin": "#D0A6E8",
+    "operator": "#ED8A8E",
+    "variable": "#F4F1EA",
+    "attrValue": "#7BC499",
+    "keyword": "#ED8A8E",
+    "function": "#F0CA7A",
+    "className": "#F5D796",
+    "regex": "#86CED6"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/themes/italia-pasta/home-pasta-dark.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/themes/italia-pasta/chat-pasta-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.78
+    },
+    "chatColumn": {
+      "src": "assets/themes/italia-pasta/chat-column-pasta-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.65
+    }
+  }
+}

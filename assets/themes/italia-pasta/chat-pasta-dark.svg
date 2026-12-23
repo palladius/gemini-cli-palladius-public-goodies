@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Soft muted Italian night washes (verde salvia left, rosso pomodoro sbiadito right) -->
+    <radialGradient id="verdeNightWash" cx="8%" cy="10%" r="44%">
+      <stop offset="0%" stop-color="#69B387" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#141916" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rossoNightWash" cx="92%" cy="10%" r="44%">
+      <stop offset="0%" stop-color="#DB7478" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#141916" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldNightWash" cx="50%" cy="0%" r="52%">
+      <stop offset="0%" stop-color="#F0CA7A" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#141916" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="pastaGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE4A6"/>
+      <stop offset="55%" stop-color="#ECC26A"/>
+      <stop offset="100%" stop-color="#C9983A"/>
+    </linearGradient>
+
+    <!-- 1. Fusillo -->
+    <g id="fusillo">
+      <path d="M-8,-22 C4,-18 10,-12 4,-7 C-3,-2 -10,3 -4,8 C3,13 10,17 4,22" fill="none" stroke="url(#pastaGlow)" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M-6,-20 C3,-16 8,-12 2,-7 C-4,-2 -8,3 -2,8 C4,13 8,17 2,21" fill="none" stroke="#FFF1C9" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    </g>
+
+    <!-- 2. Maccherone -->
+    <g id="maccherone">
+      <path d="M-14,-8 C-14,10 10,14 14,-6" fill="none" stroke="url(#pastaGlow)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-12,-7 C-12,7 8,10 12,-5" fill="none" stroke="#FFF1C9" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+      <ellipse cx="-14" cy="-9" rx="4.6" ry="2.6" transform="rotate(-15 -14 -9)" fill="#8F6722" stroke="#F0CA7A" stroke-width="1"/>
+      <ellipse cx="14" cy="-7" rx="4.6" ry="2.6" transform="rotate(20 14 -7)" fill="#8F6722" stroke="#F0CA7A" stroke-width="1"/>
+    </g>
+
+    <!-- 3. Penna rigata -->
+    <g id="penna">
+      <path d="M-9,-18 L7,-10 L9,18 L-7,10 Z" fill="url(#pastaGlow)" stroke="#9C7126" stroke-width="1.1" stroke-linejoin="round"/>
+      <line x1="-5" y1="-12" x2="-3" y2="10" stroke="#FFF1C9" stroke-width="1.3" opacity="0.8"/>
+      <line x1="0" y1="-10" x2="2" y2="12" stroke="#9C7126" stroke-width="1" opacity="0.5"/>
+      <line x1="4" y1="-8" x2="6" y2="14" stroke="#FFF1C9" stroke-width="1.1" opacity="0.65"/>
+    </g>
+
+    <!-- 4. Farfalla -->
+    <g id="farfalla">
+      <path d="M-17,-10 C-12,-9 -6,-5 0,-3 C6,-5 12,-9 17,-10 L15,-5 L18,0 L15,5 L17,10 C12,9 6,5 0,3 C-6,5 -12,9 -17,10 L-15,5 L-18,0 L-15,-5 Z" fill="url(#pastaGlow)" stroke="#9C7126" stroke-width="1"/>
+      <line x1="-2" y1="-3" x2="-2" y2="3" stroke="#9C7126" stroke-width="1.2" opacity="0.7"/>
+      <line x1="2" y1="-3" x2="2" y2="3" stroke="#9C7126" stroke-width="1.2" opacity="0.7"/>
+    </g>
+
+    <!-- 5. Spaghetti -->
+    <g id="spaghetti">
+      <path d="M-6,-42 C6,-24 -10,-6 4,14 C12,26 -4,36 2,46" fill="none" stroke="url(#pastaGlow)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M2,-38 C14,-20 -2,-2 12,18 C18,28 4,38 10,48" fill="none" stroke="#F5D384" stroke-width="2.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M-12,-34 C-2,-16 -16,2 -4,20 C4,30 -10,40 -4,48" fill="none" stroke="#FCE4A6" stroke-width="1.9" stroke-linecap="round" opacity="0.7"/>
+    </g>
+
+    <!-- 6. Basilico -->
+    <g id="basilico">
+      <path d="M0,-13 C8,-9 11,1 0,13 C-11,1 -8,-9 0,-13 Z" fill="#78C296" stroke="#4D8C67" stroke-width="1"/>
+      <path d="M0,-10 L0,11 M0,-3 L4,-5 M0,2 L-4,0" stroke="#D5F5E2" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+    </g>
+
+    <!-- 7. Pomodorino -->
+    <g id="pomodorino">
+      <circle cx="0" cy="1" r="7.5" fill="#E37C80" stroke="#A64D51" stroke-width="0.9"/>
+      <ellipse cx="-2.5" cy="-1.5" rx="2.2" ry="1.3" transform="rotate(-30 -2.5 -1.5)" fill="#FFE0E2" opacity="0.65"/>
+      <path d="M0,-6.5 L-3,-9.5 M0,-6.5 L3,-9.5 M0,-6.5 L0,-10.5" stroke="#78C296" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <style>
+    .drop-a { animation: pastaFallA 26s linear infinite; }
+    .drop-b { animation: pastaFallB 21s linear infinite; }
+    .drop-c { animation: pastaFallC 31s linear infinite; }
+    .drop-s { animation: spagFall 24s linear infinite; }
+
+    @keyframes pastaFallA {
+      0%   { transform: translate(0px, -90px) rotate(0deg); opacity: 0; }
+      8%   { opacity: 0.48; }
+      50%  { transform: translate(26px, 500px) rotate(175deg); opacity: 0.42; }
+      92%  { opacity: 0.36; }
+      100% { transform: translate(-18px, 1090px) rotate(360deg); opacity: 0; }
+    }
+    @keyframes pastaFallB {
+      0%   { transform: translate(0px, -90px) rotate(25deg); opacity: 0; }
+      8%   { opacity: 0.42; }
+      50%  { transform: translate(-28px, 500px) rotate(-145deg); opacity: 0.36; }
+      92%  { opacity: 0.30; }
+      100% { transform: translate(20px, 1090px) rotate(-335deg); opacity: 0; }
+    }
+    @keyframes pastaFallC {
+      0%   { transform: translate(0px, -90px) rotate(-15deg); opacity: 0; }
+      10%  { opacity: 0.24; }
+      50%  { transform: translate(16px, 500px) rotate(110deg); opacity: 0.20; }
+      90%  { opacity: 0.16; }
+      100% { transform: translate(-14px, 1090px) rotate(240deg); opacity: 0; }
+    }
+    @keyframes spagFall {
+      0%   { transform: translate(0px, -110px) rotate(-6deg); opacity: 0; }
+      10%  { opacity: 0.42; }
+      50%  { transform: translate(22px, 500px) rotate(8deg); opacity: 0.36; }
+      90%  { opacity: 0.28; }
+      100% { transform: translate(-16px, 1110px) rotate(-8deg); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drop-a, .drop-b, .drop-c, .drop-s { animation: none !important; }
+    }
+  </style>
+
+  <rect width="1600" height="1000" fill="url(#verdeNightWash)"/>
+  <rect width="1600" height="1000" fill="url(#rossoNightWash)"/>
+  <rect width="1600" height="1000" fill="url(#goldNightWash)"/>
+
+  <!-- Left margin rain of pasta -->
+  <g transform="translate(75,0)"><use href="#fusillo"    class="drop-a" style="animation-delay:-2s"/></g>
+  <g transform="translate(155,0)"><use href="#spaghetti" class="drop-s" style="animation-delay:-9s"/></g>
+  <g transform="translate(230,0)"><use href="#maccherone" class="drop-b" style="animation-delay:-5s"/></g>
+  <g transform="translate(115,0)"><use href="#farfalla"  class="drop-b" style="animation-delay:-14s"/></g>
+  <g transform="translate(310,0)"><use href="#penna"     class="drop-a" style="animation-delay:-18s"/></g>
+  <g transform="translate(190,0)"><use href="#basilico"  class="drop-a" style="animation-delay:-11s"/></g>
+  <g transform="translate(275,0)"><use href="#pomodorino" class="drop-b" style="animation-delay:-19s"/></g>
+  <g transform="translate(385,0)"><use href="#fusillo"   class="drop-c" style="animation-delay:-7s"/></g>
+
+  <!-- Subtle distant center drift -->
+  <g transform="translate(560,0)"><use href="#maccherone" class="drop-c" style="animation-delay:-4s"/></g>
+  <g transform="translate(740,0)"><use href="#farfalla"  class="drop-c" style="animation-delay:-16s"/></g>
+  <g transform="translate(910,0)"><use href="#fusillo"   class="drop-c" style="animation-delay:-24s"/></g>
+  <g transform="translate(1060,0)"><use href="#penna"    class="drop-c" style="animation-delay:-10s"/></g>
+
+  <!-- Right margin rain of pasta -->
+  <g transform="translate(1225,0)"><use href="#farfalla"  class="drop-a" style="animation-delay:-3s"/></g>
+  <g transform="translate(1310,0)"><use href="#spaghetti" class="drop-s" style="animation-delay:-13s"/></g>
+  <g transform="translate(1395,0)"><use href="#fusillo"   class="drop-b" style="animation-delay:-6s"/></g>
+  <g transform="translate(1485,0)"><use href="#maccherone" class="drop-a" style="animation-delay:-15s"/></g>
+  <g transform="translate(1545,0)"><use href="#penna"     class="drop-b" style="animation-delay:-19s"/></g>
+  <g transform="translate(1270,0)"><use href="#pomodorino" class="drop-a" style="animation-delay:-21s"/></g>
+  <g transform="translate(1440,0)"><use href="#basilico"  class="drop-b" style="animation-delay:-10s"/></g>
+  <g transform="translate(1355,0)"><use href="#maccherone" class="drop-c" style="animation-delay:-27s"/></g>
+</svg>
