@@ -1,3 +1,8 @@
+## [0.6.76] - 2026-12-23
+
+- 🇮🇹 **Antigravity UI Theme (`Italia — Pioggia di Pasta`)**: Added gently fluttering, faded vintage Italian flags (`#bandierina`) raining alongside the pasta in `chat-pasta-{light,dark}.svg` and a whisper-soft faded Tricolore top ribbon in `chat-column-pasta-{light,dark}.svg`.
+- 🚀 Synced version to `0.6.76` across all 4 extension/plugin manifests.
+
 ## [0.6.75] - 2026-12-23
 
 - 🇮🇹🍝 **Antigravity UI Theme (`Italia — Pioggia di Pasta` — Dark & Light)**: Added `themes/italia-pasta-light.json` and `themes/italia-pasta-dark.json` with muted vintage Tricolore (faded green/white/red) WCAG-verified palettes, Nano Banana 3 C.C. "Riccardo eating pasta under pasta rain" Home wallpapers (Light & Dark), and CSS-animated falling pasta Chat SVGs (spaghetti, fusilli, maccheroni, penne, farfalle, basil leaves & cherry tomatoes) under `assets/themes/italia-pasta/`.

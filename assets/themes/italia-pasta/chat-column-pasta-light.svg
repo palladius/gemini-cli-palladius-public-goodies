@@ -11,6 +11,13 @@
     }
   </style>
 
+  <!-- Whisper-soft faded Tricolore top ribbon (verde / bianco / rosso) -->
+  <g opacity="0.34">
+    <rect x="10"  y="0" width="326" height="3.2" fill="#4D8C68"/>
+    <rect x="336" y="0" width="328" height="3.2" fill="#F2EDE0"/>
+    <rect x="664" y="0" width="326" height="3.2" fill="#C45C62"/>
+  </g>
+
   <!-- Faded Tricolore column rails: verde sbiadito left, rosso sbiadito right, bianco crema reading center -->
   <svg x="0" y="0" width="28" height="1000" viewBox="0 0 28 1000" preserveAspectRatio="xMinYMin meet">
     <line x1="10" y1="0" x2="10" y2="1000" stroke="#4D8C68" stroke-width="1.6" stroke-opacity="0.22"/>

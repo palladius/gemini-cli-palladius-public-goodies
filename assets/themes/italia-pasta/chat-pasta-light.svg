@@ -72,6 +72,15 @@
       <ellipse cx="-2.5" cy="-1.5" rx="2.2" ry="1.3" transform="rotate(-30 -2.5 -1.5)" fill="#F7C9CC" opacity="0.65"/>
       <path d="M0,-6.5 L-3,-9.5 M0,-6.5 L3,-9.5 M0,-6.5 L0,-10.5" stroke="#5D9674" stroke-width="1.3" stroke-linecap="round"/>
     </g>
+
+    <!-- 8. Bandierina Italiana sbiadita (gently waving vintage Tricolore flag) -->
+    <g id="bandierina" opacity="0.72">
+      <!-- Subtle fluttering cloth outline divided into faded green, warm cream, faded red -->
+      <path d="M-16,-10 C-12,-12 -9,-12 -5.3,-10.5 L-5.3,9.5 C-9,8 -12,8 -16,10 Z" fill="#63A37E"/>
+      <path d="M-5.3,-10.5 C-1.8,-9 1.8,-9 5.3,-10.5 L5.3,9.5 C1.8,11 -1.8,11 -5.3,9.5 Z" fill="#F5F1E6"/>
+      <path d="M5.3,-10.5 C9,-12 12,-12 16,-10 L16,10 C12,8 9,8 5.3,9.5 Z" fill="#CF6F75"/>
+      <path d="M-16,-10 C-9,-13 -2,-8 5.3,-10.5 C10,-12 13,-11.5 16,-10 L16,10 C13,8.5 10,8 5.3,9.5 C-2,12 -9,7 -16,10 Z" fill="none" stroke="#8C8678" stroke-width="0.9" stroke-opacity="0.45"/>
+    </g>
   </defs>
 
   <style>
@@ -79,6 +88,7 @@
     .drop-b { animation: pastaFallB 21s linear infinite; }
     .drop-c { animation: pastaFallC 31s linear infinite; }
     .drop-s { animation: spagFall 24s linear infinite; }
+    .drop-f { animation: flagFlutter 28s linear infinite; }
 
     @keyframes pastaFallA {
       0%   { transform: translate(0px, -90px) rotate(0deg); opacity: 0; }
@@ -108,9 +118,17 @@
       90%  { opacity: 0.40; }
       100% { transform: translate(-16px, 1110px) rotate(-8deg); opacity: 0; }
     }
+    @keyframes flagFlutter {
+      0%   { transform: translate(0px, -85px) rotate(-14deg); opacity: 0; }
+      10%  { opacity: 0.52; }
+      35%  { transform: translate(24px, 340px) rotate(12deg); opacity: 0.46; }
+      68%  { transform: translate(-20px, 700px) rotate(-10deg); opacity: 0.42; }
+      92%  { opacity: 0.34; }
+      100% { transform: translate(14px, 1085px) rotate(10deg); opacity: 0; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .drop-a, .drop-b, .drop-c, .drop-s { animation: none !important; }
+      .drop-a, .drop-b, .drop-c, .drop-s, .drop-f { animation: none !important; }
     }
   </style>
 
@@ -127,21 +145,26 @@
   <g transform="translate(310,0)"><use href="#penna"     class="drop-a" style="animation-delay:-18s"/></g>
   <g transform="translate(190,0)"><use href="#basilico"  class="drop-a" style="animation-delay:-11s"/></g>
   <g transform="translate(275,0)"><use href="#pomodorino" class="drop-b" style="animation-delay:-19s"/></g>
-  <g transform="translate(385,0)"><use href="#fusillo"   class="drop-c" style="animation-delay:-7s"/></g>
+  <g transform="translate(385,0)"><use href="#fusillo"    class="drop-c" style="animation-delay:-7s"/></g>
+  <g transform="translate(95,0)"><use href="#bandierina"  class="drop-f" style="animation-delay:-4s"/></g>
+  <g transform="translate(345,0)"><use href="#bandierina" class="drop-f" style="animation-delay:-17s"/></g>
 
   <!-- Subtle distant center drift (low opacity so prose & code remain crystal clear) -->
   <g transform="translate(560,0)"><use href="#maccherone" class="drop-c" style="animation-delay:-4s"/></g>
-  <g transform="translate(740,0)"><use href="#farfalla"  class="drop-c" style="animation-delay:-16s"/></g>
-  <g transform="translate(910,0)"><use href="#fusillo"   class="drop-c" style="animation-delay:-24s"/></g>
-  <g transform="translate(1060,0)"><use href="#penna"    class="drop-c" style="animation-delay:-10s"/></g>
+  <g transform="translate(740,0)"><use href="#farfalla"   class="drop-c" style="animation-delay:-16s"/></g>
+  <g transform="translate(835,0)" opacity="0.55"><use href="#bandierina" class="drop-f" style="animation-delay:-11s"/></g>
+  <g transform="translate(910,0)"><use href="#fusillo"    class="drop-c" style="animation-delay:-24s"/></g>
+  <g transform="translate(1060,0)"><use href="#penna"     class="drop-c" style="animation-delay:-10s"/></g>
 
   <!-- Right margin rain of pasta -->
-  <g transform="translate(1225,0)"><use href="#farfalla"  class="drop-a" style="animation-delay:-3s"/></g>
-  <g transform="translate(1310,0)"><use href="#spaghetti" class="drop-s" style="animation-delay:-13s"/></g>
-  <g transform="translate(1395,0)"><use href="#fusillo"   class="drop-b" style="animation-delay:-6s"/></g>
+  <g transform="translate(1225,0)"><use href="#farfalla"   class="drop-a" style="animation-delay:-3s"/></g>
+  <g transform="translate(1310,0)"><use href="#spaghetti"  class="drop-s" style="animation-delay:-13s"/></g>
+  <g transform="translate(1395,0)"><use href="#fusillo"    class="drop-b" style="animation-delay:-6s"/></g>
   <g transform="translate(1485,0)"><use href="#maccherone" class="drop-a" style="animation-delay:-15s"/></g>
-  <g transform="translate(1545,0)"><use href="#penna"     class="drop-b" style="animation-delay:-19s"/></g>
+  <g transform="translate(1545,0)"><use href="#penna"      class="drop-b" style="animation-delay:-19s"/></g>
   <g transform="translate(1270,0)"><use href="#pomodorino" class="drop-a" style="animation-delay:-21s"/></g>
-  <g transform="translate(1440,0)"><use href="#basilico"  class="drop-b" style="animation-delay:-10s"/></g>
+  <g transform="translate(1440,0)"><use href="#basilico"   class="drop-b" style="animation-delay:-10s"/></g>
   <g transform="translate(1355,0)"><use href="#maccherone" class="drop-c" style="animation-delay:-27s"/></g>
+  <g transform="translate(1250,0)"><use href="#bandierina" class="drop-f" style="animation-delay:-9s"/></g>
+  <g transform="translate(1510,0)"><use href="#bandierina" class="drop-f" style="animation-delay:-22s"/></g>
 </svg>
