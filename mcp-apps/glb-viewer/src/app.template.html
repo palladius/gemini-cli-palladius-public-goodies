@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GLB 3D Viewer 🧊 (MCP App)</title>
+<style>
+  :root {
+    --bg: var(--color-background-primary, #141416);
+    --fg: var(--color-text-primary, #ececf1);
+    --card-bg: var(--color-background-secondary, #1e1f23);
+    --border-col: var(--color-border-primary, #2e3038);
+    --muted: var(--color-text-secondary, #9ca3af);
+    --accent: #60a5fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #141416;
+    color: #ececf1;
+    font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    min-height: 520px;
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #1e1f23;
+    color: #ececf1;
+    border-bottom: 1px solid #2e3038;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    z-index: 20;
+  }
+  .file-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 200px;
+    flex: 1;
+    overflow: hidden;
+  }
+  .file-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f3f4f6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  select#sibling-select {
+    background: #272930;
+    color: #f3f4f6;
+    border: 1px solid #3f424e;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-width: 0;
+    flex: 1;
+    max-width: 230px;
+    cursor: pointer;
+    outline: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  select#sibling-select:hover {
+    border-color: var(--accent);
+  }
+  .badge {
+    font-size: 11px;
+    color: #cbd5e1;
+    background: rgba(255,255,255,0.1);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .badge-mcp {
+    color: #93c5fd;
+    border: 1px solid rgba(96,165,250,0.4);
+    background: rgba(59,130,246,0.14);
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .page-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid #3f424e;
+    border-radius: 8px;
+    padding: 2px 4px;
+    margin-right: 4px;
+  }
+  .page-nav-pill button {
+    border: none;
+    background: transparent;
+    padding: 3px 7px;
+    font-weight: 700;
+    color: #f3f4f6;
+  }
+  .page-nav-pill button:hover:not(:disabled) {
+    background: rgba(255,255,255,0.18);
+  }
+  .page-nav-pill button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  #model-counter {
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 54px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: #f3f4f6;
+  }
+  button {
+    background: rgba(255,255,255,0.08);
+    color: #f3f4f6;
+    border: 1px solid #3f424e;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  button:hover:not(:disabled) {
+    background: rgba(255,255,255,0.18);
+    border-color: var(--accent);
+  }
+  button.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  button.primary-action {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: rgba(96, 165, 250, 0.5);
+  }
+  button.primary-action:hover {
+    background: rgba(59, 130, 246, 0.36);
+    border-color: var(--accent);
+  }
+  .path-bar {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #17181c;
+    border-bottom: 1px solid #2e3038;
+    flex-shrink: 0;
+  }
+  .path-bar.open {
+    display: flex;
+  }
+  .path-bar input {
+    flex: 1;
+    background: #272930;
+    color: #f3f4f6;
+    border: 1px solid #3f424e;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    outline: none;
+    user-select: text;
+  }
+  .path-bar input:focus {
+    border-color: var(--accent);
+  }
+  .viewport-wrapper {
+    position: relative;
+    flex: 1;
+    min-height: 340px;
+    display: flex;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, #262936 0%, #121318 75%, #090a0d 100%);
+  }
+  .viewport-wrapper.bg-emerald {
+    background: radial-gradient(circle at 50% 42%, #13332a 0%, #091915 75%, #040b09 100%);
+  }
+  .viewport-wrapper.bg-black {
+    background: #050506;
+  }
+  .viewport-wrapper.bg-light {
+    background: radial-gradient(circle at 50% 42%, #f8fafc 0%, #cbd5e1 85%);
+  }
+  .viewport-wrapper.bg-checker {
+    background-color: #1e1e24;
+    background-image:
+      linear-gradient(45deg, #2a2a32 25%, transparent 25%),
+      linear-gradient(-45deg, #2a2a32 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #2a2a32 75%),
+      linear-gradient(-45deg, transparent 75%, #2a2a32 75%);
+    background-size: 24px 24px;
+    background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+  }
+  #canvas-container {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    outline: none;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .mega-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 86px;
+    border-radius: 14px;
+    background: rgba(25, 26, 32, 0.82);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    z-index: 15;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .mega-nav-btn span.sub {
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+  }
+  .mega-nav-btn:hover:not(:disabled) {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+    transform: translateY(-50%) scale(1.06);
+  }
+  .mega-nav-btn:disabled {
+    opacity: 0.22;
+    cursor: default;
+  }
+  .mega-prev { left: 10px; }
+  .mega-next { right: 10px; }
+
+  .hud-top-left {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 12;
+    pointer-events: auto;
+    flex-wrap: wrap;
+  }
+  .gif-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    cursor: pointer;
+    user-select: none;
+  }
+  .gif-pill.paused {
+    background: rgba(156, 163, 175, 0.2);
+    color: #cbd5e1;
+    border-color: rgba(156, 163, 175, 0.4);
+  }
+  .spin-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    animation: pulse-dot 1.2s infinite ease-in-out;
+  }
+  .gif-pill.paused .spin-dot {
+    background: #cbd5e1;
+    box-shadow: none;
+    animation: none;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { transform: scale(0.85); opacity: 0.7; }
+    50% { transform: scale(1.25); opacity: 1; }
+  }
+  .stats-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(20, 20, 26, 0.82);
+    color: #f1f5f9;
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(6px);
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-bottom-bar {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(22, 23, 29, 0.88);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    z-index: 12;
+  }
+  .hud-bottom-bar span.hint {
+    font-size: 11px;
+    color: #cbd5e1;
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+  #info-drawer {
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 64px;
+    width: 310px;
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+    background: rgba(24, 25, 32, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid #3f424e;
+    border-radius: 12px;
+    padding: 14px;
+    z-index: 18;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    font-size: 12px;
+    line-height: 1.5;
+    user-select: text;
+    color: #f3f4f6;
+  }
+  #info-drawer h4 {
+    font-size: 12.5px;
+    margin-bottom: 8px;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 10px;
+    margin-bottom: 10px;
+  }
+  .info-grid dt { color: #9ca3af; }
+  .info-grid dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: #f8fafc; }
+
+  .status-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+    z-index: 14;
+    pointer-events: none;
+  }
+  .status-overlay.interactive {
+    pointer-events: auto;
+  }
+  #status-text {
+    color: #f8fafc;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    max-width: 90%;
+  }
+  #anim-select {
+    display: none;
+    width: 172px;
+    max-width: 172px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid rgba(96,165,250,0.45);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  footer {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    background: #1e1f23;
+    border-top: 1px solid #2e3038;
+    text-align: center;
+    font-size: 11.5px;
+    font-style: italic;
+    color: #9ca3af;
+    z-index: 20;
+  }
+  footer a {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <div class="file-meta">
+      <span>🧊</span>
+      <span class="file-title" id="filename">GLB 3D Viewer</span>
+      <select id="sibling-select" style="display:none;" title="Cambia modello 3D nella stessa cartella"></select>
+      <span class="badge" id="size-badge">–</span>
+      <span class="badge badge-mcp">MCP App v1.0.0</span>
+    </div>
+    <div class="toolbar">
+      <div class="page-nav-pill" title="Naviga tra i file .glb della cartella (Frecce ⬅️ / ➡️)">
+        <button id="top-prev" title="Modello precedente (⬅️)">◀</button>
+        <span id="model-counter">1 / 1</span>
+        <button id="top-next" title="Modello successivo (➡️)">▶</button>
+      </div>
+      <button id="btn-open" title="Apri un percorso locale .glb / .gltf o una cartella">📂 Apri</button>
+      <button id="btn-lod" title="Mostra/nascondi file LOD (.lod1.glb / _mobile.glb) dal selettore">🧹 LOD: NO</button>
+      <button id="btn-pause" title="Pausa / Riprendi rotazione (Barra Spaziatrice)">⏸️ Pausa</button>
+      <button id="btn-autorotate" class="active" title="Attiva/Disattiva Auto-Rotate 360° (Spazio)">🔄 Auto-Rotate: ON</button>
+      <button id="btn-speed" title="Velocità di auto-rotazione">⚡ 1x</button>
+      <button id="btn-wire" title="Ispeziona topologia e triangoli (Solido / Overlay / Wireframe)">🕸️ Wire</button>
+      <button id="btn-pedestal" class="active" title="Mostra/nascondi piedistallo turntable">💿 Base</button>
+      <button id="btn-bg" title="Cambia sfondo studio">🎨 Sfondo</button>
+      <button id="btn-cam" title="Cambia angolo camera (3/4, Frontale, Profilo, Dall'alto)">🎥 Vista</button>
+      <select id="anim-select" title="Seleziona animazione scheletrica (larghezza fissa)"></select>
+      <button id="btn-info" title="Dettagli glTF, poligoni e materiali">📊 Info</button>
+      <button id="btn-snap" class="primary-action" title="Copia istantanea PNG negli appunti">📸 PNG</button>
+      <button id="btn-context" style="display:none;" title="Allega telemetria del modello al prossimo messaggio">📎 Contesto</button>
+      <button id="btn-chat" title="Invia dettagli del modello 3D in chat">💬 In Chat</button>
+    </div>
+  </header>
+
+  <div class="path-bar" id="path-bar">
+    <input id="path-input" type="text" placeholder="Percorso .glb / .gltf o cartella (es. ~/models/hero.glb)..." />
+    <button id="btn-load-path" class="primary-action">Carica</button>
+    <button id="btn-close-path">✕</button>
+  </div>
+
+  <div class="viewport-wrapper" id="viewport-wrapper">
+    <div class="hud-top-left">
+      <div class="gif-pill" id="gif-pill" title="Clicca o premi Spazio per mettere in Pausa / Play">
+        <span class="spin-dot"></span>
+        <span id="gif-status-text">AUTO-ROTATE GIF • 1x</span>
+      </div>
+      <div class="stats-pill" id="poly-pill">Pronto</div>
+    </div>
+
+    <button id="mega-prev" class="mega-nav-btn mega-prev" title="Modello .glb Precedente nella cartella (Freccia Sinistra ⬅️)">
+      <span>◀</span>
+      <span class="sub">Prev</span>
+    </button>
+
+    <div id="canvas-container" tabindex="0"></div>
+
+    <div class="status-overlay" id="status-overlay">
+      <div id="status-text">⏳ Connessione MCP App in corso...</div>
+    </div>
+
+    <div id="info-drawer">
+      <h4>
+        <span>📊 Telemetria Modello GLB</span>
+        <button id="btn-close-info" style="padding:1px 6px;font-size:11px;">✕</button>
+      </h4>
+      <dl class="info-grid" id="info-grid"></dl>
+      <div id="info-extra" style="font-size:11px;color:#9ca3af;word-break:break-all;"></div>
+    </div>
+
+    <div class="hud-bottom-bar">
+      <span class="hint">🖱️ Trascina: Ruota • Rotella: Zoom • Tasto DX: Pan • Spazio: ⏸️ Pausa/Play • ⬅️/➡️: Prev/Next GLB</span>
+    </div>
+
+    <button id="mega-next" class="mega-nav-btn mega-next" title="Modello .glb Successivo nella cartella (Freccia Destra ➡️)">
+      <span>▶</span>
+      <span class="sub">Next</span>
+    </button>
+  </div>
+
+  <footer>
+    GLB 3D Viewer <b>MCP App v1.0.0</b> (SEP-1865) • Made by 💛 <a data-external-href="https://www.linkedin.com/in/riccardocarlesso/" href="https://www.linkedin.com/in/riccardocarlesso/" target="_blank" rel="noopener noreferrer">Riccardo</a> • <a data-external-href="https://github.com/palladius/gemini-cli-palladius-public-goodies/tree/main/mcp-apps/glb-viewer" href="https://github.com/palladius/gemini-cli-palladius-public-goodies/tree/main/mcp-apps/glb-viewer" target="_blank" rel="noopener noreferrer">📦 Codice su GitHub</a>
+  </footer>
+</div>
+<script>
+/*__APP_BUNDLE__*/
+</script>
+</body>
+</html>

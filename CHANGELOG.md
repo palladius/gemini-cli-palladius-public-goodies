@@ -1,3 +1,8 @@
+## [0.6.77] - 2026-12-24
+
+- 🧊 **Portable GLB 3D Viewer MCP App (`mcp-apps/glb-viewer/` + `skills/glb-viewer-mcp/` + root `mcp_config.json`)**: Refactored the Antigravity-only GLB Visualizer into a standards-based **MCP App (SEP-1865 / `@modelcontextprotocol/ext-apps`)** compatible with Antigravity, Claude Code, Claude Desktop, VS Code, and Cursor, while keeping the legacy sidecar (`sidecars/glb-viewer/`) completely intact. Ships zero-runtime-dependency bundles (`dist/server.mjs` + `dist/app.html` < 1 MB with vendored Three.js r170), exposes `view_glb`, `list_glb_files`, and app-only `load_glb_data` (keeping `CallToolResult` well below the 1 MiB trajectory cap).
+- 🚀 Synced version to `0.6.77` across all 4 extension/plugin manifests.
+
 ## [0.6.76] - 2026-12-23
 
 - 🇮🇹 **Antigravity UI Theme (`Italia — Pioggia di Pasta`)**: Added gently fluttering, faded vintage Italian flags (`#bandierina`) raining alongside the pasta in `chat-pasta-{light,dark}.svg` and a whisper-soft faded Tricolore top ribbon in `chat-column-pasta-{light,dark}.svg`.
