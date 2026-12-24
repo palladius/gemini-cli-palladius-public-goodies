@@ -7,5 +7,11 @@
   "repository": "https://github.com/palladius/gemini-cli-palladius-public-goodies",
   "homepage": "https://github.com/palladius/gemini-cli-palladius-public-goodies#readme",
   "license": "Apache-2.0",
-  "commands": []
+  "commands": [],
+  "mcpServers": {
+    "glb_viewer": {
+      "command": "node",
+      "args": ["${extensionPath}/mcp-apps/glb-viewer/dist/server.mjs"]
+    }
+  }
 }

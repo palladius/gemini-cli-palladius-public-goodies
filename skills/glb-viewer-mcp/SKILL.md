@@ -24,8 +24,12 @@ A standards-based **MCP App** (`@modelcontextprotocol/ext-apps`, SEP-1865) locat
 ## Invocation Examples
 
 ### Antigravity
-Wired automatically via `mcp_config.json` (`palladius-public-goodies_glb_viewer`):
-1. Call tool `view_glb` with `{ "file": "/abs/path/to/model.glb" }` (or a folder path).
+If `palladius-public-goodies` is symlinked into `~/.gemini/config/plugins/`, run the bundled 1-line installer (Antigravity ignores `mcp_config.json` inside symlinked plugins):
+```bash
+bash ~/git/gemini-cli-palladius-public-goodies/mcp-apps/glb-viewer/install_glb_mcp_plugin.sh
+```
+Then:
+1. Call tool `view_glb` (server `glb-viewer-mcp_glb_viewer`) with `{ "file": "/abs/path/to/model.glb" }` (or a folder path).
 2. Or open **GLB 3D Viewer 🧊** from the side pane `+` menu or left sidebar.
 
 ### Claude Code

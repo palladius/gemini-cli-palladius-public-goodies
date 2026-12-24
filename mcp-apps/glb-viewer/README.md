@@ -24,10 +24,15 @@ A portable **MCP App** (`@modelcontextprotocol/ext-apps`, SEP-1865) that turns a
 
 ## How to Invoke
 
-### 1. Google Antigravity (auto-wired via `palladius-public-goodies`)
-Registered in the root [`mcp_config.json`](../../mcp_config.json) as `palladius-public-goodies_glb_viewer`:
-- Ask the agent: *"Show me `/path/to/model.glb` in the 3D viewer"* (invokes `view_glb`).
+### 1. Google Antigravity
+If `palladius-public-goodies` is symlinked into `~/.gemini/config/plugins/`, Antigravity skips `mcp_config.json` inside symlinked plugin directories. Run the 1-line installer to register a real plugin directory at `~/.gemini/config/plugins/glb-viewer-mcp/`:
+```bash
+bash mcp-apps/glb-viewer/install_glb_mcp_plugin.sh
+```
+Then:
+- Ask the agent: *"Show me `/path/to/model.glb` with `view_glb`"* (server `glb-viewer-mcp_glb_viewer`).
 - Or open **GLB 3D Viewer 🧊** directly from the side pane **`+`** menu or the left sidebar.
+- Works across **remote machines** too (install on the remote host where the `.glb` files live, then view the 3D model from Antigravity on your laptop!).
 
 ### 2. Claude Code
 ```bash

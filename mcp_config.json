@@ -2,7 +2,7 @@
   "mcpServers": {
     "glb_viewer": {
       "command": "node",
-      "args": ["${PLUGIN_ROOT}/mcp-apps/glb-viewer/dist/server.mjs"]
+      "args": ["mcp-apps/glb-viewer/dist/server.mjs"]
     }
   }
 }
