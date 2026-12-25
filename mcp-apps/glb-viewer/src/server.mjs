@@ -40,7 +40,23 @@ import {
 
 const CURRENT_DIR = dirname(fileURLToPath(import.meta.url));
 export const APP_URI = 'ui://glb-viewer/app.html';
-export const SERVER_VERSION = '1.0.0';
+export const SERVER_VERSION = '1.0.1';
+
+function resolveViewerTitle() {
+  for (let i = 2; i < process.argv.length; i++) {
+    const arg = process.argv[i];
+    if (arg.startsWith('--title=')) {
+      const v = arg.slice('--title='.length).trim();
+      if (v) return v;
+    } else if (arg === '--title' && process.argv[i + 1]) {
+      const v = process.argv[i + 1].trim();
+      if (v) return v;
+    }
+  }
+  return process.env.GLB_VIEWER_TITLE?.trim() || 'GLB 3D Viewer 🧊';
+}
+
+export const VIEWER_TITLE = resolveViewerTitle();
 
 function readAppHtml() {
   const candidates = [
@@ -122,7 +138,7 @@ export function createGlbViewerServer() {
     server,
     'view_glb',
     {
-      title: 'GLB 3D Viewer 🧊',
+      title: VIEWER_TITLE,
       description:
         'Open an interactive 3D turntable viewer for a local .glb or .gltf model (or a folder of models). ' +
         'Supports auto-rotate, orbit/zoom/pan, wireframe inspection, skeletal animations, sibling navigation, and telemetry. ' +
@@ -148,12 +164,12 @@ export function createGlbViewerServer() {
           entrypoints: [
             {
               type: 'aux_pane',
-              title: 'GLB 3D Viewer 🧊',
+              title: VIEWER_TITLE,
               hideFloatingComposer: true,
             },
             {
               type: 'global',
-              title: 'GLB 3D Viewer 🧊',
+              title: VIEWER_TITLE,
             },
           ],
         },

@@ -36926,7 +36926,21 @@ function formatBytes(bytes) {
 // src/server.mjs
 var CURRENT_DIR = dirname2(fileURLToPath2(import.meta.url));
 var APP_URI = "ui://glb-viewer/app.html";
-var SERVER_VERSION = "1.0.0";
+var SERVER_VERSION = "1.0.1";
+function resolveViewerTitle() {
+  for (let i = 2; i < process.argv.length; i++) {
+    const arg = process.argv[i];
+    if (arg.startsWith("--title=")) {
+      const v = arg.slice("--title=".length).trim();
+      if (v) return v;
+    } else if (arg === "--title" && process.argv[i + 1]) {
+      const v = process.argv[i + 1].trim();
+      if (v) return v;
+    }
+  }
+  return process.env.GLB_VIEWER_TITLE?.trim() || "GLB 3D Viewer \u{1F9CA}";
+}
+var VIEWER_TITLE = resolveViewerTitle();
 function readAppHtml() {
   const candidates = [
     process.env.GLB_VIEWER_APP_HTML,
@@ -36997,7 +37011,7 @@ function createGlbViewerServer() {
     server,
     "view_glb",
     {
-      title: "GLB 3D Viewer \u{1F9CA}",
+      title: VIEWER_TITLE,
       description: "Open an interactive 3D turntable viewer for a local .glb or .gltf model (or a folder of models). Supports auto-rotate, orbit/zoom/pan, wireframe inspection, skeletal animations, sibling navigation, and telemetry. All arguments are optional; pass no arguments to open the viewer with a default model or path picker.",
       inputSchema: external_exports.object({
         file: external_exports.string().optional().describe(
@@ -37017,12 +37031,12 @@ function createGlbViewerServer() {
           entrypoints: [
             {
               type: "aux_pane",
-              title: "GLB 3D Viewer \u{1F9CA}",
+              title: VIEWER_TITLE,
               hideFloatingComposer: true
             },
             {
               type: "global",
-              title: "GLB 3D Viewer \u{1F9CA}"
+              title: VIEWER_TITLE
             }
           ]
         }
@@ -37165,5 +37179,6 @@ if (isDirectRun) {
 export {
   APP_URI,
   SERVER_VERSION,
+  VIEWER_TITLE,
   createGlbViewerServer
 };
