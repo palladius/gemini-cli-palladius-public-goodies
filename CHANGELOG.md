@@ -1,3 +1,8 @@
+## [0.6.78] - 2026-12-25
+
+- 🎨🧊 **`glb-viewer-mcp` (`v1.0.1`)**: Fixed missing PBR textures/colors under strict MCP App CSP (`default-src 'none'`) by forcing `THREE.TextureLoader` instead of `ImageBitmapLoader` (`fetch('blob:...')` was blocked), added procedural PMREM studio environment map for metallic armor/materials, added `--title` / `GLB_VIEWER_TITLE` + automatic `v1.0.1` version suffix in MCP App titles, and added `install_glb_mcp_plugin.sh`.
+- 🚀 Synced version to `0.6.78` across all 4 extension/plugin manifests.
+
 ## [0.6.77] - 2026-12-24
 
 - 🧊 **Portable GLB 3D Viewer MCP App (`mcp-apps/glb-viewer/` + `skills/glb-viewer-mcp/` + root `mcp_config.json`)**: Refactored the Antigravity-only GLB Visualizer into a standards-based **MCP App (SEP-1865 / `@modelcontextprotocol/ext-apps`)** compatible with Antigravity, Claude Code, Claude Desktop, VS Code, and Cursor, while keeping the legacy sidecar (`sidecars/glb-viewer/`) completely intact. Ships zero-runtime-dependency bundles (`dist/server.mjs` + `dist/app.html` < 1 MB with vendored Three.js r170), exposes `view_glb`, `list_glb_files`, and app-only `load_glb_data` (keeping `CallToolResult` well below the 1 MiB trajectory cap).

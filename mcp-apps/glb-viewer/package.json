@@ -1,6 +1,6 @@
 {
   "name": "@palladius/glb-viewer-mcp-app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Portable MCP App (SEP-1865) interactive 3D GLB/glTF turntable viewer — works in Antigravity, Claude Code, and any MCP Apps host.",
   "type": "module",
   "private": true,

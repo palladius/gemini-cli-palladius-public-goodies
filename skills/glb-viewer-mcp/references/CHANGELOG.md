@@ -1,5 +1,10 @@
 # CHANGELOG for glb-viewer-mcp
 
+## 1.0.1 (2026-12-25)
+- Fixed missing PBR colors/textures under strict MCP App CSP (`default-src 'none'`) by forcing `THREE.TextureLoader` instead of `ImageBitmapLoader` (which called `fetch('blob:...')` and was silently blocked).
+- Added lightweight procedural PMREM studio environment map so metallic PBR materials render with crisp specular reflections.
+- Added `--title` / `GLB_VIEWER_TITLE` support and automatically append `v1.0.1` to the MCP App entrypoint title so multi-host instances and versions are unmistakable in the UI.
+
 ## 1.0.0 (2026-12-24)
 - Initial release of the portable **GLB 3D Viewer MCP App** (`mcp-apps/glb-viewer/`) implementing SEP-1865 (`@modelcontextprotocol/ext-apps`).
 - Self-contained zero-runtime-dependency bundles (`dist/server.mjs` + `dist/app.html`, < 1 MB with vendored Three.js r170, GLTFLoader, OrbitControls, BufferGeometryUtils).

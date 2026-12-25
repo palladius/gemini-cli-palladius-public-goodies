@@ -8,7 +8,7 @@ description: >-
   Antigravity-only sidecar.
 compatibility: Antigravity, Claude Code, Gemini CLI
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   changelog: "references/CHANGELOG.md"
 ---
 # GLB 3D Viewer MCP App (`glb-viewer-mcp`)

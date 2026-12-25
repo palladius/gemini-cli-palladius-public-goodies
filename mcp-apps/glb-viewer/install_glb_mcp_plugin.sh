@@ -21,8 +21,8 @@ mkdir -p "$DEST_DIR"
 cat > "${DEST_DIR}/plugin.json" <<'EOF'
 {
   "name": "glb-viewer-mcp",
-  "displayName": "GLB 3D Viewer (MCP App)",
-  "version": "1.0.0",
+  "displayName": "GLB 3D Viewer (MCP App v1.0.1)",
+  "version": "1.0.1",
   "description": "Portable MCP App (SEP-1865) interactive 3D GLB/glTF turntable viewer."
 }
 EOF

@@ -36928,17 +36928,26 @@ var CURRENT_DIR = dirname2(fileURLToPath2(import.meta.url));
 var APP_URI = "ui://glb-viewer/app.html";
 var SERVER_VERSION = "1.0.1";
 function resolveViewerTitle() {
+  let raw = "";
   for (let i = 2; i < process.argv.length; i++) {
     const arg = process.argv[i];
     if (arg.startsWith("--title=")) {
       const v = arg.slice("--title=".length).trim();
-      if (v) return v;
+      if (v) {
+        raw = v;
+        break;
+      }
     } else if (arg === "--title" && process.argv[i + 1]) {
       const v = process.argv[i + 1].trim();
-      if (v) return v;
+      if (v) {
+        raw = v;
+        break;
+      }
     }
   }
-  return process.env.GLB_VIEWER_TITLE?.trim() || "GLB 3D Viewer \u{1F9CA}";
+  if (!raw) raw = process.env.GLB_VIEWER_TITLE?.trim() || "GLB 3D Viewer \u{1F9CA}";
+  const verTag = `v${SERVER_VERSION}`;
+  return raw.includes(verTag) ? raw : `${raw} ${verTag}`;
 }
 var VIEWER_TITLE = resolveViewerTitle();
 function readAppHtml() {

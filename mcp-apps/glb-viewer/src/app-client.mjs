@@ -9,7 +9,7 @@ import { GLTFLoader } from '../vendor/GLTFLoader.js';
 
 const LOD_RE = /(?:[._-]lod\d+|[._-]mobile)\.(glb|gltf)$/i;
 
-const app = new App({ name: 'GLB 3D Viewer', version: '1.0.0' }, {});
+const app = new App({ name: 'GLB 3D Viewer', version: '1.0.1' }, {});
 
 let hostCaps = {};
 let currentFile = '';
