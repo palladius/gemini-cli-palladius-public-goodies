@@ -86,6 +86,39 @@ const rimLight = new THREE.DirectionalLight(0xfde047, 1.25);
 rimLight.position.set(0, 4.0, -4.5);
 scene.add(rimLight);
 
+// Lightweight procedural PMREM studio environment so metallic PBR materials
+// (gold armor, chrome, glass) reflect rich highlights instead of flat black.
+try {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x2b3040);
+  const envLight1 = new THREE.Mesh(
+    new THREE.PlaneGeometry(12, 12),
+    new THREE.MeshBasicMaterial({ color: 0xfff8eb, side: THREE.DoubleSide }),
+  );
+  envLight1.position.set(5, 7, 5);
+  envLight1.lookAt(0, 0, 0);
+  envScene.add(envLight1);
+  const envLight2 = new THREE.Mesh(
+    new THREE.PlaneGeometry(10, 10),
+    new THREE.MeshBasicMaterial({ color: 0x93c5fd, side: THREE.DoubleSide }),
+  );
+  envLight2.position.set(-6, 4, -3);
+  envLight2.lookAt(0, 0, 0);
+  envScene.add(envLight2);
+  const envLight3 = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 14),
+    new THREE.MeshBasicMaterial({ color: 0x475569, side: THREE.DoubleSide }),
+  );
+  envLight3.position.set(0, -5, 0);
+  envLight3.lookAt(0, 0, 0);
+  envScene.add(envLight3);
+  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  pmrem.dispose();
+} catch (e) {
+  console.warn('[glb-viewer-mcp] PMREM studio env skipped:', e);
+}
+
 const pedestalGroup = new THREE.Group();
 const discMesh = new THREE.Mesh(
   new THREE.CylinderGeometry(1.15, 1.24, 0.08, 64),
@@ -120,6 +153,16 @@ const wireOverlayRoot = new THREE.Group();
 scene.add(wireOverlayRoot);
 
 const loader = new GLTFLoader();
+// MCP Apps run under strict default CSP (`default-src 'none'`; `img-src` allows `blob:`/`data:`,
+// while `connect-src` blocks `fetch('blob:...')`). Three.js GLTFLoader defaults to
+// `ImageBitmapLoader` which calls `fetch(blobUrl)` and silently drops every embedded texture!
+// Force `THREE.TextureLoader` (uses <img> with `blob:`/`data:`) so all PBR colors & textures load.
+loader.register((parser) => {
+  parser.textureLoader = new THREE.TextureLoader(parser.options.manager);
+  parser.textureLoader.setCrossOrigin(parser.options.crossOrigin);
+  parser.textureLoader.setRequestHeader(parser.options.requestHeader);
+  return { name: 'MCP_APP_CSP_TEXTURE_LOADER' };
+});
 const clock = new THREE.Clock();
 
 let mixer = null;
